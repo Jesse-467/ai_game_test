@@ -1,0 +1,28 @@
+# Release binaries, trial/demo packages, and archived snapshots (excluded from source repo)
+release/
+checkpoints/
+*.exe
+*.pck
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.msi
+*.dmg
+*.AppImage
+
+# Godot auto-generated cache & local export credentials
+.godot/
+godot/.godot/
+*.tmp
+*.translation
+export_credentials.cfg
+
+# Logs, local scratch tools, and OS junk
+*.log
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
