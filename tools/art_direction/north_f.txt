@@ -1,0 +1,8 @@
+Use case: stylized-concept. Reference image 1 is our own character library sheet of four different people, one per row. Make a NEW CHARACTER TURNAROUND atlas for the same four villagers, exactly in each one's same original row, changing ONLY their facing and walk cycle, for the camera above them in a 2D adventure game. SQUARE transparent background PNG, exactly 4 columns x 4 rows evenly spaced. Full body including whole feet and entire hairstyle, 10% empty margin on each side, consistent baseline. No shadows, no borders, no items not belonging to that person, no letters, no ground. Hand-made looking crisp pixel art, retain cute short chibi style and clothes.
+ALL 4 rows follow the same column instructions.
+COLUMN 1: front-facing person walking directly TOWARDS us, left foot forward.
+COLUMN 2: front-facing person walking directly TOWARDS us, opposite foot forward.
+COLUMN 3: rear-facing person walking AWAY FROM US, left foot forward. MUST show their back, never face.
+COLUMN 4: rear-facing person walking AWAY FROM US, opposite foot forward. MUST show their back, never face.
+In the right HALF OF THE IMAGE, show ONLY BACKS and back of heads, not a single face. All left half looking straight ahead. No profile views or diagonal facing. ONE character design repeated four times in each row, same ordering and design as input. 
+Reference assets village_f

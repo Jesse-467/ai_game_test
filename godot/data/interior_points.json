@@ -1,0 +1,15 @@
+{
+  "STORY_POINTS": {
+    "yantai_academy": [
+      {"id":"academy_tutor","name":"学舍先生","title":"燕台学舍","x":47,"y":22,"badge":"问学","skin":"academy_tutor"},
+      {"id":"academy_books","name":"山河志","title":"讲堂书案","x":49,"y":23,"badge":"翻阅","skin":"t1_spear_page","isProp":true}
+    ],
+    "jisheng_hall": [
+      {"id":"jisheng_doctor","name":"济生堂大夫","title":"坐堂医者","x":47,"y":33,"badge":"购药","skin":"jisheng_doctor"}
+    ],
+    "zhuo_office": [
+      {"id":"zhuo_clerk","name":"涿县主簿","title":"县寺前堂","x":47,"y":23,"badge":"问讯","skin":"county_clerk"},
+      {"id":"zhuo_notice","name":"县寺榜文","title":"涿县告谕","x":50,"y":36,"badge":"阅榜","skin":"t0_blood_scroll","isProp":true}
+    ]
+  }
+}

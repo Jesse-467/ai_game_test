@@ -1,0 +1,41 @@
+extends RefCounted
+## 证物按取得顺序入袋。每项依次为来源旗标、名称、出处、所见、注记和图标。
+const ITEMS := {
+	"ev_t2_canvas": ["CLUE_T2_CART","焦黑油布","长社官道","运粮车的油布烧出几个黑洞，箭羽尚未燃尽。","起火时，汉军信使就在前头。","blood_scroll"],
+	"ev_t2_oil": ["CLUE_T2_OIL","长社暗司火油蜡封","波才东营","油桶上的黑底云纹与广宗火场的暗记同源。","猛火油从何而来，尚待查证。","wax_boot"],
+	"ev_t2_map": ["CLUE_T2_MAP","颍川郡县布防图","城郊枯井","油布筒里藏着曹军失落的布防图。","墨迹未干，图上尚有行军批注。","military_scroll"],
+	"ev_t2_window": ["CLUE_T2_WINDOW","内拨窗闩痕","藏书阁木窗","铜扣的新划痕由内向外。窗外的青石板上并无泥印。","开窗的人未必离开。","wax_note"],
+	"ev_t2_musk": ["CLUE_T2_MUSK","暗格麝香末","藏书阁暗格","暗格内有少许南方龙脑麝香末。书院平日用的却是芸草。","暗格还有淡淡的余香。","perilla"],
+	"t2_fabric": ["CLUE_T2_PILLOW","磨破的青布角","书童枕下","包袱的一角，附着一股异香。","还须细查这间杂役房。","black_cloak"],
+	"t2_short_cord": ["CLUE_T2_CORD","半截细绳","杂役房墙角","绳子浸过松油。","还须细查这间杂役房。","bridle"],
+	"ev_t2_cloth": ["CLUE_T2_CLOTH","沾香布角与松油绳","书院杂役房","阿木的枕下有块青布，带着异香。墙角还留着浸过松油的绳头。","碎布来自随身包袱。","bridle"],
+	"ev_t2_hand": ["CLUE_T2_HAND","虎口硬茧与袖中铁哨","书院后院","阿木右手虎口有一道厚茧，袖口还露出玄铁哨。","同窗能为周生作证，陈伯一直守在门前。","cook_statement"],
+	"ev_t2_book": ["CLUE_T2_BOOK","建宁秘档","后墙古井","书册上列着党锢之案的遗孤与失踪羽林郎。","裴无咎三字赫然在列。","blood_scroll"],
+	"ev_t2_note": ["FLAG_T2_ACADEMY_SOLVED","陈留己吾接头条","书童衣襟","字条提及己吾山林的接应和一位名叫典韦的猛士。","秘档另有副本。","sealed_letter"],
+	"ev_t2_money": ["CLUE_T2_REMITTANCE","暗司汇款残页","己吾溪谷","带血的半页秘档，记着暗司款项流入广宗军官与左丰名下。","这是暗司与左丰相通的凭据。","blood_scroll"],
+	"ev_t2_ledger": ["CLUE_T2_LEDGER","暗司囤药密账","万盛药行","十倍银钱买断全城药材，落款是玄衣暗司的印记。","旁注写着「疫起民乱，豫州官军自顾不暇」。","military_scroll"],
+	"t2_violet": ["CLUE_T2_VIOLET","紫背天葵","溪石旁","叶背暗紫，清香微苦。","吴普辨认过的药草。","perilla"],
+	"t2_blue": ["CLUE_T2_BLUE","寒溪青黛","寒潭边","断叶透出青蓝汁液。","吴普辨认过的药草。","perilla"],
+	"t2_sweet": ["CLUE_T2_SWEET","九节石菖蒲","瀑布石隙","九节分明，香气清冽。","吴普辨认过的药草。","perilla"],
+	"ev_t2_mortar": ["CLUE_T2_MORTAR","青玉捣药杵","瀑底石匣","青玉杵的一头磨得发亮。","同匣的九转续命丹，药囊内记作九转还魂散。","herbal_pouch"],
+	"ev_t2_letter": ["CLUE_T2_LAST_WORDS","顾沉舟亲笔残笺","长社药棚","清漪亲启。若吾不归，切莫令昭儿入洛趟此浑水。","边角已经起毛。","sealed_letter"],
+	"ev_t2_roster": ["CLUE_T2_ROSTER","建宁党锢抄没名册","宗祠西案","裴无咎曾替党人直言，一夜之间满门三十二口被杀。","昔年羽林郎将的旧案。","military_scroll"],
+	"ev_t2_red": ["CLUE_T2_RED_INK","裴无咎朱批","宗祠东案","手书要借太平之火、瘟疫之乱、阉宦之贪重铸新序。","末尾落款为无咎。","blood_scroll"],
+	"ev_t2_bronze_dispatch": ["CLUE_T2_DISPATCH","火漆青铜急筒","宗祠正案","筒上写着十万火急，发往广宗。","密文可用九宫密尺对读。","iron_token"],
+	"ev_t2_decoded": ["FLAG_T2_DECODED","广宗急令译简","宗祠前院","左丰携伪证返京，卢植将押解赴京。暗桩还要煽动坑杀降卒。","广宗形势危急。","wax_note"],
+	"ev_t2_plea": ["FLAG_T2_YINGCHUAN_CLEARED","荀彧联名保奏书","颍川北门","清流名士联署为卢植保奏。","荀彧亲笔所书。","lu_letter"],
+	"ev_t2_pass": ["FLAG_T2_YINGCHUAN_CLEARED","官道通行符节","颍川北门","持此可在官道换马疾行。","颍川故人临别相赠。","patrol_token"],
+	"ev_t2_guojia_bag": ["FLAG_T2_YINGCHUAN_CLEARED","郭嘉广宗锦囊","颍川北门","郭嘉说，广宗城破后若遇杀降之险，可拆开此囊。","青色锦缎，系着一个小结。","bag"],
+}
+
+const SPEAKERS := {
+	"t2_steward": {"name":"书院管事","title":"藏书阁","skin":"innkeeper"},
+	"t2_brigand": {"name":"假黄巾","title":"井边黑衣人","skin":"escort_guard_1"},
+	"t2_officer": {"name":"县衙捕头","title":"王家爪牙","skin":"eunuch_guard"},
+	"t2_father": {"name":"城西老农","title":"颍川乡民","skin":"t1_injured_elder"},
+	"t2_hunter": {"name":"老猎户","title":"己吾乡民","skin":"innkeeper"},
+	"t2_judge": {"name":"黑煞判官","title":"暗司中原舵主","skin":"t1_priest"},
+	"t2_hero_old": {"name":"顾沉舟","title":"燕赵孤鸿","skin":"gu_chenzhou"},
+	"t2_iron_sword": {"name":"齐岳","title":"断臂重剑客","skin":"shi_a"},
+	"t2_trader": {"name":"颍川乡亲","title":"买药人","skin":"t1_atie"},
+}

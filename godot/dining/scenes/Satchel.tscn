@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[node name="Satchel" type="VBoxContainer"]
+mouse_filter = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="CrewBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Caption" type="Label" parent="CrewBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "择一位同伴与一份随身物品"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 19
+
+[node name="Previous" type="Button" parent="CrewBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 50)
+mouse_default_cursor_shape = 2
+layout_mode = 2
+focus_mode = 0
+text = "上一组"
+
+[node name="Page" type="Label" parent="CrewBar"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.87, 0.78, 0.61, 1)
+
+[node name="Next" type="Button" parent="CrewBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 50)
+mouse_default_cursor_shape = 2
+layout_mode = 2
+focus_mode = 0
+text = "下一组"
+
+[node name="Crew" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 86)
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Supplies" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 86)
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Rule" type="HSeparator" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Info" type="VBoxContainer" parent="Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Effect" type="Label" parent="Footer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.55,0.86,0.73,1)
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+
+[node name="Decision" type="Label" parent="Footer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="Confirm" type="Button" parent="Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 62)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "确定使用一份"

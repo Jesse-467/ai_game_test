@@ -1,0 +1,1461 @@
+{
+  "SKILLS": {
+    "basic_sword": {
+      "id": "basic_sword",
+      "name": "燕赵平剑",
+      "tier": "low",
+      "cost": 0,
+      "qiGain": 2,
+      "powerRange": [
+        85,
+        98
+      ],
+      "weaponType": "sword",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "sword"
+      },
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同排最前·单点",
+      "desc": "粗浅剑招，攻敌同排最前一人，回复 2 点真气。"
+    },
+    "basic_blade": {
+      "id": "basic_blade",
+      "name": "劈山横刀",
+      "tier": "low",
+      "cost": 0,
+      "qiGain": 2,
+      "powerRange": [
+        88,
+        102
+      ],
+      "weaponType": "blade",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "blade"
+      },
+      "scalingTag": "臂力↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同排最前·单点",
+      "desc": "沉稳刀法，斩击同排最前一人，回复 2 点真气。"
+    },
+    "basic_spear": {
+      "id": "basic_spear",
+      "name": "常山点枪",
+      "tier": "low",
+      "cost": 0,
+      "qiGain": 2,
+      "powerRange": [
+        86,
+        100
+      ],
+      "weaponType": "spear",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "spear"
+      },
+      "scalingTag": "臂力↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同排最前·单点",
+      "desc": "迅捷枪招，直刺同排最前一人，回复 2 点真气。"
+    },
+    "basic_needle": {
+      "id": "basic_needle",
+      "name": "青囊拂穴",
+      "tier": "low",
+      "cost": 0,
+      "qiGain": 2,
+      "powerRange": [
+        78,
+        90
+      ],
+      "weaponType": "fist",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "fist",
+        "altAttr": "nei"
+      },
+      "scalingTag": "内力↑ 拳掌↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同排最前·单点",
+      "desc": "以气御指轻点前敌，回复 2 点真气。"
+    },
+    "pierce_cloud": {
+      "id": "pierce_cloud",
+      "name": "穿云直刺",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        108,
+        124
+      ],
+      "weaponType": "sword",
+      "armorPen": 0.2,
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "sword"
+      },
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "同排最前·横行穿透",
+      "desc": "贯通整条横行（前中后3格），附带 20% 破甲。"
+    },
+    "changshan_spear": {
+      "id": "changshan_spear",
+      "name": "常山七探枪",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        112,
+        128
+      ],
+      "weaponType": "spear",
+      "armorPen": 0.22,
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "spear"
+      },
+      "scalingTag": "臂力↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "同排最前·枪贯整行",
+      "desc": "常山秘传枪法，一枪穿行直透敌阵后排，附带 22% 破甲。"
+    },
+    "sweep_wind": {
+      "id": "sweep_wind",
+      "name": "破风横扫",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        102,
+        118
+      ],
+      "weaponType": "sword",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "sword"
+      },
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "同排最前·纵列横扫",
+      "desc": "横扫目标所在整列（上中下3格），克制前排扎堆阵型。"
+    },
+    "qingxin_heal": {
+      "id": "qingxin_heal",
+      "name": "清心回春诀",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        105,
+        122
+      ],
+      "weaponType": "medical",
+      "cleanse": true,
+      "scaling": {
+        "mode": "medical"
+      },
+      "scalingTag": "医术↑↑ 内力↑",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方同列回春",
+      "desc": "为我方整列回复气血，驱散中毒、灼烧、封招与破甲。"
+    },
+    "acupoint_strike": {
+      "id": "acupoint_strike",
+      "name": "寒霜点穴指",
+      "tier": "mid",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [
+        110,
+        126
+      ],
+      "weaponType": "fist",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "fist",
+        "altAttr": "nei"
+      },
+      "scalingTag": "内力↑ 拳掌↑",
+      "targetSide": "enemy",
+      "shape": "snipe_back",
+      "shapeLabel": "★无视前排·任意指定",
+      "applyStatus": {
+        "type": "stun",
+        "turns": 1,
+        "label": "点穴封招"
+      },
+      "desc": "无视前排，指定敌人封招一回合，可打断蓄力。"
+    },
+    "knockback_palm": {
+      "id": "knockback_palm",
+      "name": "惊鸿震退掌",
+      "tier": "mid",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [
+        88,
+        102
+      ],
+      "weaponType": "fist",
+      "knockback": 1,
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "fist"
+      },
+      "scalingTag": "臂力↑ 拳掌↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同排最前·战术破阵",
+      "desc": "将同路最前敌人震退一格，受阻时前后皆受碰撞伤害。岿然不动者免疫。"
+    },
+    "iron_bulwark": {
+      "id": "iron_bulwark",
+      "name": "铁壁守心诀",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        30,
+        38
+      ],
+      "weaponType": "fist",
+      "scaling": {
+        "mode": "dual_shield",
+        "conMult": 1.6,
+        "strMult": 1.1
+      },
+      "scalingTag": "体质↑ 臂力↑",
+      "targetSide": "ally",
+      "shape": "ally_single",
+      "shapeLabel": "我方单人护盾",
+      "applyBuff": {
+        "type": "shield",
+        "turns": 2,
+        "label": "护体真气"
+      },
+      "desc": "为一名同伴凝聚护盾，体质与臂力越高，护盾越厚。另附两回合 30% 护体减伤。"
+    },
+    "snow_evade": {
+      "id": "snow_evade",
+      "name": "踏雪燕返",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        82,
+        96
+      ],
+      "weaponType": "sword",
+      "scaling": {
+        "mode": "evade_stance",
+        "baseRate": 0.24,
+        "agiGain": 0.014,
+        "strPenalty": 0.008
+      },
+      "scalingTag": "身法↑↑ 臂力↓",
+      "targetSide": "ally",
+      "shape": "ally_self",
+      "shapeLabel": "自身闪避反击架势",
+      "desc": "轻灵奇功！开启 2 回合【踏雪身法】，闪避成功自动反击并回 1 气（臂力过重反受拖累）。"
+    },
+    "mechanism_bolt": {
+      "id": "mechanism_bolt",
+      "name": "千机连弩",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        108,
+        126
+      ],
+      "weaponType": "dart",
+      "armorPen": 0.25,
+      "scaling": {
+        "mode": "mechanism"
+      },
+      "scalingTag": "机关↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "同排最前·机关穿透",
+      "desc": "墨家机关连弩，依【机关与悟性】贯通整条横行，附带 25% 破甲！"
+    },
+    "dragon_counter": {
+      "id": "dragon_counter",
+      "name": "龙胆回马枪",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [
+        122,
+        140
+      ],
+      "weaponType": "spear",
+      "scaling": {
+        "mode": "spear_counter",
+        "baseRate": 0.28,
+        "agiGain": 0.009,
+        "spearGain": 0.006
+      },
+      "scalingTag": "身法↑ 枪戟↑",
+      "targetSide": "ally",
+      "shape": "ally_self",
+      "shapeLabel": "自身枪阵反击+护体",
+      "applyBuff": {
+        "type": "shield",
+        "turns": 2,
+        "label": "龙胆护体"
+      },
+      "desc": "赵云招牌上乘枪意！2 回合内获得 30% 减伤与高额闪避反枪率，闪避后以回马枪重创敌手！"
+    },
+    "mojia_aegis": {
+      "id": "mojia_aegis",
+      "name": "墨守玄甲阵",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [
+        34,
+        44
+      ],
+      "weaponType": "mechanism",
+      "scaling": {
+        "mode": "mech_shield",
+        "conMult": 1.2,
+        "mechMult": 1.1
+      },
+      "scalingTag": "体质↑ 机关↑",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方整列机关护盾",
+      "applyBuff": {
+        "type": "shield",
+        "turns": 2,
+        "label": "玄甲护体"
+      },
+      "desc": "墨家守御绝艺！依【体质+机关】为我方整列施加玄甲护盾与 2 回合 30% 减伤！"
+    },
+    "split_mountain": {
+      "id": "split_mountain",
+      "name": "裂山破军斩",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [
+        134,
+        154
+      ],
+      "weaponType": "blade",
+      "armorPen": 0.22,
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "blade"
+      },
+      "scalingTag": "臂力↑↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "同排最前·重刀破甲纵扫",
+      "applyStatus": {
+        "type": "break",
+        "turns": 2,
+        "label": "破甲"
+      },
+      "desc": "纵扫敌方整列，此击无视 22% 外防。命中后另附两回合破甲。"
+    },
+    "baicao_needle": {
+      "id": "baicao_needle",
+      "name": "百草青囊针",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [
+        132,
+        152
+      ],
+      "weaponType": "medical",
+      "cleanse": true,
+      "cleanseKind": "all",
+      "scaling": {
+        "mode": "medical"
+      },
+      "scalingTag": "医术↑↑ 内力↑",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方整列大回春+护体",
+      "applyBuff": {
+        "type": "shield",
+        "turns": 1,
+        "label": "青囊护体"
+      },
+      "desc": "为同列回春，净除各类中毒、灼烧、封招、破甲和迟缓，附一回合 30% 护体减伤。"
+    },
+    "yanzhao_t_sword": {
+      "id": "yanzhao_t_sword",
+      "name": "燕赵三叠剑",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [
+        164,
+        188
+      ],
+      "weaponType": "sword",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "sword"
+      },
+      "scalingTag": "臂力↑ 剑法↑↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同排最前·T字绝学",
+      "applyStatus": {
+        "type": "break",
+        "turns": 2,
+        "label": "破甲"
+      },
+      "desc": "师门金阶绝学！以同排最前敌人为顶点展开 T 字剑阵（4格），附带 2 回合【破甲】。"
+    },
+    "wangyue_cross": {
+      "id": "wangyue_cross",
+      "name": "孤鸿裂空斩",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [
+        176,
+        202
+      ],
+      "weaponType": "sword",
+      "armorPen": 0.25,
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "sword"
+      },
+      "scalingTag": "臂力↑ 剑法↑↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同排最前·十字绝学",
+      "desc": "王越一脉绝世剑招！以同排最前为中心挥出十字剑芒（5格），无视 25% 防御！"
+    },
+    "chunqiu_blade": {
+      "id": "chunqiu_blade",
+      "name": "春秋青龙斩",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [
+        182,
+        210
+      ],
+      "weaponType": "blade",
+      "armorPen": 0.3,
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "blade"
+      },
+      "scalingTag": "臂力↑↑ 刀法↑↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同排最前·T字绝学",
+      "desc": "观关羽演武所悟绝世刀意！T 字刀罡破甲 30%，势不可挡！"
+    },
+    "enemy_talisman_slash": {
+      "id": "enemy_talisman_slash",
+      "name": "黄巾妖符斩",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        95,
+        112
+      ],
+      "weaponType": "sword",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "sword"
+      },
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "同排最前·横行穿透",
+      "desc": "太平道暗桩符剑，贯通一整行。"
+    },
+    "poison_talisman": {
+      "id": "poison_talisman",
+      "name": "五毒蚀骨符",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        88,
+        102
+      ],
+      "weaponType": "poison",
+      "scaling": {
+        "mode": "poison"
+      },
+      "scalingTag": "毒术↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "同排最前·毒瘴纵扫",
+      "applyStatus": {
+        "type": "poison",
+        "turns": 2,
+        "label": "中毒"
+      },
+      "desc": "依【毒术与悟性】撒出蚀骨毒雾，附加 2 回合无视外防的【中毒】！"
+    },
+    "hidden_poison_dart": {
+      "id": "hidden_poison_dart",
+      "name": "暗影飞蝗镖",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        86,
+        100
+      ],
+      "weaponType": "poison",
+      "scaling": {
+        "mode": "poison"
+      },
+      "scalingTag": "毒术↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "snipe_back",
+      "targetPolicy": "rearmost",
+      "shapeLabel": "指定单体·优先后排",
+      "applyStatus": {
+        "type": "poison",
+        "turns": 2,
+        "label": "中毒"
+      },
+      "desc": "锦衣暗哨越过前排，专取最后一列的对手，使其中毒两回合。"
+    },
+    "boss_thunder_t": {
+      "id": "boss_thunder_t",
+      "name": "太平五雷咒",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [
+        165,
+        190
+      ],
+      "weaponType": "poison",
+      "scaling": {
+        "mode": "poison"
+      },
+      "scalingTag": "毒术↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同排最前·T字毒雷",
+      "applyStatus": {
+        "type": "poison",
+        "turns": 2,
+        "label": "中毒"
+      },
+      "desc": "蓄力一回合，向同路最前降下 T 字毒雷。命中后中毒两回合，蓄力时可用点穴打断。"
+    },
+    "yellow_heaven_wrath": {
+      "id": "yellow_heaven_wrath",
+      "name": "黄天雷狱阵",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [
+        185,
+        212
+      ],
+      "weaponType": "poison",
+      "scaling": {
+        "mode": "poison"
+      },
+      "scalingTag": "毒术↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同排最前·十字天雷",
+      "applyStatus": {
+        "type": "break",
+        "turns": 2,
+        "label": "破甲"
+      },
+      "desc": "蓄力一回合，降下十字天雷。命中后破甲两回合，蓄力时可用点穴打断。"
+    },
+    "enemy_fire_oil": {
+      "id": "enemy_fire_oil",
+      "name": "南宗猛火罐",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        102,
+        118
+      ],
+      "weaponType": "mechanism",
+      "scaling": {
+        "mode": "mechanism"
+      },
+      "scalingTag": "机关↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同排最前·T字灼烧",
+      "applyStatus": {
+        "type": "burn",
+        "turns": 2,
+        "damage": 16,
+        "label": "灼烧"
+      },
+      "desc": "火势沿 T 字蔓延，灼烧两回合，每回合损失 16 点气血，无视外防。"
+    },
+    "enemy_shield_slam": {
+      "id": "enemy_shield_slam",
+      "name": "铁壁震岳撞",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [
+        96,
+        112
+      ],
+      "weaponType": "blade",
+      "scaling": {
+        "mode": "weapon",
+        "weaponKey": "blade"
+      },
+      "scalingTag": "臂力↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同排最前·单体破甲",
+      "applyStatus": {
+        "type": "break",
+        "turns": 1,
+        "label": "破甲"
+      },
+      "onHitShield": 55,
+      "desc": "命中后破甲一回合，施招者同时获得 55 点护盾。"
+    },
+    "mengde_sword": {
+      "id": "mengde_sword",
+      "name": "孟德短歌剑",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [136,158],
+      "weaponType": "sword",
+      "scaling": {"mode":"weapon","weaponKey":"sword"},
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "横扫敌方整列，无视 20% 外防。全队随之振奋，两回合外功伤害提高 15%。",
+      "armorPen": 0.2,
+      "attrBuff": {"label":"曹军锐气","scope":"team","turns":2,"stats":{"dmgDealPct":0.15}}
+    },
+    "weiwu_whip": {
+      "id": "weiwu_whip",
+      "name": "魏武挥鞭",
+      "tier": "epic",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"ally_buff"},
+      "scalingTag": "阵法 · 全军号令",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "全队立即回复 1 点真气，两回合轻功 +10、会心 +12%。",
+      "teamQi": 1,
+      "attrBuff": {"label":"魏武军威","turns":2,"stats":{"speedDelta":10,"critBonus":0.12}}
+    },
+    "youxia_gale": {
+      "id": "youxia_gale",
+      "name": "游侠疾风剑",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [110,128],
+      "weaponType": "sword",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"agi":90,"sword":140}},
+      "scalingTag": "身法↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同路最前·单人",
+      "desc": "快剑取同路首敌。命中后轻身一回合，闪避提高 18%。",
+      "attrBuff": {"scope":"self","onHit":true,"label":"轻身","turns":1,"stats":{"dodgeBonus":0.18}}
+    },
+    "polang_lunge": {
+      "id": "polang_lunge",
+      "name": "破浪突刺",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [116,132],
+      "weaponType": "sword",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"agi":90,"sword":140}},
+      "scalingTag": "身法↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "横行穿透",
+      "desc": "剑势破浪而过，贯穿同路前中后三人。"
+    },
+    "elai_shatter": {
+      "id": "elai_shatter",
+      "name": "恶来裂甲击",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [142,164],
+      "weaponType": "spear",
+      "scaling": {"mode":"composite","base":0.26,"divisors":{"str":85,"con":140,"spear":160}},
+      "scalingTag": "臂力↑ 体质↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同路最前·单人",
+      "desc": "锤击同路最前一人，破盾威力为平常的 1.8 倍，命中后破甲两回合。",
+      "shieldDamage": 1.8,
+      "applyStatus": {"type":"break","turns":2,"ratio":0.3,"label":"破甲"}
+    },
+    "halberd_cyclone": {
+      "id": "halberd_cyclone",
+      "name": "双戟旋风斩",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [132,152],
+      "weaponType": "spear",
+      "scaling": {"mode":"weapon","weaponKey":"spear"},
+      "scalingTag": "臂力↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "横扫敌方整列，无视 22% 外防。自身带盾时伤害额外提高 18%。",
+      "armorPen": 0.22,
+      "shieldedBonus": 0.18
+    },
+    "iron_guardian": {
+      "id": "iron_guardian",
+      "name": "铁血护主",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [38,48],
+      "weaponType": "fist",
+      "scaling": {"mode":"dual_shield","conMult":1.8,"strMult":1.2},
+      "scalingTag": "体质↑ 臂力↑",
+      "targetSide": "ally",
+      "shape": "ally_self",
+      "shapeLabel": "自身",
+      "desc": "为自己架盾，回复 12% 气血，两回合内减伤 35%。",
+      "selfHealPct": 0.12,
+      "applyBuff": {"type":"shield","label":"铁血护体","turns":2,"reduction":0.35}
+    },
+    "wuqin_vitality": {
+      "id": "wuqin_vitality",
+      "name": "五禽鹿猿诀",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [124,142],
+      "weaponType": "medical",
+      "scaling": {"mode":"medical","secondary":"con"},
+      "scalingTag": "医术↑↑ 体质↑",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方同列",
+      "desc": "为同列回春，净除各类中毒和破甲。两回合内毒发伤害减半。",
+      "cleanse": true,
+      "cleanseKind": "poison_armor",
+      "applyBuff": {"type":"anti_poison","turns":2,"label":"抗毒护体","multiplier":0.5}
+    },
+    "qingnang_upright": {
+      "id": "qingnang_upright",
+      "name": "青囊正气针",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [115,132],
+      "weaponType": "medical",
+      "scaling": {"mode":"medical"},
+      "scalingTag": "医术↑ 内力↑",
+      "targetSide": "ally",
+      "shape": "ally_single",
+      "shapeLabel": "我方单人",
+      "desc": "为一位同伴调顺气息，回复气血并净除中毒和破甲。",
+      "cleanse": true,
+      "cleanseKind": "poison_armor"
+    },
+    "qingnang_salvation": {
+      "id": "qingnang_salvation",
+      "name": "青囊渡厄诀",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [145,168],
+      "weaponType": "medical",
+      "scaling": {"mode":"medical"},
+      "scalingTag": "医术↑↑ 内力↑",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "为全队回春，涤除剧毒、封招、破甲等异常，一回合内护体减伤 25%。",
+      "cleanse": true,
+      "cleanseKind": "all",
+      "applyBuff": {"type":"shield","turns":1,"reduction":0.25,"label":"渡厄护体"}
+    },
+    "tiger_roar": {
+      "id": "tiger_roar",
+      "name": "百兽威压",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [85,98],
+      "weaponType": "fist",
+      "scaling": {"mode":"weapon","weaponKey":"fist"},
+      "scalingTag": "臂力↑ 拳爪↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "虎啸震彻山涧，敌方整列破甲两回合。自身狂怒两回合，伤害提高 20%。",
+      "applyStatus": {"type":"break","label":"破甲","turns":2},
+      "attrBuff": {"scope":"self","label":"狂怒","turns":2,"stats":{"dmgDealPct":0.2}}
+    },
+    "tiger_pounce": {
+      "id": "tiger_pounce",
+      "name": "裂石猛扑",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [156,180],
+      "weaponType": "fist",
+      "scaling": {"mode":"weapon","weaponKey":"fist"},
+      "scalingTag": "臂力↑ 拳爪↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "横行穿透",
+      "desc": "巨虎越涧扑击，贯穿同路，无视 28% 外防。",
+      "armorPen": 0.28
+    },
+    "puppet_cannon": {
+      "id": "puppet_cannon",
+      "name": "南宗玄铁连矢",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [124,144],
+      "weaponType": "mechanism",
+      "scaling": {"mode":"mechanism"},
+      "scalingTag": "机关↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "横行穿透",
+      "desc": "铁傀发难，连矢贯穿同路，无视 30% 外防。",
+      "armorPen": 0.3
+    },
+    "dark_execution": {
+      "id": "dark_execution",
+      "name": "暗司绝命刺",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [198,228],
+      "weaponType": "sword",
+      "scaling": {"mode":"weapon","weaponKey":"sword"},
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "snipe_back",
+      "shapeLabel": "蓄力·气血最低者",
+      "desc": "蓄力一回合，越过前排直取气血最低者。可用点穴提前打断。",
+      "targetPolicy": "lowest_hp"
+    },
+    "reflect_iron_bell": {
+      "id": "reflect_iron_bell",
+      "name": "虎贲金钟震",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "fist",
+      "scaling": {"mode":"reflect_stance"},
+      "scalingTag": "体质↑ 反震上限 45%",
+      "targetSide": "ally",
+      "shape": "ally_self",
+      "shapeLabel": "自身",
+      "desc": "两回合护体减伤 20%。遭直接攻击时按体质与武学重数反震，最高反震 45%。",
+      "reflect": {"label":"金钟反震","turns":2,"baseRate":0.18,"perCon":0.0045,"minRate":0.18,"maxRate":0.45},
+      "applyBuff": {"type":"shield","turns":2,"label":"金钟护体","reduction":0.2}
+    },
+    "reflect_taishan": {
+      "id": "reflect_taishan",
+      "name": "不动泰山壁",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "fist",
+      "scaling": {"mode":"reflect_stance"},
+      "scalingTag": "体质↑ 反震上限 56%",
+      "targetSide": "ally",
+      "shape": "ally_self",
+      "shapeLabel": "自身",
+      "desc": "两回合减伤 30%，立刻获得 25 加自身体质的护盾。遇直接攻击反震，最高 56%。",
+      "reflect": {"label":"泰山反震","turns":2,"baseRate":0.24,"perCon":0.0055,"minRate":0.24,"maxRate":0.56,"flatShield":25,"conShield":1},
+      "applyBuff": {"type":"shield","turns":2,"label":"泰山护体","reduction":0.3}
+    },
+    "reflect_qiankun": {
+      "id": "reflect_qiankun",
+      "name": "乾坤借力大法",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "fist",
+      "scaling": {"mode":"reflect_stance"},
+      "scalingTag": "体质↑ 反震上限 68%",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方同列",
+      "desc": "同列两回合减伤 25%，各按自身体质借力反震，每次成功反震回 1 气。",
+      "reflect": {"label":"乾坤反震","turns":2,"baseRate":0.3,"perCon":0.006,"minRate":0.3,"maxRate":0.68,"qiGain":1},
+      "applyBuff": {"type":"shield","turns":2,"label":"乾坤护体","reduction":0.25}
+    },
+    "dispel_break_qi": {
+      "id": "dispel_break_qi",
+      "name": "散灵破势剑",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [82,96],
+      "weaponType": "sword",
+      "scaling": {"mode":"dispel_strike","weaponKey":"sword"},
+      "scalingTag": "悟性↑ 内力↑ 破法",
+      "targetSide": "enemy",
+      "shape": "front_row",
+      "shapeLabel": "同路最前·单人",
+      "desc": "攻击同路最前一人，命中后有机会驱散一项增益，优先破除反震。",
+      "dispel": {"baseRate":0.35,"perInt":0.007,"secondary":"nei","perSecondary":0.004,"minRate":0.35,"maxRate":0.8,"count":1}
+    },
+    "dispel_needle_wind": {
+      "id": "dispel_needle_wind",
+      "name": "分筋错骨银针",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [94,110],
+      "weaponType": "medical",
+      "scaling": {"mode":"dispel_strike","altAttr":"nei","weaponKey":"fist"},
+      "scalingTag": "悟性↑ 医术↑ 破法",
+      "targetSide": "enemy",
+      "shape": "snipe_back",
+      "shapeLabel": "无视前排·指定单人",
+      "desc": "可指定任意敌人。命中后破甲一回合，并有机会驱散一至两项增益。",
+      "dispel": {"baseRate":0.42,"perInt":0.0075,"secondary":"medical","perSecondary":0.0045,"minRate":0.45,"maxRate":0.9,"count":2,"minCount":1},
+      "applyStatus": {"type":"break","turns":1,"label":"破甲"}
+    },
+    "dispel_taixu": {
+      "id": "dispel_taixu",
+      "name": "太虚无极斩",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [138,160],
+      "weaponType": "sword",
+      "scaling": {"mode":"dispel_strike","weaponKey":"sword"},
+      "scalingTag": "悟性↑ 阵法↑ 破法",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "横扫整列，每人最多驱散两项增益。每驱散一项，追加本击 12% 的伤害。",
+      "dispel": {"baseRate":0.52,"perInt":0.008,"secondary":"formation","perSecondary":0.0045,"minRate":0.55,"maxRate":0.95,"count":2,"bonusPerBuff":0.12}
+    },
+    "buff_gallop_qi": {
+      "id": "buff_gallop_qi",
+      "name": "疾风助威诀",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"ally_buff"},
+      "scalingTag": "身法 · 臂力 · 会心",
+      "targetSide": "ally",
+      "shape": "ally_single",
+      "shapeLabel": "我方单人",
+      "desc": "鼓舞一位同伴。三回合内，身法 +10、臂力 +8、会心 +10%。",
+      "attrBuff": {"turns":3,"label":"疾风助威","stats":{"agi":10,"str":8,"critBonus":0.1}}
+    },
+    "buff_steady_mind": {
+      "id": "buff_steady_mind",
+      "name": "浩然守元气",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"ally_buff"},
+      "scalingTag": "体质 · 内力 · 外防",
+      "targetSide": "ally",
+      "shape": "ally_single",
+      "shapeLabel": "我方单人",
+      "desc": "稳住一位同伴的根基。三回合内，体质 +10、内力 +8、外防 +20%。",
+      "attrBuff": {"turns":3,"label":"浩然守元","stats":{"con":10,"nei":8,"defenseMultiplier":1.2}}
+    },
+    "buff_war_drum": {
+      "id": "buff_war_drum",
+      "name": "燕赵悲歌阵",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"ally_buff"},
+      "scalingTag": "臂力 · 身法 · 伤害",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方同列",
+      "desc": "激励同列侠士。三回合内，臂力 +12、身法 +10、外功伤害 +18%。",
+      "attrBuff": {"turns":3,"label":"燕赵悲歌","stats":{"str":12,"agi":10,"dmgDealPct":0.18}}
+    },
+    "buff_jiuzhou_banner": {
+      "id": "buff_jiuzhou_banner",
+      "name": "九州虎贲令",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"ally_buff"},
+      "scalingTag": "力体身 · 伤害 · 减伤",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "全队两回合内臂力、体质、身法各 +12，外功伤害 +20%，减伤 15%。",
+      "attrBuff": {"turns":2,"label":"九州虎贲","stats":{"str":12,"con":12,"agi":12,"dmgDealPct":0.2,"dmgReducePct":0.15}}
+    },
+    "heifeng_cleave": {
+      "id": "heifeng_cleave",
+      "name": "黑风裂地斩",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [144,166],
+      "weaponType": "blade",
+      "scaling": {"mode":"weapon","weaponKey":"blade"},
+      "scalingTag": "臂力↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同路最前·丁字",
+      "desc": "借重刀余势震开敌阵，丁字刀罡无视 25% 外防。",
+      "armorPen": 0.25
+    },
+    "iron_comrade": {
+      "id": "iron_comrade",
+      "name": "铁血护乡",
+      "tier": "mid",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [32,40],
+      "weaponType": "fist",
+      "scaling": {"mode":"dual_shield","conMult":1.5,"strMult":1.2},
+      "scalingTag": "体质↑ 臂力↑",
+      "targetSide": "ally",
+      "shape": "ally_col",
+      "shapeLabel": "我方同列",
+      "desc": "架盾护身，同列同伴两回合内获得 20% 护体减伤。",
+      "shieldSelfOnly": true,
+      "targetPolicy": "caster",
+      "applyBuff": {"type":"shield","turns":2,"reduction":0.2,"label":"护乡"}
+    },
+    "tiger_flame_blade": {
+      "id": "tiger_flame_blade",
+      "name": "猛虎烈焰斩",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [156,180],
+      "weaponType": "blade",
+      "scaling": {"mode":"weapon","weaponKey":"blade"},
+      "scalingTag": "臂力↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "横扫一列，无视 28% 外防，命中后灼烧两回合，每回合损血 20。",
+      "armorPen": 0.28,
+      "applyStatus": {"type":"burn","label":"灼烧","turns":2,"damage":20}
+    },
+    "jiangdong_roar": {
+      "id": "jiangdong_roar",
+      "name": "江东虎啸",
+      "tier": "epic",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"ally_buff"},
+      "scalingTag": "轻功 · 伤害",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "号令全军，两回合内全队伤害 +18%、轻功 +10。",
+      "attrBuff": {"turns":2,"label":"江东虎啸","stats":{"dmgDealPct":0.18,"speedDelta":10}}
+    },
+    "shadow_sword_step": {
+      "id": "shadow_sword_step",
+      "name": "剑圣残影步",
+      "tier": "epic",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [108,128],
+      "weaponType": "sword",
+      "scaling": {"mode":"evade_stance","baseRate":0.32,"agiGain":0.014,"strPenalty":0.008},
+      "scalingTag": "身法↑↑ 臂力↓",
+      "targetSide": "ally",
+      "shape": "ally_self",
+      "shapeLabel": "自身",
+      "desc": "两回合内以残影闪避。成功避开攻势后反击，必定会心。",
+      "counterCrit": true
+    },
+    "ice_toad_snipe": {
+      "id": "ice_toad_snipe",
+      "name": "冰蟾无影刺",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [145,165],
+      "weaponType": "poison",
+      "scaling": {"mode":"poison"},
+      "scalingTag": "毒术↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "snipe_back",
+      "shapeLabel": "无视前排·指定单人",
+      "desc": "越过前阵指定一人，命中后附三回合剧毒。",
+      "applyStatus": {"type":"severe_poison","turns":3,"label":"剧毒","power":1.5}
+    },
+    "venom_bloom": {
+      "id": "venom_bloom",
+      "name": "万毒蚀心雾",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [178,204],
+      "weaponType": "poison",
+      "scaling": {"mode":"poison"},
+      "scalingTag": "毒术↑↑ 悟性↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同路最前·丁字",
+      "desc": "丁字毒雾笼罩敌阵。目标已中毒时，伤害额外提高 45%。",
+      "poisonedBonus": 0.45
+    },
+    "bazhen_sword": {
+      "id": "bazhen_sword",
+      "name": "八阵归元剑",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [183,210],
+      "weaponType": "formation",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"nei":95,"formation":140}},
+      "scalingTag": "内力↑ 阵法↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同路最前·十字",
+      "desc": "内力化剑，结成十字。命中后全队回复 1 点真气。",
+      "teamQiOnHit": 1
+    },
+    "yuanzhi_stratagem": {
+      "id": "yuanzhi_stratagem",
+      "name": "元直奇谋",
+      "tier": "epic",
+      "cost": 2,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "formation",
+      "scaling": {"mode":"tactical_dispel"},
+      "scalingTag": "阵法 · 破解护体",
+      "targetSide": "enemy",
+      "shape": "enemy_all",
+      "shapeLabel": "敌方全体",
+      "desc": "破除敌方全体的护体与增益，并使其破甲 25%，持续两回合。",
+      "dispel": {"certain":true,"count":4},
+      "applyStatus": {"type":"break","ratio":0.25,"turns":2,"label":"破甲"}
+    },
+    "sun_pierce_arrow": {
+      "id": "sun_pierce_arrow",
+      "name": "猿臂贯日箭",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [192,222],
+      "weaponType": "dart",
+      "scaling": {"mode":"weapon","weaponKey":"dart"},
+      "scalingTag": "臂力↑ 暗器↑",
+      "targetSide": "enemy",
+      "shape": "snipe_back",
+      "shapeLabel": "无视前排·指定单人",
+      "desc": "指定任意敌人，无视 35% 外防。若将其击倒，立即回复 2 气。",
+      "armorPen": 0.35,
+      "onKillQi": 2
+    },
+    "twin_volley": {
+      "id": "twin_volley",
+      "name": "连珠落雁矢",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [144,166],
+      "weaponType": "dart",
+      "scaling": {"mode":"weapon","weaponKey":"dart"},
+      "scalingTag": "臂力↑ 暗器↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "横行穿透",
+      "desc": "连珠箭贯穿同路，命中者两回合内轻功降低 10。",
+      "applyStatus": {"type":"slow","delta":-10,"label":"迟缓","turns":2}
+    },
+    "feigong_dome": {
+      "id": "feigong_dome",
+      "name": "非攻天罗盾",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "mechanism",
+      "scaling": {"mode":"mech_shield","conMult":1.1,"mechMult":1.3},
+      "scalingTag": "体质↑ 机关↑",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "全队获得玄甲盾，两回合内护体减伤 30%，反震 25%。",
+      "applyBuff": {"type":"shield","label":"非攻护体","turns":2,"reduction":0.3},
+      "reflect": {"fixed":0.25,"label":"非攻反震","turns":2}
+    },
+    "duanhan_extinction": {
+      "id": "duanhan_extinction",
+      "name": "断汉绝灭剑",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [235,268],
+      "weaponType": "sword",
+      "scaling": {"mode":"weapon","weaponKey":"sword"},
+      "scalingTag": "臂力↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同路最前·十字",
+      "desc": "蓄力一回合，引十字剑芒，无视 35% 外防，命中后中毒两回合。",
+      "armorPen": 0.35,
+      "applyStatus": {"type":"poison","label":"中毒","turns":2}
+    },
+    "xianzhen_vow": {
+      "id": "xianzhen_vow",
+      "name": "陷阵死志",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [38,48],
+      "weaponType": "fist",
+      "scaling": {"mode":"dual_shield","conMult":1.2,"strMult":0.9},
+      "scalingTag": "体质↑ 臂力↑",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "陷阵营并肩结盾，全队获得两回合 30% 护体减伤。",
+      "applyBuff": {"type":"shield","label":"陷阵护体","turns":2,"reduction":0.3}
+    },
+    "iron_pride": {
+      "id": "iron_pride",
+      "name": "铁血斩骄",
+      "tier": "epic",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [159,184],
+      "weaponType": "blade",
+      "scaling": {"mode":"weapon","weaponKey":"blade"},
+      "scalingTag": "臂力↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "挥刀横扫一列，无视 30% 外防。",
+      "armorPen": 0.3
+    },
+    "xiaoyao_halberd": {
+      "id": "xiaoyao_halberd",
+      "name": "逍遥破阵戟",
+      "tier": "high",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [178,206],
+      "weaponType": "spear",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"agi":90,"spear":140}},
+      "scalingTag": "身法↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "横行穿透",
+      "desc": "依身法破阵，穿行而过。每次会心或击倒敌人时，额外回复 1 气。",
+      "onCritQi": 1,
+      "onKillQi": 1
+    },
+    "chitu_snow": {
+      "id": "chitu_snow",
+      "name": "赤兔踏雪戟",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 2,
+      "powerRange": [160,185],
+      "weaponType": "spear",
+      "scaling": {"mode":"weapon","weaponKey":"spear"},
+      "scalingTag": "臂力↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "pierce_row",
+      "shapeLabel": "横行穿透",
+      "desc": "踏雪飞驰，一戟贯穿同路前中后排，回复 2 点真气。"
+    },
+    "wushuang_halberd": {
+      "id": "wushuang_halberd",
+      "name": "无双鬼神画戟",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [250,290],
+      "weaponType": "spear",
+      "scaling": {"mode":"weapon","weaponKey":"spear"},
+      "scalingTag": "臂力↑↑ 枪戟↑↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同路最前·十字",
+      "desc": "吕布每逢第二回合横戟破阵，十字攻势无视 40% 外防。",
+      "armorPen": 0.4,
+      "freeAction": true
+    },
+    "xiliang_blade": {
+      "id": "xiliang_blade",
+      "name": "西凉斩将刀",
+      "tier": "high",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [215,245],
+      "weaponType": "blade",
+      "scaling": {"mode":"weapon","weaponKey":"blade"},
+      "scalingTag": "臂力↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "t_shape",
+      "shapeLabel": "同路最前·丁字",
+      "desc": "刀锋直取前军，波及丁字范围，无视 35% 外防。",
+      "armorPen": 0.35
+    },
+    "jinfan_bell": {
+      "id": "jinfan_bell",
+      "name": "锦帆铃动破浪斩",
+      "tier": "high",
+      "cost": 3,
+      "qiGain": 0,
+      "powerRange": [188,218],
+      "weaponType": "blade",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"agi":90,"blade":140}},
+      "scalingTag": "身法↑ 刀法↑",
+      "targetSide": "enemy",
+      "shape": "sweep_col",
+      "shapeLabel": "纵列横扫",
+      "desc": "铃声急促，刀势横扫一列。此击会心提高 20%，每次会心回复 1 气。",
+      "critBonus": 0.2,
+      "onCritQi": 1
+    },
+    "qitan_dragon_spear": {
+      "id": "qitan_dragon_spear",
+      "name": "七探蛇盘神枪",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [195,225],
+      "weaponType": "spear",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"agi":90,"spear":140}},
+      "scalingTag": "身法↑ 枪戟↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同路最前·十字",
+      "desc": "十字枪势无视 30% 外防，出招后自动进入两回合龙胆反枪架势。",
+      "armorPen": 0.3,
+      "followStance": "dragon_counter"
+    },
+    "xianzhen_unbroken": {
+      "id": "xianzhen_unbroken",
+      "name": "陷阵无双壁",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [0,0],
+      "weaponType": "fist",
+      "scaling": {"mode":"dual_shield","conMult":1.4,"strMult":1.1},
+      "scalingTag": "体质↑ 臂力↑",
+      "targetSide": "ally",
+      "shape": "ally_all",
+      "shapeLabel": "我方全体",
+      "desc": "全队架盾，两回合内护体减伤 35%，免疫震退与碰撞。",
+      "applyBuff": {"type":"shield","label":"无双壁","turns":2,"reduction":0.35,"noKnockback":true}
+    },
+    "guhong_jiuzhou": {
+      "id": "guhong_jiuzhou",
+      "name": "孤鸿照九州",
+      "tier": "high",
+      "cost": 4,
+      "qiGain": 0,
+      "powerRange": [215,250],
+      "weaponType": "sword",
+      "scaling": {"mode":"composite","base":0.28,"divisors":{"str":125,"agi":175,"sword":140}},
+      "scalingTag": "臂力↑ 身法↑ 剑法↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同路最前·十字",
+      "desc": "十字剑意无视 35% 外防，另附两回合破甲。命中后全队回复 10% 气血和 1 点真气。",
+      "armorPen": 0.35,
+      "applyStatus": {"type":"break","turns":2,"label":"破甲"},
+      "teamQiOnHit": 1,
+      "teamHealOnHit": 0.1
+    },
+    "duanhan_final": {
+      "id": "duanhan_final",
+      "name": "断汉绝命剑阵",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [260,298],
+      "weaponType": "sword",
+      "scaling": {"mode":"weapon","weaponKey":"sword"},
+      "scalingTag": "臂力↑↑ 剑法↑↑",
+      "targetSide": "enemy",
+      "shape": "cross",
+      "shapeLabel": "同路最前·十字",
+      "desc": "蓄力一回合，十字剑阵无视 40% 外防。命中者身受剧毒。",
+      "armorPen": 0.4,
+      "applyStatus": {"type":"severe_poison","turns":3,"label":"剧毒","power":1.5}
+    },
+    "xiliang_charge": {
+      "id": "xiliang_charge",
+      "name": "西凉踏天铁骑",
+      "tier": "high",
+      "cost": 0,
+      "qiGain": 0,
+      "powerRange": [245,280],
+      "weaponType": "spear",
+      "scaling": {"mode":"weapon","weaponKey":"spear"},
+      "scalingTag": "臂力↑↑ 枪戟↑↑",
+      "targetSide": "enemy",
+      "shape": "enemy_all",
+      "shapeLabel": "敌方全体",
+      "desc": "蓄力一回合，重骑踏阵直冲全队。命中者破甲两回合。",
+      "applyStatus": {"type":"break","turns":2,"label":"破甲"}
+    }
+  }
+}

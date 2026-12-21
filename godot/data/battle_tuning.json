@@ -1,0 +1,108 @@
+{
+  "BATTLE_TUNING": {
+    "medicines": {
+      "blood_powder": { "hpRegenPct": 0.03 },
+      "qi_pill": { "startQi": 1 },
+      "antidote_pill": { "poisonMultiplier": 0.75 },
+      "revival_powder": { "hpRatio": 0.33 }
+    },
+    "chapterEffects": {
+      "T2": [
+        {
+          "flag": "FLAG_T2_SHRINE_SECRET_ELIXIR",
+          "effects": [
+            {"name":"玄阳壮骨","target":"player","stats":{"str":5,"con":5,"hp":35}},
+            {"name":"冰心通神","target":"player","stats":{"agi":5,"int":5,"medical":6},"startQiDelta":1}
+          ]
+        }
+      ],
+      "T4": [
+        {
+          "flag": "FLAG_T4_LONGHU_ELIXIR",
+          "effects": [
+            {"name":"龙虎丹","target":"player","stats":{"str":4,"con":4,"hp":35}}
+          ]
+        }
+      ]
+    },
+    "encounters": {
+      "t1_changshan_raid": { "retreatBelowPct": 35 },
+      "t1_zhoucang_spar": { "angryAttackBonus": 0.22, "angryCritBonus": 0.1 },
+      "t1_night_scout": { "silentRounds": 2 },
+      "t1_boss_zhangliang": { "rageBelowPct": 40 }
+    },
+    "attributes": {
+      "hpBase": 75,
+      "hpPerCon": 4.5,
+      "defPerCon": 0.85,
+      "defPerNei": 0.25,
+      "speedBase": 10,
+      "critBase": 0.05,
+      "critPerAgi": 0.0025,
+      "critPerInt": 0.002,
+      "critMin": 0.05,
+      "critMax": 0.45,
+      "dodgeBase": 0.02,
+      "dodgePerAgi": 0.002
+    },
+    "damage": {
+      "weaponBase": 0.28,
+      "attributeDivisor": 95,
+      "weaponDivisor": 140,
+      "mechanismBase": 0.28,
+      "poisonBase": 0.26,
+      "artDivisor": 80,
+      "intDivisor": 130,
+      "defenseConstant": 75,
+      "penetrationCap": 0.75,
+      "breakPenetration": 0.3,
+      "shieldReduction": 0.3,
+      "reductionCap": 0.65,
+      "critMultiplier": 1.45,
+      "minimum": 8,
+      "collisionRatio": 0.35
+    },
+    "counter": {
+      "swordPower": 88,
+      "spearPower": 112,
+      "agilityDivisor": 85,
+      "minimum": 14,
+      "qiGain": 1,
+      "ratePerLevel": 0.03,
+      "swordMinRate": 0.12,
+      "spearMinRate": 0.2,
+      "maxRate": 0.78,
+      "stanceTurns": 2
+    },
+    "healing": {
+      "base": 0.2,
+      "medicalDivisor": 110,
+      "neiDivisor": 200
+    },
+    "poison": {
+      "base": 10,
+      "perPoint": 0.45,
+      "minimumRatio": 0.35,
+      "medicalDivisor": 110
+    },
+    "formation": { "artStep": 20, "bonusPerStep": 0.1 },
+    "reflect": { "perLevel": 0.025, "cap": 0.68, "minDamage": 10 },
+    "dispel": { "perLevel": 0.04 },
+    "unprepared": {
+      "target": "enemy", "name": "严阵以待", "durationTurns": 0,
+      "firstStrike": true, "startQiDelta": 2, "qiRegenDelta": 1, "dmgDealPct": 0.35, "dmgReducePct": 0.30
+    },
+    "partialUnprepared": {
+      "target": "enemy", "name": "余阵未散", "durationTurns": 0,
+      "dmgDealPct": 0.15, "dmgReducePct": 0.15
+    },
+    "turns": {
+      "minimumRegen": 6,
+      "skipShieldAbove": 20,
+      "healBelowPct": 60,
+      "bossHealBelowPct": 70,
+      "stunFallback": {"type": "slow", "turns": 1, "delta": -12, "label": "迟缓"},
+      "statusPenalty": 25
+    }
+  }
+}

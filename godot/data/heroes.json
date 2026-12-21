@@ -1,0 +1,659 @@
+{
+  "CHARACTER_TEMPLATES": {
+    "protagonist": {
+      "id": "protagonist",
+      "name": "林昭",
+      "title": "游侠剑客传人",
+      "role": "剑客 / 可走刚猛或轻灵流",
+      "personality": "沉稳果决 · 剑胆琴心",
+      "bio": "燕赵隐世剑客门下弟子，师父因一封洛阳密信下落不明，遂与师姐携剑下山，在乱世烽烟中寻找师门与苍生之道。",
+      "color": "#d9a441",
+      "spriteStyle": "swordsman",
+      "palette": {
+        "cloak": "#2c4c6b",
+        "robe": "#e8dfd0",
+        "hair": "#1d1917",
+        "accent": "#d9a441"
+      },
+      "attrs": {
+        "str": 20,
+        "con": 20,
+        "agi": 23,
+        "nei": 18,
+        "int": 24
+      },
+      "weapons": {
+        "sword": 26,
+        "blade": 10,
+        "spear": 8,
+        "fist": 14,
+        "dart": 8
+      },
+      "arts": {
+        "medical": 8,
+        "poison": 5,
+        "mechanism": 14,
+        "formation": 18
+      },
+      "baseQi": {
+        "maxQi": 5,
+        "startQi": 1
+      },
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "accessory": null
+      },
+      "affinity": 50,
+      "bond": {
+        "threshold": 0,
+        "name": "燕赵剑心",
+        "desc": "主角剑道底蕴：剑法造诣 +3",
+        "stats": {
+          "sword": 3
+        }
+      },
+      "shouts": [
+        "剑出燕赵，破！",
+        "看我这一剑！",
+        "莫小看江湖游侠！"
+      ],
+      "defaultPos": {
+        "row": 1,
+        "col": 0
+      },
+      "equippedSkills": [
+        "basic_sword",
+        "pierce_cloud"
+      ],
+      "neigong": "daoyin_basic",
+      "meridians": []
+    },
+    "su_qingyi": {
+      "id": "su_qingyi",
+      "name": "苏清漪",
+      "title": "同门师姐",
+      "role": "医家灵剑 / 高身法轻灵流",
+      "personality": "外柔内刚 · 妙手仁心",
+      "bio": "林昭同门师姐，自幼随师父习剑并旁通医理针砭。虽不喜杀伐，但在师弟身陷险境时从不退缩半步。",
+      "color": "#52b88a",
+      "spriteStyle": "maiden",
+      "palette": {
+        "cloak": "#2d6e5a",
+        "robe": "#f0ece1",
+        "hair": "#211c1a",
+        "accent": "#7ce0b2"
+      },
+      "attrs": {
+        "str": 12,
+        "con": 16,
+        "agi": 28,
+        "nei": 24,
+        "int": 22
+      },
+      "weapons": {
+        "sword": 18,
+        "blade": 4,
+        "spear": 4,
+        "fist": 20,
+        "dart": 10
+      },
+      "arts": {
+        "medical": 34,
+        "poison": 10,
+        "mechanism": 8,
+        "formation": 12
+      },
+      "baseQi": {
+        "maxQi": 5,
+        "startQi": 2
+      },
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "accessory": null
+      },
+      "affinity": 35,
+      "bond": {
+        "threshold": 30,
+        "name": "同门相护",
+        "desc": "羁绊达 30 激活：医术 +6，气血 +15",
+        "stats": {
+          "medical": 6,
+          "hp": 15
+        }
+      },
+      "shouts": [
+        "师弟小心，我来护法！",
+        "青囊回春，百毒皆消！",
+        "莫要轻举妄动！"
+      ],
+      "defaultPos": {
+        "row": 0,
+        "col": 1
+      },
+      "equippedSkills": [
+        "basic_needle",
+        "qingxin_heal"
+      ],
+      "neigong": "daoyin_basic",
+      "meridians": []
+    },
+    "zhao_yun": {
+      "id": "zhao_yun",
+      "name": "赵云",
+      "title": "常山青年豪杰（字子龙）",
+      "role": "前排枪客 / 龙胆闪避反击",
+      "personality": "忠勇仁厚 · 胆大心细",
+      "bio": "常山真定人，生得姿颜雄伟、武艺超群。黄巾初起之际率乡里子弟护卫桑梓，与林昭不打不相识，誓以仁义平乱世。",
+      "color": "#6ec4e8",
+      "spriteStyle": "spearman",
+      "palette": {
+        "cloak": "#2d577a",
+        "robe": "#f2f4f7",
+        "hair": "#18181a",
+        "accent": "#78d2f5"
+      },
+      "attrs": {
+        "str": 24,
+        "con": 24,
+        "agi": 31,
+        "nei": 22,
+        "int": 24
+      },
+      "weapons": {
+        "sword": 18,
+        "blade": 10,
+        "spear": 38,
+        "fist": 16,
+        "dart": 10
+      },
+      "arts": {
+        "medical": 10,
+        "poison": 5,
+        "mechanism": 10,
+        "formation": 22
+      },
+      "baseQi": {
+        "maxQi": 5,
+        "startQi": 2
+      },
+      "equipment": {
+        "weapon": "silver_spear",
+        "armor": null,
+        "accessory": null
+      },
+      "affinity": 25,
+      "bond": {
+        "threshold": 30,
+        "name": "常山之誓",
+        "desc": "羁绊达 30 激活：身法 +4，枪戟 +6",
+        "stats": {
+          "agi": 4,
+          "spear": 6
+        }
+      },
+      "shouts": [
+        "常山赵子龙在此，休伤百姓！",
+        "七探盘蛇，枪出如龙！",
+        "一身都是胆！"
+      ],
+      "defaultPos": {
+        "row": 0,
+        "col": 0
+      },
+      "equippedSkills": [
+        "basic_spear",
+        "changshan_spear",
+        "dragon_counter"
+      ],
+      "neigong": "longdan_heart",
+      "meridians": [
+        "qiao1"
+      ]
+    },
+    "mo_heng": {
+      "id": "mo_heng",
+      "name": "墨衡",
+      "title": "墨家机关游侠",
+      "role": "重装铁壁 / 机关阵法大师",
+      "personality": "嘴硬心热 · 巧思绝伦",
+      "bio": "燕赵墨家矩子旁支传人，不屑世家倾轧，专以机关巧术与守御阵法救民水火。看似冷僻木讷，实则最重义气。",
+      "color": "#6b94c7",
+      "spriteStyle": "armored",
+      "palette": {
+        "cloak": "#3f4959",
+        "robe": "#4f3e2e",
+        "hair": "#26211e",
+        "accent": "#8cbce8"
+      },
+      "attrs": {
+        "str": 26,
+        "con": 30,
+        "agi": 16,
+        "nei": 20,
+        "int": 28
+      },
+      "weapons": {
+        "sword": 10,
+        "blade": 22,
+        "spear": 12,
+        "fist": 18,
+        "dart": 28
+      },
+      "arts": {
+        "medical": 8,
+        "poison": 12,
+        "mechanism": 40,
+        "formation": 32
+      },
+      "baseQi": {
+        "maxQi": 5,
+        "startQi": 2
+      },
+      "equipment": {
+        "weapon": "mojia_crossbow",
+        "armor": null,
+        "accessory": null
+      },
+      "affinity": 25,
+      "bond": {
+        "threshold": 30,
+        "name": "非攻兼爱",
+        "desc": "羁绊达 30 激活：机关 +6，阵法 +6",
+        "stats": {
+          "mechanism": 6,
+          "formation": 6
+        }
+      },
+      "shouts": [
+        "墨守成规？看我的玄甲大阵！",
+        "千机连弩，透甲穿云！",
+        "敢动我兄弟试试！"
+      ],
+      "defaultPos": {
+        "row": 2,
+        "col": 0
+      },
+      "equippedSkills": [
+        "basic_blade",
+        "iron_bulwark",
+        "mechanism_bolt",
+        "mojia_aegis"
+      ],
+      "neigong": "iron_shirt",
+      "meridians": [
+        "ren1"
+      ]
+    },
+    "shi_a": {
+      "id": "shi_a",
+      "name": "史阿",
+      "title": "王越亲传弟子（助战）",
+      "role": "燕赵剑豪 / 轻灵十字爆发",
+      "personality": "冷峻孤傲 · 剑意如虹",
+      "bio": "燕赵第一剑客王越亲传高徒，奉师命北上涿郡接应林昭，追查马元义布在洛阳的暗桩。",
+      "color": "#cf5946",
+      "spriteStyle": "swordsman",
+      "palette": {
+        "cloak": "#6e231e",
+        "robe": "#2e2926",
+        "hair": "#171514",
+        "accent": "#e3b256"
+      },
+      "attrs": {
+        "str": 26,
+        "con": 24,
+        "agi": 34,
+        "nei": 26,
+        "int": 24
+      },
+      "weapons": {
+        "sword": 46,
+        "blade": 16,
+        "spear": 12,
+        "fist": 20,
+        "dart": 12
+      },
+      "arts": {
+        "medical": 10,
+        "poison": 8,
+        "mechanism": 12,
+        "formation": 24
+      },
+      "baseQi": {
+        "maxQi": 6,
+        "startQi": 2
+      },
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "accessory": null
+      },
+      "affinity": 35,
+      "bond": {
+        "threshold": 30,
+        "name": "王越剑脉",
+        "desc": "羁绊达 30 激活：剑法 +6，会心 +4%",
+        "stats": {
+          "sword": 6,
+          "critRate": 0.04
+        }
+      },
+      "shouts": [
+        "师尊所授，一剑裂空！",
+        "妖道受死！",
+        "孤鸿掠影，无处可逃！"
+      ],
+      "defaultPos": {
+        "row": 2,
+        "col": 1
+      },
+      "equippedSkills": [
+        "basic_sword",
+        "sweep_wind",
+        "snow_evade",
+        "wangyue_cross"
+      ],
+      "neigong": "yanzhao_heart",
+      "meridians": [
+        "du1"
+      ]
+    },
+    "cao_cao_t2": {
+      "id": "cao_cao_t2",
+      "name": "曹操",
+      "title": "骑都尉",
+      "role": "统军 · 挥鞭振旅",
+      "personality": "敏锐果决 · 临阵谈笑",
+      "bio": "奉诏驰援长社，识出连营枯草可借风破局。少年时曾立志做一名征西将军。",
+      "color": "#cfb16e",
+      "spriteStyle": "swordsman",
+      "palette": {"cloak":"#353949","robe":"#6d3031","hair":"#1a171b","accent":"#cfb16e"},
+      "attrs": {"str":28,"con":28,"agi":32,"nei":28,"int":36},
+      "weapons": {"sword":44,"blade":24,"spear":26,"fist":18,"dart":20},
+      "arts": {"medical":12,"poison":14,"mechanism":19,"formation":42},
+      "baseQi": {"maxQi":6,"startQi":3},
+      "innate": {"hp":119},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":40,"name":"共赴长社","desc":"阵法 +5，身法 +3","stats":{"formation":5,"agi":3}},
+      "shouts": ["旗号勿乱，随某直取中军！","机不可失，进！"],
+      "defaultPos": {"row":1,"col":1},
+      "equippedSkills": ["basic_sword","mengde_sword","weiwu_whip","sweep_wind"],
+      "neigong": "mengde_march",
+      "meridians": [],
+      "guest": true
+    },
+    "xu_fu_t2": {
+      "id": "xu_fu_t2",
+      "name": "徐福",
+      "title": "白衣游侠",
+      "role": "轻剑 · 疾风连刺",
+      "personality": "尚义任侠 · 快意恩仇",
+      "bio": "颍川少年，白衣佩剑。眼见恶仆当街欺压乡人，拔剑便上。",
+      "color": "#81b9b4",
+      "spriteStyle": "swordsman",
+      "palette": {"cloak":"#c4cbc2","robe":"#4e716d","hair":"#262429","accent":"#81b9b4"},
+      "attrs": {"str":24,"con":22,"agi":36,"nei":24,"int":32},
+      "weapons": {"sword":42,"blade":17,"spear":16,"fist":23,"dart":12},
+      "arts": {"medical":9,"poison":8,"mechanism":17,"formation":26},
+      "baseQi": {"maxQi":5,"startQi":2},
+      "innate": {"hp":94},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":40,"name":"白衣一诺","desc":"剑法 +5，闪避 +4%","stats":{"sword":5,"dodgeRate":0.04}},
+      "shouts": ["白衣一剑，替你讨个公道！","同进同退！"],
+      "defaultPos": {"row":1,"col":1},
+      "equippedSkills": ["basic_sword","youxia_gale","polang_lunge","snow_evade"],
+      "neigong": "yanzhao_heart",
+      "meridians": [],
+      "guest": true
+    },
+    "dian_wei": {
+      "id": "dian_wei",
+      "name": "典韦",
+      "title": "陈留猛士",
+      "role": "重戟 · 岿然不动",
+      "personality": "快人快语 · 一诺千金",
+      "bio": "己吾豪士，能扛重戟、逐虎越涧。受林昭一行援手后，愿以一身气力替同伴守住前路。",
+      "color": "#e0a255",
+      "spriteStyle": "armored",
+      "palette": {"cloak":"#502d23","robe":"#744733","hair":"#241b17","accent":"#e0a255"},
+      "attrs": {"str":38,"con":38,"agi":22,"nei":20,"int":14},
+      "weapons": {"sword":12,"blade":25,"spear":46,"fist":28,"dart":8},
+      "arts": {"medical":6,"poison":5,"mechanism":12,"formation":16},
+      "baseQi": {"maxQi":5,"startQi":2},
+      "innate": {"hp":106},
+      "equipment": {"weapon":"dianwei_halberds","armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"双戟护主","desc":"枪戟 +6，体质 +4","stats":{"spear":6,"con":4}},
+      "shouts": ["都往俺身后站！","吃俺这一戟！"],
+      "defaultPos": {"row":1,"col":0},
+      "equippedSkills": ["basic_spear","elai_shatter","halberd_cyclone","iron_guardian"],
+      "neigong": "huben_bell",
+      "meridians": [],
+      "immuneKnockback": true
+    },
+    "wu_pu": {
+      "id": "wu_pu",
+      "name": "吴普",
+      "title": "华佗门人",
+      "role": "五禽导引 · 扶伤祛毒",
+      "personality": "温厚谨慎 · 心系病家",
+      "bio": "随师父华佗在长社疫棚救治百姓。见过救命药材被囤积后，带上药箱与游侠同行。",
+      "color": "#7dc5a9",
+      "spriteStyle": "daoist",
+      "palette": {"cloak":"#3c6a64","robe":"#dde3d1","hair":"#272523","accent":"#7dc5a9"},
+      "attrs": {"str":14,"con":26,"agi":24,"nei":34,"int":32},
+      "weapons": {"sword":16,"blade":8,"spear":12,"fist":24,"dart":13},
+      "arts": {"medical":46,"poison":18,"mechanism":12,"formation":20},
+      "baseQi": {"maxQi":6,"startQi":2},
+      "innate": {"hp":103},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"悬壶同行","desc":"医术 +6，内力 +4","stats":{"medical":6,"nei":4}},
+      "shouts": ["稳住气息，交给我！","莫慌，还有救！"],
+      "defaultPos": {"row":2,"col":2},
+      "equippedSkills": ["basic_needle","wuqin_vitality","qingnang_upright","qingxin_heal"],
+      "neigong": "wuqin_guide",
+      "meridians": []
+    },
+    "zhou_cang": {
+      "id": "zhou_cang",
+      "name": "周仓",
+      "title": "广宗义士",
+      "role": "狂刀破阵 · 岿然不动",
+      "personality": "豪爽磊落 · 重诺护乡",
+      "bio": "广宗人，为活命裹了黄巾。昔日月下解绳放人，今日横刀护送降卒与家眷入太行。",
+      "color": "#d4964b",
+      "spriteStyle": "armored",
+      "palette": {"cloak":"#502317","robe":"#815035","hair":"#241c12","accent":"#d4964b"},
+      "attrs": {"str":40,"con":38,"agi":25,"nei":20,"int":16},
+      "weapons": {"sword":18,"blade":48,"spear":23,"fist":24,"dart":10},
+      "arts": {"medical":8,"poison":8,"mechanism":12,"formation":20},
+      "baseQi": {"maxQi":6,"startQi":2},
+      "innate": {"hp":149},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"患难乡亲","desc":"刀法 +6，体质 +4","stats":{"blade":6,"con":4}},
+      "shouts": ["俺护着乡亲，你们只管往前！","这条路，俺来开！"],
+      "defaultPos": {"row":2,"col":0},
+      "equippedSkills": ["basic_blade","split_mountain","heifeng_cleave","iron_comrade"],
+      "neigong": "huben_bell",
+      "meridians": [],
+      "immuneKnockback": true
+    },
+    "sun_jian_t3": {
+      "id": "sun_jian_t3",
+      "name": "孙坚",
+      "title": "江东猛虎",
+      "role": "猛虎强攻 · 烈火破阵",
+      "personality": "进退果决 · 先登陷阵",
+      "bio": "吴郡富春人。江东子弟随他攻宛城，他却总把自己摆在阵前，率先披甲登城。",
+      "color": "#ffb34d",
+      "spriteStyle": "armored",
+      "palette": {"cloak":"#ae4e27","robe":"#70502a","hair":"#1c1f21","accent":"#ffb34d"},
+      "attrs": {"str":44,"con":40,"agi":36,"nei":30,"int":32},
+      "weapons": {"sword":22,"blade":56,"spear":38,"fist":24,"dart":17},
+      "arts": {"medical":14,"poison":9,"mechanism":17,"formation":38},
+      "baseQi": {"maxQi":6,"startQi":3},
+      "innate": {"hp":178},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":40,"name":"并肩先登","desc":"刀法 +5，会心 +5%","stats":{"blade":5,"critRate":0.05}},
+      "shouts": ["江东儿郎，随我先登！","莫让贼子重整阵脚！"],
+      "defaultPos": {"row":1,"col":0},
+      "equippedSkills": ["basic_blade","split_mountain","tiger_flame_blade","jiangdong_roar"],
+      "neigong": "iron_shirt",
+      "meridians": [],
+      "guest": true
+    },
+    "shi_a_perm": {
+      "id": "shi_a_perm",
+      "name": "史阿",
+      "title": "王越门下",
+      "role": "残影快剑 · 十字剑芒",
+      "personality": "孤高冷峻 · 言出必行",
+      "bio": "雪林中曾以一剑解危。五年后重逢于洛阳武馆，旧日试剑的约定终于兑现。",
+      "color": "#e3b256",
+      "spriteStyle": "swordsman",
+      "palette": {"cloak":"#cf5946","robe":"#812b24","hair":"#151b22","accent":"#e3b256"},
+      "attrs": {"str":42,"con":38,"agi":54,"nei":42,"int":40},
+      "weapons": {"sword":64,"blade":28,"spear":20,"fist":28,"dart":22},
+      "arts": {"medical":16,"poison":13,"mechanism":20,"formation":40},
+      "baseQi": {"maxQi":6,"startQi":3},
+      "innate": {"hp":219},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"王越剑脉","desc":"剑法 +6，会心 +4%","stats":{"sword":6,"critRate":0.04}},
+      "shouts": ["只看这一剑。","你还慢了半步。"],
+      "defaultPos": {"row":0,"col":1},
+      "equippedSkills": ["basic_sword","youxia_gale","wangyue_cross","shadow_sword_step"],
+      "neigong": "yanzhao_heart",
+      "meridians": []
+    },
+    "xiao_qi": {
+      "id": "xiao_qi",
+      "name": "萧七",
+      "title": "暗司旧人",
+      "role": "毒术 · 暗影狙杀",
+      "personality": "警醒寡言 · 患难知心",
+      "bio": "熟知暗司的暗号和追捕手法。走出朱雀暗巷后，第一次自己选择为谁出手。",
+      "color": "#be98df",
+      "spriteStyle": "maiden",
+      "palette": {"cloak":"#34253e","robe":"#453151","hair":"#211921","accent":"#be98df"},
+      "attrs": {"str":32,"con":34,"agi":56,"nei":38,"int":48},
+      "weapons": {"sword":34,"blade":15,"spear":14,"fist":27,"dart":56},
+      "arts": {"medical":27,"poison":68,"mechanism":24,"formation":27},
+      "baseQi": {"maxQi":6,"startQi":3},
+      "innate": {"hp":201},
+      "equipment": {"weapon":null,"armor":null,"accessory":"test_hairpin"},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"不负相托","desc":"毒术 +6，闪避 +4%","stats":{"poison":6,"dodgeRate":0.04}},
+      "shouts": ["认得这道云纹么？","这次我自己选。"],
+      "defaultPos": {"row":0,"col":2},
+      "equippedSkills": ["basic_needle","hidden_poison_dart","ice_toad_snipe","venom_bloom"],
+      "neigong": "taiping_breath",
+      "meridians": []
+    },
+    "xu_shu": {
+      "id": "xu_shu",
+      "name": "徐庶",
+      "title": "颍川谋士",
+      "role": "剑阵双修 · 奇谋破法",
+      "personality": "疏朗谦和 · 运筹决胜",
+      "bio": "昔日名福，曾仗剑行侠。城西农舍一席话后折节求学，愿用所得兵略济世安民。",
+      "color": "#a6dcc1",
+      "spriteStyle": "swordsman",
+      "palette": {"cloak":"#224c55","robe":"#619987","hair":"#282426","accent":"#a6dcc1"},
+      "attrs": {"str":38,"con":38,"agi":46,"nei":52,"int":58},
+      "weapons": {"sword":56,"blade":22,"spear":18,"fist":31,"dart":24},
+      "arts": {"medical":30,"poison":21,"mechanism":42,"formation":64},
+      "baseQi": {"maxQi":7,"startQi":3},
+      "innate": {"hp":229},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"折剑问道","desc":"剑法 +5，阵法 +6","stats":{"sword":5,"formation":6}},
+      "shouts": ["看准生门，一鼓作气！","旧日一剑，今日一阵！"],
+      "defaultPos": {"row":1,"col":1},
+      "equippedSkills": ["basic_sword","youxia_gale","bazhen_sword","yuanzhi_stratagem"],
+      "neigong": "taixue_qi",
+      "meridians": []
+    },
+    "taishi_ci": {
+      "id": "taishi_ci",
+      "name": "太史慈",
+      "title": "东莱神射",
+      "role": "远射穿云 · 后排追击",
+      "personality": "负气慷慨 · 重义守信",
+      "bio": "东莱黄县人。曾为乡郡奔赴洛阳，敢持一纸文书与强势相争，也敢孤身冲出重围。",
+      "color": "#93cede",
+      "spriteStyle": "spearman",
+      "palette": {"cloak":"#1c5369","robe":"#497888","hair":"#191e25","accent":"#93cede"},
+      "attrs": {"str":48,"con":42,"agi":52,"nei":36,"int":44},
+      "weapons": {"sword":27,"blade":28,"spear":44,"fist":16,"dart":66},
+      "arts": {"medical":12,"poison":14,"mechanism":20,"formation":28},
+      "baseQi": {"maxQi":6,"startQi":3},
+      "innate": {"hp":228},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":35,"name":"东莱一诺","desc":"暗器 +6，身法 +4","stats":{"dart":6,"agi":4}},
+      "shouts": ["后队交给我。","一箭，足矣！"],
+      "defaultPos": {"row":1,"col":2},
+      "equippedSkills": ["basic_spear","changshan_spear","sun_pierce_arrow","twin_volley"],
+      "neigong": "longdan_heart",
+      "meridians": []
+    },
+    "gao_shun_ally": {
+      "id": "gao_shun_ally",
+      "name": "高顺",
+      "title": "陷阵营统领",
+      "role": "铁壁护军 · 岿然不动",
+      "personality": "严整克己 · 知恩必报",
+      "bio": "治军严明，曾与林昭两度交锋。朱雀门前，他率旧部回身结阵，护送百姓出城。",
+      "color": "#c19969",
+      "spriteStyle": "armored",
+      "palette": {"cloak":"#483833","robe":"#3c454b","hair":"#201f21","accent":"#c19969"},
+      "attrs": {"str":66,"con":74,"agi":48,"nei":48,"int":50},
+      "weapons": {"sword":36,"blade":76,"spear":43,"fist":38,"dart":24},
+      "arts": {"medical":17,"poison":12,"mechanism":28,"formation":64},
+      "baseQi": {"maxQi":7,"startQi":4},
+      "innate": {"hp":412},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":30,"name":"陷阵旧诺","desc":"体质 +4，阵法 +6","stats":{"con":4,"formation":6}},
+      "shouts": ["陷阵营，结盾！","护住孤弱，寸步不退！"],
+      "defaultPos": {"row":1,"col":0},
+      "equippedSkills": ["basic_blade","iron_pride","reflect_taishan","xianzhen_unbroken"],
+      "neigong": "huben_bell",
+      "meridians": [],
+      "immuneKnockback": true
+    },
+    "gu_chenzhou": {
+      "id": "gu_chenzhou",
+      "name": "顾沉舟",
+      "title": "孤鸿剑师",
+      "role": "燕赵剑宗 · 剑心济世",
+      "personality": "持重温厚 · 护短重义",
+      "bio": "昔年羽林旧人，林昭与苏清漪的授业恩师。九年后再持长剑，所守仍是城门下的寻常人。",
+      "color": "#efe3b6",
+      "spriteStyle": "swordsman",
+      "palette": {"cloak":"#73868c","robe":"#e0d2aa","hair":"#8a8e97","accent":"#efe3b6"},
+      "attrs": {"str":64,"con":58,"agi":68,"nei":68,"int":64},
+      "weapons": {"sword":84,"blade":46,"spear":36,"fist":48,"dart":24},
+      "arts": {"medical":36,"poison":22,"mechanism":31,"formation":72},
+      "baseQi": {"maxQi":7,"startQi":4},
+      "innate": {"hp":404},
+      "equipment": {"weapon":null,"armor":null,"accessory":null},
+      "affinity": 25,
+      "bond": {"threshold":40,"name":"师门孤鸿","desc":"剑法 +6，阵法 +5","stats":{"sword":6,"formation":5}},
+      "shouts": ["徒儿，看好了。","以此一剑，护此城中人！"],
+      "defaultPos": {"row":1,"col":1},
+      "equippedSkills": ["basic_sword","yanzhao_t_sword","wangyue_cross","guhong_jiuzhou"],
+      "neigong": "yanzhao_heart",
+      "meridians": [],
+      "guest": true
+    }
+  }
+}

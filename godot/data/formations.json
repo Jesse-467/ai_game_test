@@ -1,0 +1,146 @@
+{
+  "FORMATIONS": [
+    {
+      "id": "qixing_kill",
+      "name": "七星绝杀阵",
+      "unlockedByDefault": false,
+      "slots": [{"row":0,"col":0},{"row":2,"col":0},{"row":1,"col":1},{"row":0,"col":2},{"row":2,"col":2}],
+      "desc": "【五人阵】伤害 +22%，会心 +15%，破甲 +15%",
+      "bonuses": {"atkPct":0.22,"critRate":0.15,"armorPen":0.15}
+    },
+    {
+      "id": "bamen",
+      "name": "八门锁心阵",
+      "unlockedByDefault": false,
+      "slots": [{"row":1,"col":0},{"row":0,"col":1},{"row":1,"col":1},{"row":2,"col":1},{"row":1,"col":2}],
+      "desc": "【五人阵】减伤 20%，每轮回血 5%、回气 1",
+      "bonuses": {"dmgReduce":0.2,"regenPct":0.05,"qiRegen":1}
+    },
+    {
+      "id": "lianying",
+      "name": "十里连营阵",
+      "unlockedByDefault": false,
+      "enemyOnly": true,
+      "slots": [{"row":0,"col":0},{"row":1,"col":0},{"row":2,"col":0},{"row":1,"col":1}],
+      "desc": "【四人阵】减伤 22%，开局护盾 60",
+      "bonuses": {"dmgReduce":0.22,"startShield":60}
+    },
+    {
+      "id": "fengshi",
+      "name": "锋矢阵",
+      "unlockedByDefault": true,
+      "slots": [
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 2,
+          "col": 1
+        }
+      ],
+      "desc": "【三人阵】全队外功伤害 +18%，破甲 +15%",
+      "bonuses": {
+        "atkPct": 0.18,
+        "armorPen": 0.15
+      }
+    },
+    {
+      "id": "sancai",
+      "name": "三才守阵",
+      "unlockedByDefault": false,
+      "slots": [
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        }
+      ],
+      "desc": "【三人阵】全队受击减伤 18%，每回合回复 6% 气血",
+      "bonuses": {
+        "dmgReduce": 0.18,
+        "regenPct": 0.06
+      }
+    },
+    {
+      "id": "heyi",
+      "name": "鹤翼阵",
+      "unlockedByDefault": false,
+      "slots": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 2,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        }
+      ],
+      "desc": "【三人阵】全队轻功 +12，会心 +12%，开局真气 +1",
+      "bonuses": {
+        "speedFlat": 12,
+        "critRate": 0.12,
+        "startQi": 1
+      }
+    },
+    {
+      "id": "bagua",
+      "name": "奇门八卦阵",
+      "unlockedByDefault": false,
+      "slots": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 2,
+          "col": 2
+        }
+      ],
+      "desc": "【三人阵】全队每回合回气 +1，外功伤害 +10%",
+      "bonuses": {
+        "qiRegen": 1,
+        "atkPct": 0.1
+      }
+    },
+    {
+      "id": "liangyi",
+      "name": "两仪剑阵",
+      "unlockedByDefault": true,
+      "slots": [
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        }
+      ],
+      "desc": "【两人入门阵】全队外功伤害 +12%，受击减伤 10%",
+      "bonuses": {
+        "atkPct": 0.12,
+        "dmgReduce": 0.1
+      }
+    }
+  ]
+}

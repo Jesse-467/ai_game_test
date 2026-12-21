@@ -1,0 +1,137 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://battle/view/result.gd" id="1"]
+[ext_resource type="Script" path="res://battle/view/entry_list.gd" id="2"]
+
+[node name="BattleResult" type="MarginContainer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+theme_override_constants/margin_left = 302
+theme_override_constants/margin_top = 78
+theme_override_constants/margin_right = 302
+theme_override_constants/margin_bottom = 78
+script = ExtResource("1")
+
+[node name="Page" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Margins" type="MarginContainer" parent="Page"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 27
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 27
+
+[node name="Body" type="VBoxContainer" parent="Page/Margins"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Caption" type="Label" parent="Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 52
+text = "大获全胜"
+vertical_alignment = 1
+horizontal_alignment = 1
+
+[node name="Place" type="Label" parent="Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "陈留断桥 · 三回合"
+vertical_alignment = 1
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Rule" type="HSeparator" parent="Page/Margins/Body"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Summary" type="Label" parent="Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+text = "修为　银钱　羁绊"
+vertical_alignment = 1
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Entries" type="VBoxContainer" parent="Page/Margins/Body/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 5
+script = ExtResource("2")
+
+[node name="End" type="HSeparator" parent="Page/Margins/Body"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Practice" type="Label" parent="Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "实 战 悟 道"
+vertical_alignment = 1
+horizontal_alignment = 1
+
+[node name="Growth" type="Label" parent="Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "并肩一战，情谊愈深"
+vertical_alignment = 1
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Commands" type="HBoxContainer" parent="Page/Margins/Body"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 21
+
+[node name="ViewRecord" type="Button" parent="Page/Margins/Body/Commands"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(171, 53)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+text = "战报   [L]"
+
+
+[node name="Confirm" type="Button" parent="Page/Margins/Body/Commands"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(242, 53)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+text = "继续江湖行"

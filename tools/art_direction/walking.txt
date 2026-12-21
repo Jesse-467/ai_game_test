@@ -1,0 +1,8 @@
+Use case: stylized-concept. Reference image is a game character library. Make a completely different sprite sheet. ONLY use the very first upper left BLUE CLOAK AND RED SCARF HERO from the reference. Draw sixteen animation frames of that one same man for a retro 2D game, a precise 4-column by 4-row grid on a square transparent canvas. Every figure full-body with boots, consistent size, aligned at the same baseline across a row, 12% transparent padding around each figure top/bottom/left/right, no weapons. REFINE AND PRESERVE same exact black high tied ponytail with flying red ribbon, red scarf, young Chinese hero's dark eyebrows and face, royal blue cape with golden embroidery, dark boots and cream under-robe. Compact beautiful chibi 16-bit pixel art. No backgrounds, alpha transparency, no numbering, no shadows.
+All rows show the SAME hero, nobody else. Each row is a complete walk cycle strip facing a different direction, 4 poses per direction. Think classic RPG Maker walking sprite sheet. Column 1 neutral standing, column 2 left foot forward mid-stride with arms swinging and cape flowing, column 3 passing pose feet close together, column 4 right foot forward. Show a CLEAR difference in the movement of his legs.
+ROW ONE ALL FOUR facing SOUTH (facing viewer, frontal).
+ROW TWO ALL FOUR facing EAST (profile facing right).
+ROW THREE ALL FOUR facing NORTH (BACK VIEW, only his blue cape, back of head and ponytail visible).
+ROW FOUR ALL FOUR facing WEST (profile facing left).
+Precisely 4 equal rows and 4 equal columns. Keep every pose inside its own tile with a gap all around it. All 16 are the identical blue hero from the FIRST CELL OF REFERENCE ONLY.
+Reference assets party

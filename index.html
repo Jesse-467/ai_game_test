@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汉末游侠传 · 剑鸣燕赵与黄巾初起</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- 顶部状态栏 -->
+    <header id="top-bar">
+      <div class="top-left">
+        <span class="season-badge" id="hud-season">T0 · 光和六年·冬</span>
+        <span class="location-badge" id="hud-location">幽州 · 涿郡醉雪客栈</span>
+      </div>
+      <div class="top-center">
+        <span class="quest-tracker" id="hud-quest">主线：与客栈内的师姐苏清漪会合</span>
+      </div>
+      <div class="top-right">
+        <span class="resource-pill">修为 <strong id="hud-exp">30</strong></span>
+        <span class="resource-pill">银钱 <strong id="hud-silver">40</strong></span>
+        <button class="hud-btn" id="btn-worldmap" title="九州行脚图 (快捷键 M)">行脚图 [M]</button>
+        <button class="hud-btn" id="btn-cultivation" title="武学 / 内功 / 经脉 / 装备 (快捷键 C)">武学行囊 [C]</button>
+        <button class="hud-btn" id="btn-chronicle" title="山河志：时节年表 / 人物羁绊 / 改命录 (快捷键 J)">山河志 [J]</button>
+        <button class="hud-btn accent" id="btn-arena" title="进入演武场切磋试阵">演武</button>
+        <button class="hud-btn" id="btn-save" title="手动保存当前进度">存档</button>
+        <button class="hud-btn icon-btn" id="btn-mute" title="音效开关">🔊</button>
+      </div>
+    </header>
+
+    <!-- 主舞台区域 -->
+    <main id="stage-container">
+      <!-- 像素箱庭探索画布 -->
+      <canvas id="world-canvas" width="960" height="600"></canvas>
+
+      <!-- 左下角操作提示 -->
+      <div id="explore-hints">
+        <span><kbd>WASD</kbd> / 方向键行走</span>
+        <span><kbd>E</kbd> / 点击 交互</span>
+        <span><kbd>C</kbd> 武学行囊</span>
+        <span><kbd>M</kbd> 行脚图</span>
+        <span><kbd>J</kbd> 山河志</span>
+      </div>
+
+      <!-- 右下角小队状态简览 -->
+      <div id="party-mini-hud"></div>
+
+      <!-- 浮动 Toast 提示 -->
+      <div id="toast-container"></div>
+
+      <!-- 水墨标题主菜单 -->
+      <div id="title-overlay">
+        <canvas id="title-bg-canvas" width="960" height="600"></canvas>
+        <div class="title-content">
+          <div class="title-seal">汉末历史武侠</div>
+          <h1 class="game-main-title">汉 末 游 侠 传</h1>
+          <p class="game-subtitle">光和六年冬至初平三年春 · 像素箱庭探索 × 九宫格布阵武侠</p>
+
+          <div class="origin-selector">
+            <div class="origin-card active" data-origin="swordsman">
+              <div class="origin-badge">当前开放</div>
+              <h3>游侠剑客传人</h3>
+              <p>王越剑脉故交门下，携洛阳密信与师姐苏清漪北上涿郡，以剑问道乱世。</p>
+            </div>
+            <div class="origin-card locked" data-origin="tactician">
+              <div class="origin-badge muted">规划预留</div>
+              <h3>没落兵家少主</h3>
+              <p>家遭党锢抄没，怀残缺九宫兵阵图逃亡江湖，以军阵谋略聚拢豪杰。</p>
+            </div>
+            <div class="origin-card locked" data-origin="wanderer">
+              <div class="origin-badge muted">规划预留</div>
+              <h3>乱世无名草根</h3>
+              <p>出身寒微毫无羁绊，乱世客栈奇遇起家，百艺皆通自由行走各方势力。</p>
+            </div>
+          </div>
+
+          <div class="title-actions">
+            <button class="primary-btn large-btn" id="btn-new-game">踏入江湖（新开序章 T0）</button>
+            <button class="hud-btn large-btn hidden" id="btn-continue-game">再续前缘（读取存档）</button>
+          </div>
+          <div class="title-save-info" id="title-save-info"></div>
+        </div>
+      </div>
+
+      <!-- 幕间历史卷轴过场 -->
+      <div id="intermission-overlay" class="hidden">
+        <div class="intermission-card">
+          <div class="intermission-era" id="inter-era">中平元年 · 春（公元 184 年）</div>
+          <h2 id="inter-title">第一幕 · 黄巾初起</h2>
+          <p id="inter-text"></p>
+          <button class="primary-btn" id="btn-inter-continue">策马赴前线 ▸</button>
+        </div>
+      </div>
+
+      <!-- 剧情对话层 -->
+      <div id="dialogue-overlay" class="hidden">
+        <div class="dialogue-box">
+          <div class="dialogue-portrait" id="dlg-portrait"></div>
+          <div class="dialogue-body">
+            <div class="dialogue-header">
+              <span class="dialogue-name" id="dlg-name">苏清漪</span>
+              <span class="dialogue-title" id="dlg-title">同门师姐</span>
+              <span class="dialogue-mood hidden" id="dlg-mood"></span>
+            </div>
+            <p class="dialogue-text" id="dlg-text"></p>
+            <div class="dialogue-choices" id="dlg-choices"></div>
+            <div class="dialogue-continue" id="dlg-continue">点击或按 [空格 / E] 继续 ▾</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 九宫格战斗层 -->
+      <div id="battle-overlay" class="hidden">
+        <div class="battle-top">
+          <div class="battle-title-group">
+            <span class="battle-phase-tag" id="battle-phase-tag">战前布阵</span>
+            <h2 id="battle-title">涿郡雪夜遭遇战</h2>
+          </div>
+          <div class="turn-order-bar" id="turn-order-bar"></div>
+          <div class="battle-top-actions">
+            <button class="hud-btn" id="btn-battle-speed" title="切换战斗演出速度">倍速 1×</button>
+            <button class="hud-btn" id="btn-battle-help">阵法说明</button>
+            <button class="hud-btn danger hidden" id="btn-battle-retreat">撤回休整</button>
+          </div>
+        </div>
+
+        <div class="battle-guide-bar" id="battle-guide-bar">
+          拖动我方角色或点击格子换位，踩亮金色阵眼可激活全队阵法；悬停双方角色可查看五维与武学收益
+        </div>
+
+        <div class="battle-arena" id="battle-arena">
+          <canvas id="battle-vfx-canvas"></canvas>
+          <div id="battle-cast-banner" class="hidden"></div>
+
+          <!-- 己方阵营 -->
+          <div class="side-panel player-side">
+            <div class="side-header">
+              <span>我方阵营（最多 5 人）</span>
+              <span class="formation-badge" id="player-formation-badge">散阵</span>
+            </div>
+            <div class="formation-effect-line" id="player-formation-desc">自由站位，无额外阵法加成</div>
+            <div class="grid-3x3" id="player-grid"></div>
+            <div class="grid-axis-hint">
+              <span>← 后排</span><span>中排</span><span>前排 →</span>
+            </div>
+          </div>
+
+          <!-- 中央列 -->
+          <div class="battle-center-column">
+            <div class="vs-emblem">⚔</div>
+            <div class="battle-log" id="battle-log"></div>
+            <div class="prep-controls" id="prep-controls">
+              <div class="formation-picker-label">阵法选择（点击预览 / 一键排阵）：</div>
+              <div class="formation-picker" id="formation-picker"></div>
+              <div class="prep-btn-row">
+                <button class="hud-btn" id="btn-auto-align" title="自动将我方队员排入当前预览阵法的金色阵眼">一键入阵</button>
+                <button class="primary-btn" id="btn-start-battle">开战！</button>
+              </div>
+              <p class="prep-tip">拖动角色换位 · 悬停双方角色检视五维与武学</p>
+            </div>
+          </div>
+
+          <!-- 敌方阵营 -->
+          <div class="side-panel enemy-side">
+            <div class="side-header">
+              <span class="formation-badge enemy" id="enemy-formation-badge">散阵</span>
+              <span>敌方阵营</span>
+            </div>
+            <div class="formation-effect-line" id="enemy-formation-desc">无额外阵法加成</div>
+            <div class="grid-3x3" id="enemy-grid"></div>
+            <div class="grid-axis-hint">
+              <span>← 前排</span><span>中排</span><span>后排 →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部行动与多技能栏 -->
+        <div class="battle-bottom" id="battle-bottom">
+          <div class="active-unit-card" id="active-unit-card">
+            <div class="unit-mini-avatar" id="active-unit-avatar"></div>
+            <div class="unit-mini-info">
+              <div class="unit-mini-name" id="active-unit-name">等待开战</div>
+              <div class="unit-mini-stats" id="active-unit-stats">布阵阶段请调整九宫格站位</div>
+            </div>
+          </div>
+          <div class="skill-bar" id="skill-bar"></div>
+        </div>
+      </div>
+
+      <!-- 战斗结算弹窗 -->
+      <div id="battle-result-modal" class="modal-backdrop hidden">
+        <div class="modal-card result-card">
+          <h2 id="result-heading">大获全胜！</h2>
+          <p id="result-desc"></p>
+          <div class="result-rewards" id="result-rewards"></div>
+          <button class="primary-btn" id="btn-result-confirm">继续江湖行</button>
+        </div>
+      </div>
+
+      <!-- 武学 / 内功 / 经脉 / 装备行囊 弹窗 -->
+      <div id="cultivation-modal" class="modal-backdrop hidden">
+        <div class="modal-card wide-modal">
+          <div class="modal-header">
+            <h2>武学 · 内功 · 经脉 · 装备行囊</h2>
+            <div class="modal-header-right">
+              <span class="resource-pill">剩余修为 <strong id="cult-exp">0</strong></span>
+              <span class="resource-pill">银钱 <strong id="cult-silver">0</strong></span>
+              <button class="close-btn" data-close="cultivation-modal">✕</button>
+            </div>
+          </div>
+          <div class="cultivation-layout">
+            <aside class="char-list" id="cult-char-list"></aside>
+            <section class="cult-detail">
+              <div class="cult-tabs">
+                <button class="tab-btn active" data-tab="skills">外功与精进</button>
+                <button class="tab-btn" data-tab="neigong">内功心法</button>
+                <button class="tab-btn" data-tab="meridians">经脉加点</button>
+                <button class="tab-btn" data-tab="equipment">装备与羁绊</button>
+              </div>
+              <div class="cult-char-summary" id="cult-char-summary"></div>
+              <div class="cult-tab-content" id="cult-tab-content"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- 九州行脚大地图弹窗 -->
+      <div id="worldmap-modal" class="modal-backdrop hidden">
+        <div class="modal-card wide-modal" style="height:480px">
+          <div class="modal-header">
+            <h2>九州行脚图 · 燕赵与冀州</h2>
+            <button class="close-btn" data-close="worldmap-modal">✕</button>
+          </div>
+          <div class="worldmap-canvas-wrap" id="worldmap-body"></div>
+        </div>
+      </div>
+
+      <!-- 行商/军需补给弹窗 -->
+      <div id="shop-modal" class="modal-backdrop hidden">
+        <div class="modal-card wide-modal" style="height:470px">
+          <div class="modal-header">
+            <h2 id="shop-title">江湖行商 · 兵器与丹药补给</h2>
+            <div class="modal-header-right">
+              <span class="resource-pill">银钱 <strong id="shop-silver">0</strong></span>
+              <button class="close-btn" data-close="shop-modal">✕</button>
+            </div>
+          </div>
+          <div class="chronicle-body" id="shop-body"></div>
+        </div>
+      </div>
+
+      <!-- 山河志（时间轴 / 人物档案 / 改命标记）弹窗 -->
+      <div id="chronicle-modal" class="modal-backdrop hidden">
+        <div class="modal-card wide-modal">
+          <div class="modal-header">
+            <h2>山河志 · 时节年表、人物列传与改命录</h2>
+            <button class="close-btn" data-close="chronicle-modal">✕</button>
+          </div>
+          <div class="cult-tabs" id="chronicle-tabs">
+            <button class="tab-btn active" data-ctab="timeline">历史时节轴 (T0~T7)</button>
+            <button class="tab-btn" data-ctab="roster">人物列传与招募窗</button>
+            <button class="tab-btn" data-ctab="flags">改命标记 (World Flags)</button>
+          </div>
+          <div class="chronicle-body" id="chronicle-body"></div>
+        </div>
+      </div>
+
+      <!-- 时节推进确认弹窗 -->
+      <div id="season-advance-modal" class="modal-backdrop hidden">
+        <div class="modal-card result-card">
+          <h2 id="season-advance-title">时节将变 · 山雨欲来</h2>
+          <p id="season-advance-desc"></p>
+          <div class="season-warning-box" id="season-advance-warning">
+            <strong>提醒：</strong>本游戏采用「主线推时节、支线零焦虑」机制。确认推进后，部分当前时节传闻与人物状态将随历史推进而变化。
+          </div>
+          <div class="modal-btn-row">
+            <button class="hud-btn" id="btn-stay-season">暂留当前时节探索/修炼</button>
+            <button class="primary-btn" id="btn-confirm-advance">踏入下一时节 ▸</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 数据层（零构建，双击 index.html 即玩） -->
+  <script src="js/data/timeline.js"></script>
+  <script src="js/data/formations.js"></script>
+  <script src="js/data/equipment.js"></script>
+  <script src="js/data/skills.js"></script>
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/maps.js"></script>
+  <!-- 引擎层 -->
+  <script src="js/audio.js"></script>
+  <script src="js/pixelRenderer.js"></script>
+  <script src="js/battleEngine.js"></script>
+  <script src="js/cultivationUI.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

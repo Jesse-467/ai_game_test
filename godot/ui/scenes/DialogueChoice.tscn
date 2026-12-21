@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="DialogueChoice" type="Button"]
+custom_minimum_size = Vector2(550, 50)
+layout_mode = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+alignment = 0
+autowrap_mode = 3

@@ -1,0 +1,198 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://battle/view/header.gd" id="1"]
+[ext_resource type="PackedScene" path="res://battle/view/TurnPortrait.tscn" id="2"]
+
+[node name="Header" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 76)
+mouse_filter = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 5
+script = ExtResource("1")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Place" type="VBoxContainer" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(445, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BattleTitle" type="Label" parent="Row/Place"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "陈留断桥 · 硬撼温侯"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Line" type="HBoxContainer" parent="Row/Place"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Status" type="Label" parent="Row/Place/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "战前布阵"
+vertical_alignment = 1
+size_flags_horizontal = 3
+clip_text = true
+text_overrun_behavior = 3
+theme_override_constants/outline_size = 3
+
+[node name="Notice" type="Label" parent="Row/Place/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "坚守 1 / 3"
+vertical_alignment = 1
+theme_override_constants/outline_size = 3
+horizontal_alignment = 2
+
+[node name="Badges" type="HBoxContainer" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(518, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Mark1" type="Button" parent="Row/Badges"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "战前局势"
+size_flags_horizontal = 3
+size_flags_vertical = 4
+clip_text = true
+
+[node name="Mark2" type="Button" parent="Row/Badges"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "时节风物"
+size_flags_horizontal = 3
+size_flags_vertical = 4
+clip_text = true
+
+[node name="Mark3" type="Button" parent="Row/Badges"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "更多军情"
+size_flags_horizontal = 3
+size_flags_vertical = 4
+clip_text = true
+
+[node name="Order" type="HBoxContainer" parent="Row"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(518, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Turn1" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn2" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn3" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn4" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn5" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn6" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn7" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn8" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn9" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Turn10" parent="Row/Order" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Commands" type="HBoxContainer" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Speed" type="Button" parent="Row/Commands"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "1× 倍速"
+size_flags_vertical = 4
+tooltip_text = "V  切换演出速度"
+
+[node name="Record" type="Button" parent="Row/Commands"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(81, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "战报"
+size_flags_vertical = 4
+tooltip_text = "L  查看完整战报"
+
+[node name="Guide" type="Button" parent="Row/Commands"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(81, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "阵诀"
+size_flags_vertical = 4
+tooltip_text = "H  战前局势与布阵要诀"
+
+[node name="Retreat" type="Button" parent="Row/Commands"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(119, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "撤回休整"
+size_flags_vertical = 4
+tooltip_text = "Shift + Esc  撤回，不结算本次战果"

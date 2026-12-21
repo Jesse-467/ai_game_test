@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[node name="RestartQuestion" type="ColorRect"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.012, 0.064, 0.095, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(538, 232)
+mouse_filter = 0
+
+[node name="Padding" type="MarginContainer" parent="Center/Frame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_bottom = 28
+
+[node name="Copy" type="VBoxContainer" parent="Center/Frame/Padding"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="Heading" type="Label" parent="Center/Frame/Padding/Copy"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.975,0.808,0.48,1)
+theme_override_font_sizes/font_size = 36
+text = "重入江湖"
+horizontal_alignment = 1
+
+[node name="Notice" type="Label" parent="Center/Frame/Padding/Copy"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.975,0.92,0.82,1)
+theme_override_font_sizes/font_size = 19
+text = "重新启程将替换当前进度，是否从头开始？"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Center/Frame/Padding/Copy"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 17
+
+[node name="Cancel" type="Button" parent="Center/Frame/Padding/Copy/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "暂且作罢  Esc"
+
+[node name="Restart" type="Button" parent="Center/Frame/Padding/Copy/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "重开序章"

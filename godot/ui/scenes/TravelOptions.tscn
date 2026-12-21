@@ -1,0 +1,268 @@
+[gd_scene format=3]
+
+[node name="TravelOptions" type="ColorRect"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.017, 0.058, 0.092, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(680, 622)
+mouse_filter = 0
+
+[node name="Inset" type="MarginContainer" parent="Center/Frame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_bottom = 26
+
+[node name="Contents" type="VBoxContainer" parent="Center/Frame/Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="Center/Frame/Inset/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.97,0.8,0.48,1)
+theme_override_font_sizes/font_size = 37
+text = "小憩片刻"
+
+[node name="HeadingRule" type="HSeparator" parent="Center/Frame/Inset/Contents"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Help" type="GridContainer" parent="Center/Frame/Inset/Contents"]
+layout_mode = 2
+columns = 2
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/h_separation = 34
+theme_override_constants/v_separation = 11
+
+[node name="Walk" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "行走"
+vertical_alignment = 1
+
+[node name="WalkHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "WASD 或方向键移动，松开即停"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Touch" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "交互"
+vertical_alignment = 1
+
+[node name="TouchHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "走近后按 E、空格，或点选人物和物件"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Road" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "行脚"
+vertical_alignment = 1
+
+[node name="RoadHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "Tab 查附近　·　M 跨区　·　滚轮调节视野"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Read" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "查阅"
+vertical_alignment = 1
+
+[node name="ReadHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "C 武学行囊　·　J 山河志　·　B 证物袋"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Fight" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "交锋"
+vertical_alignment = 1
+
+[node name="FightHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "按 1–4 选招，再按同号收招　·　R 调息"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Record" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "战报"
+vertical_alignment = 1
+
+[node name="RecordHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "交锋时按 L 看战报，H 看说明，I 看人物"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Save" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55,0.83,0.71,1)
+text = "行程"
+vertical_alignment = 1
+
+[node name="SaveHint" type="Label" parent="Center/Frame/Inset/Contents/Help"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.81,1)
+text = "探索时按 F5 存档，按 T 收展任务"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SettingsRule" type="HSeparator" parent="Center/Frame/Inset/Contents"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Preferences" type="GridContainer" parent="Center/Frame/Inset/Contents"]
+layout_mode = 2
+columns = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="Pace" type="Button" parent="Center/Frame/Inset/Contents/Preferences"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "步速"
+
+[node name="Frames" type="Button" parent="Center/Frame/Inset/Contents/Preferences"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "帧率上限"
+
+[node name="Vsync" type="Button" parent="Center/Frame/Inset/Contents/Preferences"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "垂直同步"
+
+[node name="Impact" type="Button" parent="Center/Frame/Inset/Contents/Preferences"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "镜头震动"
+
+[node name="Fullscreen" type="Button" parent="Center/Frame/Inset/Contents/Preferences"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "全屏 / 窗口　F11"
+
+[node name="Audio" type="Button" parent="Center/Frame/Inset/Contents/Preferences"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "声音"
+
+[node name="Actions" type="HBoxContainer" parent="Center/Frame/Inset/Contents"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="ReturnTitle" type="Button" parent="Center/Frame/Inset/Contents/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(188, 52)
+focus_mode = 0
+text = "存档并返回卷首"
+
+[node name="Resume" type="Button" parent="Center/Frame/Inset/Contents/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(188, 52)
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "继续行走　Esc"
+
+[node name="AutoSave" type="Label" parent="Center/Frame/Inset/Contents"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75,0.71,0.63,1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "方向键或 Tab 选择，回车确认。修习、交易与战后结算会自动保存。"

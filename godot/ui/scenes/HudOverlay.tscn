@@ -1,0 +1,378 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/camp_wind.gd" id="1_gust"]
+
+[ext_resource type="Script" path="res://ui/icon_button.gd" id="2_seal"]
+[ext_resource type="PackedScene" path="res://ui/scenes/HudMember.tscn" id="3_party"]
+
+[node name="HudOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="RootVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 0
+
+[node name="LeftCluster" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="MinimapCol" type="VBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MinimapSlot" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/MinimapCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(174, 174)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SiteLabel" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/MinimapCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(174, 30)
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoCol" type="VBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="RegionLabel" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(224, 42)
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="EraLabel" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="ResourcesRow" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ExpGroup" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/ResourcesRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ExpIcon" type="TextureRect" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/ResourcesRow/ExpGroup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ExpValue" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/ResourcesRow/ExpGroup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 32)
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="SilverGroup" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/ResourcesRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SilverIcon" type="TextureRect" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/ResourcesRow/SilverGroup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SilverValue" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/ResourcesRow/SilverGroup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 32)
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="CampStatus" type="VBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Wind" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WindCaption" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus/Wind"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "风势　东南疾风"
+
+[node name="Pennant" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus/Wind"]
+custom_minimum_size = Vector2(34, 32)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_gust")
+
+[node name="Fires" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="FireCaption" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus/Fires"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Fire1" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus/Fires"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 32)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_gust")
+emblem = 1
+
+[node name="Fire2" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus/Fires"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 32)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_gust")
+emblem = 1
+
+[node name="Fire3" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol/CampStatus/Fires"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 32)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_gust")
+emblem = 1
+
+[node name="FieldStatus" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopSpacer" type="Control" parent="RootMargin/RootVBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightCol" type="VBoxContainer" parent="RootMargin/RootVBox/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ToolBar" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/RightCol"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Hud_map" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "行脚图　M"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 0
+
+[node name="Hud_cultivation" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "武学行囊　C"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 1
+
+[node name="Hud_chronicle" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "山河志　J"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 2
+
+[node name="Hud_casebook" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "证物袋　B"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 3
+
+[node name="Hud_arena" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "燕赵演武"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 4
+
+[node name="Hud_save" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "记下行程　F5"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 5
+
+[node name="Hud_audio" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "声音"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 6
+
+[node name="Hud_options" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "选项　Esc"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 8
+
+[node name="QuestHeader" type="HBoxContainer" parent="RootMargin/RootVBox/TopRow/RightCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="TaskTitle" type="Label" parent="RootMargin/RootVBox/TopRow/RightCol/QuestHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+mouse_filter = 2
+text = "此 行 所 向"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Hud_quest" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/QuestHeader"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "收起任务　T"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 11
+
+[node name="QuestLabel" type="Label" parent="RootMargin/RootVBox/TopRow/RightCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 96)
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="MiddleSpacer" type="Control" parent="RootMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PromptRow" type="CenterContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InteractPrompt" type="Label" parent="RootMargin/RootVBox/PromptRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(360, 42)
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 0
+
+[node name="ControlsHint" type="Label" parent="RootMargin/RootVBox/BottomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(490, 36)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+text = "WASD  行走　·　E  交谈　·　Tab  舆图　·　滚轮  缩放"
+vertical_alignment = 1
+
+[node name="BottomSpacer" type="Control" parent="RootMargin/RootVBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PartyRow" type="HBoxContainer" parent="RootMargin/RootVBox/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Companion1" parent="RootMargin/RootVBox/BottomRow/PartyRow" instance=ExtResource("3_party")]
+visible = false
+layout_mode = 2
+
+[node name="Companion2" parent="RootMargin/RootVBox/BottomRow/PartyRow" instance=ExtResource("3_party")]
+visible = false
+layout_mode = 2
+
+[node name="Companion3" parent="RootMargin/RootVBox/BottomRow/PartyRow" instance=ExtResource("3_party")]
+visible = false
+layout_mode = 2
+
+[node name="Companion4" parent="RootMargin/RootVBox/BottomRow/PartyRow" instance=ExtResource("3_party")]
+visible = false
+layout_mode = 2
+
+[node name="Companion5" parent="RootMargin/RootVBox/BottomRow/PartyRow" instance=ExtResource("3_party")]
+visible = false
+layout_mode = 2

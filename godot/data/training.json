@@ -1,0 +1,219 @@
+{
+  "SKILL_LEVEL_COSTS": {
+    "1": 45,
+    "2": 75,
+    "3": 115,
+    "4": 165
+  },
+  "SKILL_MAX_LEVEL": 5,
+  "TRAINING_MILESTONES": {
+    "hua_tuo": {
+      "name": "华佗金针贯脉",
+      "stats": {"con": 4, "medical": 4, "hpPct": 0.15, "maxQi": 1}
+    },
+    "long_training": {
+      "name": "五载江湖历练",
+      "stats": {"str": 10, "con": 10, "agi": 10, "nei": 10, "int": 10, "hp": 70, "def": 10,
+        "sword": 10, "blade": 10, "spear": 10, "fist": 10, "dart": 10,
+        "medical": 8, "poison": 8, "mechanism": 8, "formation": 8}
+    }
+  },
+  "NEIGONG": {
+    "daoyin_basic": {
+      "id": "daoyin_basic",
+      "name": "汉家导引术",
+      "desc": "【入门】体质 +4，气血 +10%，每回合回复 5% 气血。",
+      "stats": {
+        "con": 4,
+        "hpPct": 0.1,
+        "regenPct": 0.05
+      }
+    },
+    "yanzhao_heart": {
+      "id": "yanzhao_heart",
+      "name": "燕赵剑心诀",
+      "desc": "【进阶】身法 +5，剑法 +8，会心 +8%，暴击额外回 1 气。",
+      "stats": {
+        "agi": 5,
+        "sword": 8,
+        "critRate": 0.08,
+        "critQi": 1
+      }
+    },
+    "taiping_breath": {
+      "id": "taiping_breath",
+      "name": "太平吐纳残篇",
+      "desc": "【进阶】内力 +6，悟性 +5，毒术 +8，但体质略降 2。",
+      "stats": {
+        "nei": 6,
+        "int": 5,
+        "poison": 8,
+        "con": -2
+      }
+    },
+    "iron_shirt": {
+      "id": "iron_shirt",
+      "name": "军阵铁衣功",
+      "desc": "【进阶】体质 +6，臂力 +4，站在前排时受击减伤 15%。",
+      "stats": {
+        "con": 6,
+        "str": 4,
+        "frontDmgReduce": 0.15
+      }
+    },
+    "longdan_heart": {
+      "id": "longdan_heart",
+      "name": "龙胆枪心诀",
+      "desc": "【上乘】身法 +6，枪戟 +10，体质 +4，闪避 +6%，每回合回血 4%。",
+      "stats": {
+        "agi": 6,
+        "spear": 10,
+        "con": 4,
+        "dodgeRate": 0.06,
+        "regenPct": 0.04
+      }
+    },
+    "taixue_qi": {
+      "id": "taixue_qi",
+      "name": "太学浩然诀",
+      "desc": "【上乘】悟性 +8，内力 +8，阵法 +10，每回合额外回气 +1！",
+      "stats": {
+        "int": 8,
+        "nei": 8,
+        "formation": 10,
+        "qiRegen": 1
+      }
+    },
+    "mengde_march": {
+      "id": "mengde_march",
+      "name": "孟德行军注",
+      "desc": "【上乘】阵法 +12，悟性 +6，轻功 +6，会心 +6%。",
+      "stats": {"formation": 12, "int": 6, "spd": 6, "critRate": 0.06}
+    },
+    "huben_bell": {
+      "id": "huben_bell",
+      "name": "虎贲金钟功",
+      "desc": "【上乘】体质 +8，臂力 +5，外防 +12，前排受击减伤 18%。",
+      "stats": {"con": 8, "str": 5, "def": 12, "frontDmgReduce": 0.18}
+    },
+    "wuqin_guide": {
+      "id": "wuqin_guide",
+      "name": "五禽导引功",
+      "desc": "【上乘】体质 +6，内力 +6，医术 +10，气血上限 +12%，每次行动前回复 7% 气血。",
+      "stats": {"con": 6, "nei": 6, "medical": 10, "hpPct": 0.12, "regenPct": 0.07}
+    }
+  },
+  "MERIDIAN_TREE": [
+    {
+      "branch": "督脉（刚猛臂力）",
+      "key": "du",
+      "nodes": [
+        {
+          "id": "du1",
+          "name": "命门",
+          "cost": 40,
+          "bonusText": "臂力 +4 / 剑刀枪 +5",
+          "stats": {
+            "str": 4,
+            "sword": 5,
+            "blade": 5,
+            "spear": 5
+          }
+        },
+        {
+          "id": "du2",
+          "name": "至阳",
+          "cost": 80,
+          "bonusText": "臂力 +6 / 会心 +5%",
+          "stats": {
+            "str": 6,
+            "critRate": 0.05
+          }
+        },
+        {
+          "id": "qijing_du", "name": "冲脉·极泉", "cost": 140, "requireFlag": "FLAG_T2_PLAGUE_CURED",
+          "bonusText": "臂力 +7 / 内力 +6 / 会心 +5%",
+          "stats": {"str": 7, "nei": 6, "critRate": 0.05}
+        },
+        {
+          "id": "qijing_du_3", "name": "冲脉·飞龙", "cost": 180, "requireFlag": "FLAG_T4_WANGYUE_TAUGHT",
+          "bonusText": "臂力 +9 / 内力 +8 / 会心 +6%",
+          "stats": {"str": 9, "nei": 8, "critRate": 0.06}
+        }
+      ]
+    },
+    {
+      "branch": "任脉（根骨体质）",
+      "key": "ren",
+      "nodes": [
+        {
+          "id": "ren1",
+          "name": "气海",
+          "cost": 40,
+          "bonusText": "体质 +5 / 气血 +20",
+          "stats": {
+            "con": 5,
+            "hp": 20
+          }
+        },
+        {
+          "id": "ren2",
+          "name": "膻中",
+          "cost": 80,
+          "bonusText": "体质 +6 / 内力 +5",
+          "stats": {
+            "con": 6,
+            "nei": 5
+          }
+        },
+        {
+          "id": "qijing_ren", "name": "带脉·五枢", "cost": 140, "requireFlag": "FLAG_T2_PLAGUE_CURED",
+          "bonusText": "体质 +8 / 气血 +45 / 医术 +5",
+          "stats": {"con": 8, "hp": 45, "medical": 5}
+        },
+        {
+          "id": "qijing_ren_3", "name": "带脉·承岳", "cost": 180, "requireFlag": "FLAG_T4_WANGYUE_TAUGHT",
+          "bonusText": "体质 +10 / 气血 +56 / 医术 +6",
+          "stats": {"con": 10, "hp": 56, "medical": 6}
+        }
+      ]
+    },
+    {
+      "branch": "跷脉（轻灵身法）",
+      "key": "qiao",
+      "nodes": [
+        {
+          "id": "qiao1",
+          "name": "照海",
+          "cost": 40,
+          "bonusText": "身法 +5 / 闪避 +4%",
+          "stats": {
+            "agi": 5,
+            "dodgeRate": 0.04
+          }
+        },
+        {
+          "id": "qiao2",
+          "name": "关元",
+          "cost": 80,
+          "bonusText": "内力 +5 / 真气上限 +1 / 开局+1气",
+          "stats": {
+            "nei": 5,
+            "maxQi": 1,
+            "startQi": 1
+          }
+        },
+        {
+          "id": "qijing_qiao", "name": "阳维·风池", "cost": 140, "requireFlag": "FLAG_T2_PLAGUE_CURED",
+          "bonusText": "身法 +7 / 悟性 +6 / 真气上限 +1",
+          "stats": {"agi": 7, "int": 6, "maxQi": 1}
+        },
+        {
+          "id": "qijing_qiao_3", "name": "阳维·凌霄", "cost": 180, "requireFlag": "FLAG_T4_WANGYUE_TAUGHT",
+          "bonusText": "身法 +9 / 悟性 +8 / 真气上限 +1",
+          "stats": {"agi": 9, "int": 8, "maxQi": 1}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/weather.gd" id="1_season"]
+
+[sub_resource type="Gradient" id="InkWash"]
+offsets = PackedFloat32Array(0, 0.38, 0.65, 1)
+colors = PackedColorArray(0.03, 0.07, 0.1, 0.94, 0.04, 0.11, 0.13, 0.87, 0.04, 0.11, 0.13, 0.23, 0.03, 0.09, 0.12, 0.04)
+
+[sub_resource type="GradientTexture2D" id="Wash"]
+gradient = SubResource("InkWash")
+width = 512
+height = 8
+
+[node name="ChapterScroll" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Painting" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Flurry" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_season")
+
+[node name="Mist" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Wash")
+expand_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 78
+theme_override_constants/margin_right = 78
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Page" type="VBoxContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Era" type="Label" parent="Margin/Columns/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.81, 0.5, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Heading" type="Label" parent="Margin/Columns/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(1, 0.95, 0.81, 1)
+autowrap_mode = 3
+
+[node name="Rule" type="HSeparator" parent="Margin/Columns/Page"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Stanzas" type="ScrollContainer" parent="Margin/Columns/Page"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 336)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Body" type="VBoxContainer" parent="Margin/Columns/Page/Stanzas"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Prose" type="Label" parent="Margin/Columns/Page/Stanzas/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+theme_override_constants/line_spacing = 8
+autowrap_mode = 3
+
+[node name="Remains" type="Label" parent="Margin/Columns/Page/Stanzas/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.96, 0.76, 0.46, 1)
+theme_override_constants/line_spacing = 5
+autowrap_mode = 3
+
+[node name="Imprint" type="Label" parent="Margin/Columns/Page/Stanzas/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6, 0.89, 0.72, 1)
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Columns/Page"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Stay" type="Button" parent="Margin/Columns/Page/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="Record" type="Button" parent="Margin/Columns/Page/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="Advance" type="Button" parent="Margin/Columns/Page/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="Landscape" type="Control" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.05
+mouse_filter = 2

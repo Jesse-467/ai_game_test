@@ -1,0 +1,12 @@
+Use case: stylized-concept. Reference 1 is my team's original Chinese wuxia game character sprite sheet. Create a different SQUARE PNG alpha transparent SPRITE SHEET for the game. Use only the first FOUR characters of its FIRST ROW. 4 equal ROWS, 4 equal COLUMNS. EXACTLY one character design PER ROW, four different body poses of that same character across every row. Show full body including feet, facing right in three-quarter view in each cell. Preserve the compact super-deformed 16-bit pixel art style, ink contours, clothes, faces, hair and colors. Each figure completely centered inside its own equal square, generous gap at least 12% clear space to each side, no crossing or overlaps between sprites. Strongly differentiated dynamic poses. 
+ROW ONE: ONLY first left blue-cloak male hero with red scarf in all four poses. 
+ROW TWO: ONLY young female heroine in mint-green healer robe with black hair buns, in all four poses.
+ROW THREE: ONLY silver armor and light blue scarf young general from reference top right, in all four poses.
+ROW FOUR: ONLY black-haired crimson cloak young man in dark brown and burgundy from top row cell 3, in all four poses. 
+EACH ROW has these poses from left to right:
+First column: alert defensive martial arts stance, knees flexed and fist raised. 
+Second column: one leg forward, dramatic diagonal full-body martial arts lunge extending hand forward with flying cape or sleeves. 
+Third column: grounded action crouch landing from a jump, front knee bent, one hand on the floor and head tilted up.
+Fourth column: kneeling on one knee, respectful deep bow, saluting with fists clasped. 
+Only poses and original designs, open hand choreography. No weapons or props, no words, no labels, no numerals, no colored squares, no shadows, no ground or backdrop, no letters, no glow.
+Reference assets party

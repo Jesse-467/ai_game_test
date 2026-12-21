@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[node name="DialogueBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SceneBackdrop" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TintLayer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0156863, 0.0823529, 0.105882, 0.109804)
+
+[node name="KeepsakeMount" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 74
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 74
+theme_override_constants/margin_bottom = 26
+
+[node name="Stack" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="TopSpacer" type="Control" parent="SafeMargin/Stack"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ChoicesAlign" type="HBoxContainer" parent="SafeMargin/Stack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="ChoicesBox" type="VBoxContainer" parent="SafeMargin/Stack/ChoicesAlign"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="DialoguePanel" type="PanelContainer" parent="SafeMargin/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 253)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelMargin" type="MarginContainer" parent="SafeMargin/Stack/DialoguePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 14
+
+[node name="PanelHBox" type="HBoxContainer" parent="SafeMargin/Stack/DialoguePanel/PanelMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 26
+
+[node name="PortraitSlot" type="CenterContainer" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox"]
+custom_minimum_size = Vector2(196, 196)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/PortraitSlot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(196, 196)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="SpeakerLabel" type="Label" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="MoodLabel" type="Label" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.858824, 0.768627, 0.517647, 0.333333)
+
+[node name="BodyLabel" type="RichTextLabel" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 118)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+fit_content = true
+scroll_active = false
+bbcode_enabled = false
+autowrap_mode = 3
+theme_override_font_sizes/normal_font_size = 22
+theme_override_constants/line_separation = 4
+
+[node name="HintLabel" type="Label" parent="SafeMargin/Stack/DialoguePanel/PanelMargin/PanelHBox/TextCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EvidenceMount" type="CenterContainer" parent="SafeMargin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2

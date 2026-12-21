@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[node name="LedgerCard" type="PanelContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Inset" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Paper" type="VBoxContainer" parent="Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Head" type="HBoxContainer" parent="Inset/Paper"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Image" type="TextureRect" parent="Inset/Paper/Head"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Identity" type="VBoxContainer" parent="Inset/Paper/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 3
+
+[node name="LabelRow" type="HBoxContainer" parent="Inset/Paper/Head/Identity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Inset/Paper/Head/Identity/LabelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 22
+
+[node name="Tag" type="Label" parent="Inset/Paper/Head/Identity/LabelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 17
+
+[node name="Byline" type="Label" parent="Inset/Paper/Head/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="Highlight" type="Label" parent="Inset/Paper"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="Description" type="Label" parent="Inset/Paper"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
+theme_override_constants/line_spacing = 2
+
+[node name="Actions" type="HBoxContainer" parent="Inset/Paper"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10

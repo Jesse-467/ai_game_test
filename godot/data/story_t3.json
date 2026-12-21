@@ -1,0 +1,35 @@
+{
+  "STORY_POINTS": {
+    "guangzong_front": [
+      {"id":"t3_cage","name":"卢植","title":"囚车停在官道旁","x":47,"y":54,"badge":"囚车","skin":"t1_luzhi"},
+      {"id":"t3_scribe","name":"老书佐","title":"北军事曹","x":33,"y":51,"badge":"拜访","skin":"innkeeper"},
+      {"id":"t3_convoy_wine","name":"温酒坛","title":"驿站西厩","x":23,"y":50,"badge":"饮食","skin":"t0_hot_tea","isProp":true,"hidden":true},
+      {"id":"t3_decoy","name":"红漆公文箱","title":"驿站后院","x":31,"y":41,"badge":"查探","skin":"t1_spear_page","isProp":true,"hidden":true},
+      {"id":"t3_rock","name":"松动的山石","title":"驿道坡顶","x":14,"y":48,"badge":"观察","skin":"t1_smoke","isProp":true,"hidden":true},
+      {"id":"t3_convoy","name":"左丰亲信","title":"钦差车队","x":18,"y":36,"badge":"截查","skin":"t3_zuofeng"},
+      {"id":"t3_prisoner","name":"左丰亲信","title":"被俘随官","x":18,"y":36,"badge":"捆缚","skin":"t3_zuofeng"},
+      {"id":"t3_saddle","name":"蓝布马鞍","title":"留在驿道的鞍具","x":22,"y":36,"badge":"搜查","skin":"t0_bridle","isProp":true},
+      {"id":"t3_huangfu","name":"皇甫嵩","title":"左中郎将 · 字义真","x":55,"y":36,"badge":"面陈","skin":"eunuch_guard"},
+      {"id":"t3_surrender","name":"持断刀的壮汉","title":"城西投降的乡勇","x":36,"y":27,"badge":"降营","skin":"zhou_cang"},
+      {"id":"t3_porridge","name":"麦粥锅","title":"降卒营粥棚","x":43,"y":18,"badge":"饮食","skin":"t1_pot","isProp":true,"hidden":true},
+      {"id":"t3_eaves","name":"树丛","title":"监军帐外","x":31,"y":14,"badge":"细听","skin":"t1_shadow","isProp":true,"hidden":true},
+      {"id":"t3_order","name":"密令","title":"监军军案","x":27,"y":15,"badge":"查看","skin":"t0_blood_scroll","isProp":true,"hidden":true},
+      {"id":"t3_boulder","name":"封路巨石","title":"太行山麓","x":17,"y":26,"badge":"查看","skin":"t1_smoke","isProp":true,"hidden":true},
+      {"id":"t3_wang_ku","name":"王酷","title":"朝廷监军","x":25,"y":25,"badge":"对峙","skin":"c_3"},
+      {"id":"t3_rear","name":"追兵","title":"太行山道","x":12,"y":22,"badge":"断后","skin":"s_1"},
+      {"id":"t3_yue_pan","name":"岳磐","title":"太行老宗师","x":13,"y":9,"badge":"","skin":"t1_injured_elder","hidden":true},
+      {"id":"t3_outlet","name":"出山古道","title":"南阳方向","x":23,"y":9,"badge":"出山","skin":"t1_banner","isProp":true}
+    ],
+    "wancheng": [
+      {"id":"t3_comrades_wine","name":"南阳酒坛","title":"汉军南营石桌","x":38,"y":52,"badge":"夜话","skin":"t0_hot_tea","isProp":true},
+      {"id":"t3_sun_jian","name":"孙坚","title":"江东猛虎 · 字文台","x":62,"y":48,"badge":"会面","skin":"sun_jian_t3"},
+      {"id":"t3_oil_pipe","name":"铜管","title":"东墙外濠","x":73,"y":35,"badge":"勘查","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t3_smoke_vessel","name":"陶罐","title":"东墙暗沟","x":79,"y":31,"badge":"查看","skin":"t1_fire_pot","isProp":true,"hidden":true},
+      {"id":"t3_arrow_pile","name":"弓箭垛","title":"东墙角楼","x":63,"y":22,"badge":"查看","skin":"t1_quiver","isProp":true,"hidden":true},
+      {"id":"t3_old_tile","name":"松动的石砖","title":"废屋","x":22,"y":34,"badge":"查看","skin":"t1_smoke","isProp":true,"hidden":true},
+      {"id":"t3_han_zhong","name":"韩忠","title":"宛城守将","x":47,"y":22,"badge":"攻城","skin":"c_3"},
+      {"id":"t3_burnt_letter","name":"焦黑残笺","title":"城头废墟","x":50,"y":19,"badge":"拾取","skin":"t0_blood_scroll","isProp":true},
+      {"id":"t3_wall","name":"夕照城楼","title":"西北望洛阳","x":39,"y":16,"badge":"议行","skin":"t1_banner","isProp":true}
+    ]
+  }
+}

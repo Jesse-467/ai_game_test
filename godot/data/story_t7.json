@@ -1,0 +1,41 @@
+{
+  "STORY_POINTS": {
+    "changan": [
+      {"id":"t7_supplier","name":"长安药师","title":"朱雀坊","x":35,"y":52,"badge":"补给","skin":"jisheng_doctor"},
+      {"id":"t7_jiaxu_tea","name":"贾诩","title":"茶楼散客 · 字文和","x":65,"y":44,"badge":"品茶","skin":"t1_luzhi"},
+      {"id":"t7_wang_yun","name":"司徒府门客","title":"府门外街","x":49,"y":32,"badge":"问讯","skin":"eunuch_guard"},
+      {"id":"t7_guest","name":"披斗篷的女子","title":"西坊僻巷","x":39,"y":22,"badge":"问候","skin":"t1_aqing"},
+      {"id":"t7_guest_exit","name":"西门小径","title":"城外官道","x":10,"y":40,"badge":"护送","skin":"t1_footprint","isProp":true},
+      {"id":"t7_farewell_wine","name":"客栈长桌","title":"朱雀坊客栈","x":38,"y":39,"badge":"赴宴","isProp":true},
+      {"id":"t7_palace","name":"北掖门","title":"宫门外街","x":47,"y":15,"badge":"远观","skin":"t1_banner","isProp":true},
+      {"id":"t7_wenji","name":"蔡文姬","title":"朱雀坊客栈门前","x":39,"y":47,"badge":"求援","skin":"t1_aqing"},
+      {"id":"t7_jail_wine","name":"狱卒酒菜","title":"廷尉狱侧房","x":63,"y":35,"badge":"饮食","skin":"t1_pot","isProp":true,"hidden":true},
+      {"id":"t7_disguise","name":"旧狱衣","title":"廷尉大牢","x":70,"y":30,"badge":"察看","skin":"t1_rag","isProp":true},
+      {"id":"t7_substitute","name":"病故囚犯的铺位","title":"外牢东侧","x":76,"y":30,"badge":"接应","skin":"t1_rag","isProp":true},
+      {"id":"t7_lock_1","name":"外牢锁","title":"廷尉大牢","x":72,"y":26,"badge":"开锁","skin":"t1_wrench","isProp":true},
+      {"id":"t7_lock_2","name":"中牢锁","title":"廷尉大牢","x":76,"y":23,"badge":"开锁","skin":"t1_wrench","isProp":true},
+      {"id":"t7_lock_3","name":"内牢锁","title":"廷尉大牢","x":81,"y":20,"badge":"开锁","skin":"t1_wrench","isProp":true},
+      {"id":"t7_cai_yong","name":"蔡邕","title":"廷尉狱中","x":84,"y":17,"badge":"扶出","skin":"t1_injured_elder"},
+      {"id":"t7_warden","name":"廷尉校尉","title":"牢外追兵","x":66,"y":35,"badge":"突围","skin":"e_guard_front"},
+      {"id":"t7_west","name":"西门马车","title":"城外官道","x":16,"y":38,"badge":"送别","skin":"t1_cart","isProp":true},
+      {"id":"t7_gate_call","name":"守门吏","title":"朱雀门内","x":48,"y":53,"badge":"军情","skin":"eunuch_guard"},
+      {"id":"t7_stakes","name":"拒马车","title":"南城门洞","x":37,"y":57,"badge":"布防","skin":"t1_thread","isProp":true,"hidden":true},
+      {"id":"t7_stakes_second","name":"第二排拒马车","title":"南城门洞","x":38,"y":60,"badge":"布防","skin":"t1_thread","isProp":true,"hidden":true},
+      {"id":"t7_form","name":"守城沙盘","title":"城楼","x":59,"y":56,"badge":"布防","skin":"t1_spear_page","isProp":true,"hidden":true},
+      {"id":"t7_master_aid","name":"顾沉舟","title":"燕赵孤鸿","x":44,"y":56,"badge":"商议","skin":"gu_chenzhou"},
+      {"id":"t7_gate_final","name":"樊稠","title":"西凉先锋","x":48,"y":64,"badge":"守城","skin":"c_3"},
+      {"id":"t7_epilogue","name":"朱雀门孤灯","title":"城头","x":48,"y":60,"badge":"回望","skin":"t1_lamp","isProp":true}
+    ],
+    "meiwu": [
+      {"id":"t7_map","name":"暗司旧图","title":"地宫入口","x":47,"y":55,"badge":"查看","skin":"t1_spear_page","isProp":true},
+      {"id":"t7_crossbows","name":"九重弩枢","title":"东廊密室","x":73,"y":36,"badge":"勘查","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t7_meiwu_wine","name":"御酒坛","title":"西廊酒窖","x":23,"y":34,"badge":"饮食","skin":"t0_hot_tea","isProp":true,"hidden":true},
+      {"id":"t7_lamp","name":"麒麟灯座","title":"北壁","x":61,"y":18,"badge":"察看","skin":"t1_lamp","isProp":true,"hidden":true},
+      {"id":"t7_elixir","name":"碧玉药瓶","title":"董卓私库","x":65,"y":11,"badge":"查验","skin":"t1_reserve","isProp":true,"hidden":true},
+      {"id":"t7_workers","name":"被缚的工匠","title":"私库偏室","x":73,"y":10,"badge":"相救","skin":"t1_atie_home","hidden":true},
+      {"id":"t7_cell_gate","name":"玄铁石门","title":"地宫深处","x":46,"y":25,"badge":"开启","skin":"t1_wax_note","isProp":true},
+      {"id":"t7_pei","name":"裴无咎","title":"玄衣暗司总阁主","x":46,"y":17,"badge":"决战","skin":"t1_priest"},
+      {"id":"t7_master","name":"顾沉舟","title":"铁链下的师父","x":46,"y":13,"badge":"救师","skin":"gu_chenzhou"}
+    ]
+  }
+}

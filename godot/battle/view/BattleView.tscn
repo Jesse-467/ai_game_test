@@ -1,0 +1,93 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://battle/view/battlefield.gd" id="1"]
+[ext_resource type="PackedScene" path="res://battle/view/BattleHeader.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://battle/view/ArmyBoard.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://battle/view/CommandBar.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://battle/view/FormationGuide.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://battle/view/BattleResult.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://battle/view/BattleRecord.tscn" id="10"]
+[ext_resource type="Script" path="res://battle/view/atmosphere.gd" id="11"]
+
+[node name="BattleView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 2
+
+[node name="Atmosphere" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+clip_contents = true
+script = ExtResource("11")
+
+[node name="Main" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Header" parent="Main" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Board" parent="Main" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionBar" parent="Main" instance=ExtResource("4")]
+layout_mode = 2
+
+[node name="FormationGuide" parent="." instance=ExtResource("8")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="BattleResult" parent="." instance=ExtResource("9")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="BattleRecord" parent="." instance=ExtResource("10")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0

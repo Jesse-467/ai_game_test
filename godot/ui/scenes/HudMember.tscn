@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[node name="HudMember" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Portrait" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(54, 58)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Identity" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="MemberName" type="Label" parent="Identity"]
+custom_minimum_size = Vector2(58, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="Health" type="Label" parent="Identity"]
+custom_minimum_size = Vector2(58, 20)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16

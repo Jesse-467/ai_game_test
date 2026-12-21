@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[node name="EvidenceCard" type="Button"]
+custom_minimum_size = Vector2(246, 112)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+clip_contents = true
+mouse_default_cursor_shape = 2
+
+[node name="Inset" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Row" type="HBoxContainer" parent="Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Symbol" type="TextureRect" parent="Inset/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Inset/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="CardName" type="Label" parent="Inset/Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+vertical_alignment = 1
+
+[node name="Source" type="Label" parent="Inset/Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+vertical_alignment = 1

@@ -1,0 +1,4482 @@
+{
+  "ENCOUNTERS": {
+    "t0_horse_thief": {
+      "id": "t0_horse_thief",
+      "title": "后院雪夜 · 截住偷马贼",
+      "subtitle": "两名马贼牵着青骢马。先选招，再点对手。普攻能回气，也可用一次行动调息。",
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "horse_thief_1",
+          "name": "黑衣马贼甲",
+          "role": "后院偷马贼",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#2b303b",
+            "robe": "#33485b",
+            "hair": "#191516",
+            "accent": "#a38969"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 62,
+          "attrs": {
+            "str": 11,
+            "con": 8,
+            "agi": 12,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 10,
+            "fist": 6,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 4,
+            "poison": 3,
+            "mechanism": 6,
+            "formation": 3
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_blade"
+          ]
+        },
+        {
+          "id": "horse_thief_2",
+          "name": "黑衣马贼乙",
+          "role": "后院偷马贼",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#2b303b",
+            "robe": "#33485b",
+            "hair": "#191516",
+            "accent": "#a38969"
+          },
+          "row": 0,
+          "col": 0,
+          "hp": 55,
+          "attrs": {
+            "str": 11,
+            "con": 8,
+            "agi": 12,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 10,
+            "fist": 6,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 4,
+            "poison": 3,
+            "mechanism": 6,
+            "formation": 3
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_sword"
+          ]
+        }
+      ],
+      "tier": "LIGHT",
+      "enemyFormation": null
+    },
+    "t0_daoist_duel": {
+      "id": "t0_daoist_duel",
+      "title": "支线奇遇 · 切磋游方道人",
+      "subtitle": "游方道人摆出「三才守阵」考验你的破阵实力！胜出获赠【惊鸿震退掌】与【三才守阵】！",
+      "rewards": {
+        "exp": 75,
+        "silver": 40,
+        "unlockSkill": "knockback_palm",
+        "unlockFormation": "sancai",
+        "unlockNeigong": "taiping_breath"
+      },
+      "enemies": [
+        {
+          "id": "e_monk_1",
+          "name": "护法木人",
+          "role": "阵眼前排（高体质）",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#5c4632",
+            "robe": "#473628",
+            "hair": "#291f17",
+            "accent": "#c9a059"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 165,
+          "attrs": {
+            "str": 18,
+            "con": 24,
+            "agi": 12,
+            "nei": 10,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 18,
+            "fist": 16,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 5,
+            "mechanism": 18,
+            "formation": 10
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "iron_bulwark"
+          ]
+        },
+        {
+          "id": "e_daoist",
+          "name": "游方青衣道",
+          "role": "阵眼中枢（高阵法）",
+          "isBoss": false,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#355c6e",
+            "robe": "#d9d3c3",
+            "hair": "#262321",
+            "accent": "#86c5e0"
+          },
+          "row": 1,
+          "col": 1,
+          "hp": 180,
+          "attrs": {
+            "str": 20,
+            "con": 18,
+            "agi": 24,
+            "nei": 22,
+            "int": 24
+          },
+          "weapons": {
+            "sword": 24,
+            "blade": 10,
+            "fist": 18,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 18,
+            "poison": 12,
+            "mechanism": 16,
+            "formation": 26
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_sword",
+            "enemy_talisman_slash"
+          ]
+        },
+        {
+          "id": "e_monk_2",
+          "name": "炼气童子",
+          "role": "阵眼后排",
+          "isBoss": false,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#43697a",
+            "robe": "#cfc8b8",
+            "hair": "#24201e",
+            "accent": "#99d1e8"
+          },
+          "row": 1,
+          "col": 2,
+          "hp": 125,
+          "attrs": {
+            "str": 14,
+            "con": 14,
+            "agi": 20,
+            "nei": 20,
+            "int": 18
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 8,
+            "fist": 18,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 14,
+            "poison": 10,
+            "mechanism": 8,
+            "formation": 12
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_needle",
+            "qingxin_heal"
+          ],
+          "ai": {
+            "healBelowPct": 65,
+            "skillPriority": {"basic_needle": 10}
+          }
+        }
+      ],
+      "tier": "ELITE",
+      "enemyFormation": "sancai"
+    },
+    "t0_ambush": {
+      "id": "t0_ambush",
+      "title": "客栈雪夜 · 太平道暗桩截杀",
+      "subtitle": "三名暗桩正待围杀。借阵法相护，先破敌方阵眼。",
+      "rewards": {
+        "exp": 70,
+        "silver": 45,
+        "unlockSkill": "snow_evade",
+        "unlockNeigong": "yanzhao_heart"
+      },
+      "enemies": [
+        {
+          "id": "e_bandit_1",
+          "name": "黄巾力士",
+          "role": "前排刀兵（阵眼）",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#8a6b24",
+            "robe": "#3d3326",
+            "hair": "#1a1612",
+            "accent": "#d9b44a"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 195,
+          "attrs": {
+            "str": 22,
+            "con": 21,
+            "agi": 16,
+            "nei": 12,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 23,
+            "fist": 10,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 5,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_blade",
+            "sweep_wind"
+          ]
+        },
+        {
+          "id": "e_scout_1",
+          "name": "太平道暗哨",
+          "role": "中排剑手（阵眼）",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 155,
+          "attrs": {
+            "str": 21,
+            "con": 15,
+            "agi": 24,
+            "nei": 15,
+            "int": 14
+          },
+          "weapons": {
+            "sword": 25,
+            "blade": 8,
+            "fist": 8,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 14,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_sword",
+            "enemy_talisman_slash"
+          ]
+        },
+        {
+          "id": "e_scout_2",
+          "name": "流民枪兵",
+          "role": "中排枪兵（阵眼）",
+          "isBoss": false,
+          "spriteStyle": "spearman",
+          "palette": {
+            "cloak": "#6e582b",
+            "robe": "#3b3227",
+            "hair": "#1a1612",
+            "accent": "#c7a448"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 130,
+          "attrs": {
+            "str": 18,
+            "con": 14,
+            "agi": 19,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 8,
+            "blade": 14,
+            "fist": 8,
+            "dart": 5,
+            "spear": 19
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 5,
+            "mechanism": 5,
+            "formation": 10
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_spear"
+          ]
+        }
+      ],
+      "tier": "RECON_CHECK",
+      "enemyFormation": "fengshi",
+      "preBattleModifiers": {
+        "flagKey": "FLAG_T0_SPOTTED_POISON",
+        "neutralFlag": "FLAG_T0_REFUSED_WINE",
+        "ifNeutral": {
+          "bannerTitle": "婉拒酒盏 · 敌阵严密",
+          "bannerDesc": "虽未饮毒，但布商已提前预警！暗桩全程气势如虹、攻烈守坚，难以硬撼。",
+          "enemyStartQiDelta": 2,
+          "enemyQiRegenDelta": 1,
+          "enemyAtkPct": 0.45,
+          "enemyDmgReducePct": 0.35
+        },
+        "ifFalse": {
+          "bannerTitle": "迷神毒发 · 落入死局",
+          "bannerDesc": "我方起手无气、回气受阻、身法迟滞且受击剧增，暗桩抢先蓄势围杀！",
+          "allyStartQiSet": 0,
+          "allyQiGainDelta": -1,
+          "allySpeedDelta": -16,
+          "allyDmgDealPct": -0.35,
+          "allyDmgTakenPct": 0.5,
+          "enemyFirstStrike": true,
+          "enemyStartQiDelta": 3,
+          "enemyQiRegenDelta": 1,
+          "enemyAtkPct": 0.55,
+          "enemyDmgReducePct": 0.35,
+          "durationTurns": 5,
+          "allyStatus": "drowsy_poison"
+        },
+        "ifTrue": {
+          "bannerTitle": "将计就计 · 先声夺人",
+          "bannerDesc": "毒酒早已泼入炭盆！我方提气抢先，敌人前两轮无法成阵且破绽百出。",
+          "allyFirstStrike": true,
+          "allyStartQiDelta": 2,
+          "allySpeedDelta": 12,
+          "enemyDisableFormationTurns": 2,
+          "enemyStartQiSet": 0,
+          "enemyDmgTakenPct": 0.4,
+          "durationTurns": 3,
+          "enemyStatus": "reckless"
+        }
+      }
+    },
+    "t0_boss": {
+      "id": "t0_boss",
+      "title": "序章决战 · 血战玄符道人（史阿助战！）",
+      "subtitle": "玄符道人先在第二、第五轮蓄力。寒霜点穴指可封招打断，清心回春诀可驱毒。",
+      "rewards": {
+        "exp": 135,
+        "silver": 120,
+        "unlockSkill": "yanzhao_t_sword",
+        "unlockFormation": "heyi",
+        "unlockNeigong": "iron_shirt",
+        "dropEquip": "iron_sword"
+      },
+      "enemies": [
+        {
+          "id": "e_guard_front",
+          "name": "黄巾铁盾卫",
+          "role": "锋矢阵眼·前排",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#803425",
+            "robe": "#3a2b24",
+            "hair": "#171412",
+            "accent": "#e0aa4c"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 180,
+          "attrs": {
+            "str": 19,
+            "con": 22,
+            "agi": 14,
+            "nei": 10,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 20,
+            "fist": 16,
+            "dart": 6
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 10,
+            "mechanism": 8,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "iron_bulwark"
+          ]
+        },
+        {
+          "id": "e_elite_top",
+          "name": "毒符死士甲",
+          "role": "锋矢阵眼·中上",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#732920",
+            "robe": "#2b201c",
+            "hair": "#171412",
+            "accent": "#e8b95b"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 135,
+          "attrs": {
+            "str": 17,
+            "con": 14,
+            "agi": 21,
+            "nei": 16,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 20,
+            "blade": 12,
+            "fist": 12,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 20,
+            "mechanism": 8,
+            "formation": 14
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_sword",
+            "poison_talisman"
+          ]
+        },
+        {
+          "id": "e_elite_bot",
+          "name": "毒符死士乙",
+          "role": "锋矢阵眼·中下",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#732920",
+            "robe": "#2b201c",
+            "hair": "#171412",
+            "accent": "#e8b95b"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 135,
+          "attrs": {
+            "str": 17,
+            "con": 14,
+            "agi": 21,
+            "nei": 16,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 20,
+            "blade": 12,
+            "fist": 12,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 20,
+            "mechanism": 8,
+            "formation": 14
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_sword",
+            "enemy_talisman_slash"
+          ]
+        },
+        {
+          "id": "e_boss_xuanfu",
+          "name": "玄符道人",
+          "role": "太平道毒术暗使",
+          "isBoss": true,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#591b24",
+            "robe": "#c9a64d",
+            "hair": "#e8e2d5",
+            "accent": "#ffcf5c"
+          },
+          "row": 1,
+          "col": 2,
+          "hp": 265,
+          "attrs": {
+            "str": 18,
+            "con": 18,
+            "agi": 25,
+            "nei": 26,
+            "int": 26
+          },
+          "weapons": {
+            "sword": 22,
+            "blade": 10,
+            "fist": 22,
+            "dart": 16
+          },
+          "arts": {
+            "medical": 14,
+            "poison": 30,
+            "mechanism": 12,
+            "formation": 24
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "chargeEvery": 3,
+          "chargeSkill": "boss_thunder_t",
+          "shouts": [
+            "苍天已死，尝尝五雷天咒！",
+            "五毒蚀骨，岂容尔等嚣张！"
+          ],
+          "skills": [
+            "basic_sword",
+            "poison_talisman"
+          ],
+          "chargeFirst": 2,
+          "ai": {
+            "skillPriority": {"poison_talisman": 85, "basic_sword": 10}
+          }
+        }
+      ],
+      "tier": "ELITE",
+      "enemyFormation": "fengshi"
+    },
+    "t1_road_scouts": {
+      "id": "t1_road_scouts",
+      "title": "春风官道 · 救下小豆子",
+      "subtitle": "三名斥候散在官道，阵脚未稳。师姐护住孩子，林昭迎上去！",
+      "rewards": {
+        "exp": 35,
+        "silver": 25
+      },
+      "enemies": [
+        {
+          "id": "road_scout_1",
+          "name": "黄巾斥候甲",
+          "role": "上路探哨",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 0,
+          "col": 0,
+          "hp": 78,
+          "attrs": {
+            "str": 14,
+            "con": 11,
+            "agi": 16,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 8,
+            "fist": 8,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 12,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_sword"
+          ]
+        },
+        {
+          "id": "road_scout_2",
+          "name": "黄巾斥候头目",
+          "role": "中路探哨",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#8a6b24",
+            "robe": "#3d3326",
+            "hair": "#1a1612",
+            "accent": "#d9b44a"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 95,
+          "attrs": {
+            "str": 16,
+            "con": 13,
+            "agi": 18,
+            "nei": 10,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 16,
+            "fist": 10,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 5,
+            "mechanism": 5,
+            "formation": 10
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "sweep_wind"
+          ]
+        },
+        {
+          "id": "road_scout_3",
+          "name": "黄巾斥候乙",
+          "role": "下路探哨",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 2,
+          "col": 0,
+          "hp": 78,
+          "attrs": {
+            "str": 14,
+            "con": 11,
+            "agi": 16,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 8,
+            "fist": 8,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 12,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_sword"
+          ]
+        }
+      ],
+      "tier": "LIGHT",
+      "enemyFormation": null
+    },
+    "t1_changshan_raid": {
+      "id": "t1_changshan_raid",
+      "title": "清溪断桥 · 银枪护常山",
+      "subtitle": "赵云并肩守桥。四名敌军布成鹤翼阵，前锋轻功极高，可用龙胆回马枪借势反击。",
+      "rewards": {
+        "exp": 85,
+        "silver": 60
+      },
+      "enemies": [
+        {
+          "id": "c_1",
+          "name": "黄巾刀斧手甲",
+          "role": "鹤翼阵眼·前上",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#8a6220",
+            "robe": "#3d3020",
+            "hair": "#1a1510",
+            "accent": "#e3bd56"
+          },
+          "row": 0,
+          "col": 0,
+          "hp": 155,
+          "attrs": {
+            "str": 20,
+            "con": 18,
+            "agi": 18,
+            "nei": 10,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 22,
+            "fist": 12,
+            "dart": 6
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 8,
+            "mechanism": 6,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_blade",
+            "sweep_wind"
+          ]
+        },
+        {
+          "id": "c_2",
+          "name": "黄巾刀斧手乙",
+          "role": "鹤翼阵眼·前下",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#8a6220",
+            "robe": "#3d3020",
+            "hair": "#1a1510",
+            "accent": "#e3bd56"
+          },
+          "row": 2,
+          "col": 0,
+          "hp": 155,
+          "attrs": {
+            "str": 20,
+            "con": 18,
+            "agi": 18,
+            "nei": 10,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 22,
+            "fist": 12,
+            "dart": 6
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 8,
+            "mechanism": 6,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_blade",
+            "sweep_wind"
+          ]
+        },
+        {
+          "id": "c_3",
+          "name": "邓茂部先锋校尉",
+          "role": "鹤翼阵眼·中枢",
+          "isBoss": true,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a2c1c",
+            "robe": "#c7a246",
+            "hair": "#1d1814",
+            "accent": "#ffe078"
+          },
+          "row": 1,
+          "col": 1,
+          "hp": 245,
+          "attrs": {
+            "str": 24,
+            "con": 21,
+            "agi": 24,
+            "nei": 16,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 24,
+            "blade": 28,
+            "fist": 18,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 20,
+            "mechanism": 8,
+            "formation": 20
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "shouts": [
+            "这常山村的粮草归我黄天军了！"
+          ],
+          "skills": [
+            "basic_blade",
+            "sweep_wind",
+            "split_mountain"
+          ],
+          "neigongName": "军阵武艺",
+          "ai": {
+            "scheduledSkill": "split_mountain",
+            "atRound": 3,
+            "skillPriority": {"sweep_wind": 80, "basic_blade": 10}
+          }
+        },
+        {
+          "id": "c_4",
+          "name": "官造毒弓手",
+          "role": "中路后排·毒矢",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 1,
+          "col": 2,
+          "hp": 130,
+          "attrs": {
+            "str": 18,
+            "con": 14,
+            "agi": 23,
+            "nei": 14,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 20,
+            "blade": 8,
+            "fist": 8,
+            "dart": 22
+          },
+          "arts": {
+            "medical": 7,
+            "poison": 20,
+            "mechanism": 11,
+            "formation": 11
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "hidden_poison_dart"
+          ]
+        }
+      ],
+      "tier": "NORMAL",
+      "enemyFormation": "heyi"
+    },
+    "t1_changshan_bandits": {
+      "id": "t1_changshan_bandits",
+      "title": "常山荒庙 · 夺回春麦",
+      "subtitle": "张麻子和两个帮闲正往骡背上搬粮。地痞不懂军阵，守住庙门，莫让他们跑了！",
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "cs_zhang_mazi",
+          "name": "地痞张麻子",
+          "role": "地痞头领",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#8a6b24",
+            "robe": "#3d3326",
+            "hair": "#1a1612",
+            "accent": "#d9b44a"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 125,
+          "attrs": {
+            "str": 18,
+            "con": 16,
+            "agi": 16,
+            "nei": 8,
+            "int": 12
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 18,
+            "fist": 10,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 5,
+            "mechanism": 5,
+            "formation": 10
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "sweep_wind"
+          ]
+        },
+        {
+          "id": "cs_thief_1",
+          "name": "帮闲无赖甲",
+          "role": "地痞·上路",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 92,
+          "attrs": {
+            "str": 15,
+            "con": 12,
+            "agi": 15,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 20,
+            "blade": 8,
+            "fist": 14,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 12,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_blade"
+          ]
+        },
+        {
+          "id": "cs_thief_2",
+          "name": "帮闲无赖乙",
+          "role": "地痞·下路",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 92,
+          "attrs": {
+            "str": 15,
+            "con": 12,
+            "agi": 15,
+            "nei": 8,
+            "int": 8
+          },
+          "weapons": {
+            "sword": 20,
+            "blade": 8,
+            "fist": 14,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 12,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_blade"
+          ]
+        }
+      ],
+      "tier": "LIGHT",
+      "enemyFormation": null
+    },
+    "t1_guanyu_spar": {
+      "id": "t1_guanyu_spar",
+      "title": "涿郡论武 · 切磋关羽、张飞",
+      "subtitle": "刘备义弟关云长、张翼德应邀切磋武艺！胜出可悟得金阶刀意【春秋青龙斩】！",
+      "rewards": {
+        "exp": 160,
+        "unlockSkill": "chunqiu_blade"
+      },
+      "enemies": [
+        {
+          "id": "gy_1",
+          "name": "关羽（云长）",
+          "role": "绝世刀圣（高臂力刀法）",
+          "isBoss": true,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#1f613f",
+            "robe": "#264f3a",
+            "hair": "#141210",
+            "accent": "#f2c963"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 350,
+          "attrs": {
+            "str": 35,
+            "con": 30,
+            "agi": 32,
+            "nei": 28,
+            "int": 28
+          },
+          "weapons": {
+            "sword": 22,
+            "blade": 50,
+            "spear": 24,
+            "fist": 22,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 12,
+            "poison": 8,
+            "mechanism": 10,
+            "formation": 30
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "shouts": [
+            "看尔乃插标卖首尔……哈哈，小友接刀！",
+            "青龙偃月，势不可挡！"
+          ],
+          "skills": [
+            "basic_blade",
+            "split_mountain",
+            "chunqiu_blade"
+          ],
+          "neigongName": "军阵武艺",
+          "ai": {
+            "scheduledSkill": "chunqiu_blade",
+            "everyRounds": 3,
+            "skillPriority": {"split_mountain": 85, "basic_blade": 10}
+          }
+        },
+        {
+          "id": "zf_1",
+          "name": "张飞（翼德）",
+          "role": "刚猛枪豪（高爆发）",
+          "isBoss": true,
+          "spriteStyle": "spearman",
+          "palette": {
+            "cloak": "#2c2520",
+            "robe": "#473629",
+            "hair": "#12100e",
+            "accent": "#e07946"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 365,
+          "attrs": {
+            "str": 36,
+            "con": 34,
+            "agi": 24,
+            "nei": 22,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 24,
+            "spear": 46,
+            "fist": 28,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 6,
+            "mechanism": 8,
+            "formation": 20
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "shouts": [
+            "燕人张翼德在此，痛快战一场！"
+          ],
+          "skills": [
+            "basic_spear",
+            "changshan_spear",
+            "iron_bulwark"
+          ],
+          "neigongName": "军阵武艺",
+          "immuneKnockback": true,
+          "ai": {
+            "skillPriority": {"changshan_spear": 85, "basic_spear": 10},
+            "skillConditions": {
+              "iron_bulwark": {"skipIfSelfHas": "shield"}
+            }
+          }
+        }
+      ],
+      "tier": "LEGEND",
+      "enemyFormation": null
+    },
+    "t1_camp_drill": {
+      "id": "t1_camp_drill",
+      "title": "北军校场 · 试破三才",
+      "subtitle": "枪盾兵列成三才守阵，每回合恢复气血。让擅长穿透的同伴站在中路，一举贯通三阵眼。",
+      "rewards": {
+        "exp": 35
+      },
+      "enemies": [
+        {
+          "id": "drill_1",
+          "name": "北军盾兵甲",
+          "role": "三才阵眼",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#4d5866",
+            "robe": "#2b3038",
+            "hair": "#1c1a18",
+            "accent": "#c9b485"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 140,
+          "attrs": {
+            "str": 19,
+            "con": 22,
+            "agi": 14,
+            "nei": 12,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 20,
+            "fist": 16,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 6,
+            "mechanism": 10,
+            "formation": 18
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "iron_bulwark"
+          ]
+        },
+        {
+          "id": "drill_2",
+          "name": "北军盾兵乙",
+          "role": "三才阵眼",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 1,
+          "col": 2,
+          "hp": 140,
+          "attrs": {
+            "str": 19,
+            "con": 22,
+            "agi": 14,
+            "nei": 12,
+            "int": 10
+          },
+          "weapons": {
+            "spear": 20,
+            "sword": 8,
+            "blade": 20,
+            "fist": 8,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 8,
+            "mechanism": 10,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "iron_bulwark"
+          ]
+        },
+        {
+          "id": "drill_3",
+          "name": "北军阵法教头",
+          "role": "三才中枢",
+          "isBoss": false,
+          "spriteStyle": "spearman",
+          "palette": {
+            "cloak": "#4d5866",
+            "robe": "#2b3038",
+            "hair": "#1c1a18",
+            "accent": "#c9b485"
+          },
+          "row": 1,
+          "col": 1,
+          "hp": 175,
+          "attrs": {
+            "str": 22,
+            "con": 22,
+            "agi": 22,
+            "nei": 18,
+            "int": 20
+          },
+          "weapons": {
+            "spear": 26,
+            "sword": 14,
+            "blade": 15,
+            "fist": 12,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 10,
+            "poison": 4,
+            "mechanism": 9,
+            "formation": 24
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_spear",
+            "changshan_spear"
+          ]
+        }
+      ],
+      "tier": "LIGHT",
+      "enemyFormation": "sancai"
+    },
+    "t1_camp_supply": {
+      "id": "t1_camp_supply",
+      "title": "火海守粮 · 擒拿董明",
+      "subtitle": "墨衡以玄甲护阵。重盾先锋岿然不动，宜用穿透破甲，抢在火势蔓延前击败董明与两名工兵。",
+      "rewards": {
+        "exp": 105,
+        "silver": 80,
+        "unlockFormation": "bagua"
+      },
+      "enemies": [
+        {
+          "id": "s_1",
+          "name": "黄巾重盾先锋",
+          "role": "前排硬盾（岿然不动）",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#6b5324",
+            "robe": "#362d20",
+            "hair": "#181410",
+            "accent": "#d6af52"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 260,
+          "attrs": {
+            "str": 24,
+            "con": 30,
+            "agi": 13,
+            "nei": 14,
+            "int": 12
+          },
+          "weapons": {
+            "sword": 10,
+            "blade": 26,
+            "fist": 16,
+            "dart": 6
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 8,
+            "mechanism": 12,
+            "formation": 18
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "enemy_shield_slam"
+          ],
+          "immuneKnockback": true,
+          "ai": {
+            "skillPriority": {"enemy_shield_slam": 90, "basic_blade": 10}
+          }
+        },
+        {
+          "id": "s_2",
+          "name": "纵火工兵甲",
+          "role": "纵火工兵",
+          "isBoss": false,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#7d3a1e",
+            "robe": "#3d2a1d",
+            "hair": "#181410",
+            "accent": "#ff9d52"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 155,
+          "attrs": {
+            "str": 18,
+            "con": 15,
+            "agi": 20,
+            "nei": 14,
+            "int": 20
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 12,
+            "fist": 12,
+            "dart": 26
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 18,
+            "mechanism": 26,
+            "formation": 14
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_blade",
+            "enemy_fire_oil"
+          ],
+          "ai": {
+            "skillPriority": {"enemy_fire_oil": 95, "basic_blade": 10},
+            "skillConditions": {
+              "enemy_fire_oil": {"preferNoStatus": "burn"}
+            }
+          }
+        },
+        {
+          "id": "s_3",
+          "name": "纵火工兵乙",
+          "role": "纵火工兵",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#5c3b20",
+            "robe": "#261e17",
+            "hair": "#181410",
+            "accent": "#e8bd5a"
+          },
+          "row": 1,
+          "col": 2,
+          "hp": 155,
+          "attrs": {
+            "str": 18,
+            "con": 15,
+            "agi": 20,
+            "nei": 14,
+            "int": 20
+          },
+          "weapons": {
+            "sword": 28,
+            "blade": 12,
+            "fist": 16,
+            "dart": 12
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 18,
+            "mechanism": 26,
+            "formation": 12
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_blade",
+            "enemy_fire_oil"
+          ],
+          "ai": {
+            "skillPriority": {"enemy_fire_oil": 95, "basic_blade": 10},
+            "skillConditions": {
+              "enemy_fire_oil": {"preferNoStatus": "burn"}
+            }
+          }
+        },
+        {
+          "id": "s_dongming",
+          "name": "叛徒副校尉·董明",
+          "role": "军需副校尉·内鬼",
+          "isBoss": true,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 215,
+          "attrs": {
+            "str": 23,
+            "con": 19,
+            "agi": 25,
+            "nei": 18,
+            "int": 22
+          },
+          "weapons": {
+            "blade": 26,
+            "sword": 28,
+            "fist": 15,
+            "dart": 11
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 8,
+            "mechanism": 22,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_sword",
+            "enemy_talisman_slash",
+            "enemy_fire_oil"
+          ],
+          "neigongName": "军阵武艺",
+          "shouts": [
+            "把这群多管闲事的都拿下！"
+          ],
+          "ai": {
+            "skillPriority": {"enemy_fire_oil": 95, "enemy_talisman_slash": 75, "basic_sword": 10},
+            "skillConditions": {
+              "enemy_fire_oil": {"cooldown": 2, "preferNoStatus": "burn"}
+            }
+          }
+        }
+      ],
+      "tier": "ELITE",
+      "enemyFormation": "fengshi"
+    },
+    "t1_zuofeng_escort": {
+      "id": "t1_zuofeng_escort",
+      "title": "密林截信 · 京城锦衣暗卫",
+      "subtitle": "两名锦衣暗卫身法极快，另有暗哨以毒镖突袭后排。可先护住医者，伺机反攻。",
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "escort_guard_1",
+          "name": "锦衣暗卫甲",
+          "role": "上路快剑",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 0,
+          "col": 0,
+          "hp": 168,
+          "attrs": {
+            "str": 24,
+            "con": 17,
+            "agi": 30,
+            "nei": 18,
+            "int": 20
+          },
+          "weapons": {
+            "sword": 30,
+            "blade": 10,
+            "fist": 12,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 8,
+            "mechanism": 10,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_sword",
+            "pierce_cloud"
+          ]
+        },
+        {
+          "id": "escort_guard_2",
+          "name": "锦衣暗卫乙",
+          "role": "下路快剑",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 2,
+          "col": 0,
+          "hp": 168,
+          "attrs": {
+            "str": 24,
+            "con": 17,
+            "agi": 30,
+            "nei": 18,
+            "int": 20
+          },
+          "weapons": {
+            "sword": 30,
+            "blade": 10,
+            "fist": 12,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 8,
+            "mechanism": 10,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "basic_sword",
+            "pierce_cloud"
+          ]
+        },
+        {
+          "id": "escort_dart",
+          "name": "飞蝗暗哨",
+          "role": "后排狙击",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 1,
+          "col": 1,
+          "hp": 150,
+          "attrs": {
+            "str": 18,
+            "con": 15,
+            "agi": 32,
+            "nei": 16,
+            "int": 24
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 8,
+            "fist": 14,
+            "dart": 28
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 28,
+            "mechanism": 14,
+            "formation": 14
+          },
+          "maxQi": 5,
+          "startQi": 2,
+          "skills": [
+            "hidden_poison_dart"
+          ],
+          "ai": {
+            "preferTarget": "su_qingyi"
+          }
+        }
+      ],
+      "tier": "NORMAL",
+      "enemyFormation": "heyi"
+    },
+    "t1_zhoucang_spar": {
+      "id": "t1_zhoucang_spar",
+      "title": "广宗外围 · 与黄巾义士周仓较量",
+      "subtitle": "周仓大刀刚猛。取胜后可习《裂山破军斩》，留心同路的乡勇。",
+      "rewards": {
+        "exp": 115,
+        "unlockSkill": "split_mountain"
+      },
+      "enemies": [
+        {
+          "id": "z_boss",
+          "name": "周仓（元福）",
+          "role": "黄巾义士（高臂力大刀）",
+          "isBoss": true,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#6b471d",
+            "robe": "#2e241b",
+            "hair": "#171310",
+            "accent": "#f0c55b"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 335,
+          "attrs": {
+            "str": 33,
+            "con": 31,
+            "agi": 23,
+            "nei": 18,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 40,
+            "fist": 24,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 6,
+            "mechanism": 8,
+            "formation": 16
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "shouts": [
+            "好汉子，接我这招裂山破军！",
+            "哈哈，够痛快！"
+          ],
+          "skills": [
+            "basic_blade",
+            "split_mountain",
+            "iron_bulwark"
+          ],
+          "neigongName": "义勇武艺",
+          "immuneKnockback": true,
+          "ai": {
+            "skillPriority": {"split_mountain": 95, "basic_blade": 10},
+            "skillConditions": {
+              "iron_bulwark": {"selfHpBelowPct": 75, "skipIfSelfHas": "shield"}
+            }
+          }
+        },
+        {
+          "id": "z_2",
+          "name": "广宗乡勇亲卫甲",
+          "role": "乡勇亲卫",
+          "isBoss": false,
+          "spriteStyle": "spearman",
+          "palette": {
+            "cloak": "#73582a",
+            "robe": "#362d22",
+            "hair": "#1a1510",
+            "accent": "#d9b555"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 165,
+          "attrs": {
+            "str": 22,
+            "con": 20,
+            "agi": 18,
+            "nei": 12,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 16,
+            "spear": 24,
+            "fist": 10,
+            "dart": 6
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 6,
+            "mechanism": 6,
+            "formation": 12
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_spear",
+            "sweep_wind"
+          ]
+        },
+        {
+          "id": "z_3",
+          "name": "广宗乡勇亲卫乙",
+          "role": "乡勇亲卫",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#73582a",
+            "robe": "#362d22",
+            "hair": "#1a1510",
+            "accent": "#d9b555"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 165,
+          "attrs": {
+            "str": 22,
+            "con": 20,
+            "agi": 18,
+            "nei": 12,
+            "int": 10
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 22,
+            "spear": 24,
+            "fist": 10,
+            "dart": 6
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 6,
+            "mechanism": 6,
+            "formation": 12
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_spear",
+            "sweep_wind"
+          ]
+        }
+      ],
+      "tier": "ELITE",
+      "enemyFormation": null
+    },
+    "t1_night_scout": {
+      "id": "t1_night_scout",
+      "title": "夜雾林脊 · 惊动巡哨",
+      "subtitle": "火把照见了你们！须在两回合内击败两名暗哨，否则对方就会鸣锣，惊动大营。",
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "night_watch_1",
+          "name": "夜雾火把暗哨甲",
+          "role": "上路巡逻兵",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#7a5920",
+            "robe": "#2b241d",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "row": 0,
+          "col": 0,
+          "hp": 135,
+          "attrs": {
+            "str": 21,
+            "con": 16,
+            "agi": 26,
+            "nei": 14,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 24,
+            "blade": 8,
+            "fist": 8,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 18,
+            "mechanism": 5,
+            "formation": 12
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_sword",
+            "hidden_poison_dart"
+          ]
+        },
+        {
+          "id": "night_watch_2",
+          "name": "夜雾火把暗哨乙",
+          "role": "下路巡逻兵",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#8a6b24",
+            "robe": "#3d3326",
+            "hair": "#1a1612",
+            "accent": "#d9b44a"
+          },
+          "row": 2,
+          "col": 0,
+          "hp": 135,
+          "attrs": {
+            "str": 21,
+            "con": 16,
+            "agi": 26,
+            "nei": 14,
+            "int": 16
+          },
+          "weapons": {
+            "sword": 24,
+            "blade": 18,
+            "fist": 10,
+            "dart": 5
+          },
+          "arts": {
+            "medical": 5,
+            "poison": 18,
+            "mechanism": 5,
+            "formation": 10
+          },
+          "maxQi": 4,
+          "startQi": 1,
+          "skills": [
+            "basic_sword",
+            "hidden_poison_dart"
+          ]
+        }
+      ],
+      "tier": "LIGHT",
+      "enemyFormation": null
+    },
+    "t1_boss_zhangliang": {
+      "id": "t1_boss_zhangliang",
+      "title": "第一幕终战 · 广宗夜破人公将军张梁",
+      "subtitle": "铁卫据前，大祭酒藏于上路后方。破掉奇门阵眼，留神张梁的黄天雷狱阵！",
+      "rewards": {
+        "exp": 180,
+        "silver": 150,
+        "unlockSkill": "baicao_needle",
+        "unlockNeigong": "taixue_qi",
+        "dropEquip": "mojia_ring"
+      },
+      "enemies": [
+        {
+          "id": "zl_front",
+          "name": "黄天力士统领",
+          "role": "阵眼前排（免击退）",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#7d571a",
+            "robe": "#3d2d18",
+            "hair": "#171310",
+            "accent": "#f0c456"
+          },
+          "row": 0,
+          "col": 0,
+          "hp": 285,
+          "attrs": {
+            "str": 28,
+            "con": 32,
+            "agi": 15,
+            "nei": 16,
+            "int": 14
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 30,
+            "fist": 22,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 12,
+            "mechanism": 12,
+            "formation": 20
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "enemy_shield_slam"
+          ],
+          "immuneKnockback": true,
+          "ai": {
+            "skillPriority": {"enemy_shield_slam": 90, "basic_blade": 10}
+          }
+        },
+        {
+          "id": "zl_mid_front",
+          "name": "黄天护阵卫",
+          "role": "下路中排·护阵",
+          "isBoss": false,
+          "spriteStyle": "spearman",
+          "palette": {
+            "cloak": "#754e1a",
+            "robe": "#332618",
+            "hair": "#171310",
+            "accent": "#e3b549"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 220,
+          "attrs": {
+            "str": 24,
+            "con": 24,
+            "agi": 18,
+            "nei": 14,
+            "int": 14
+          },
+          "weapons": {
+            "sword": 24,
+            "blade": 22,
+            "spear": 26,
+            "fist": 14,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 6,
+            "poison": 14,
+            "mechanism": 8,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_spear",
+            "iron_bulwark"
+          ]
+        },
+        {
+          "id": "zl_center",
+          "name": "太平道大祭酒",
+          "role": "后排·暗司毒术师",
+          "isBoss": false,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#5e2b54",
+            "robe": "#c9a64d",
+            "hair": "#d9d4c7",
+            "accent": "#e396ff"
+          },
+          "row": 0,
+          "col": 2,
+          "hp": 235,
+          "attrs": {
+            "str": 16,
+            "con": 18,
+            "agi": 25,
+            "nei": 32,
+            "int": 34
+          },
+          "weapons": {
+            "sword": 18,
+            "blade": 10,
+            "fist": 20,
+            "dart": 14
+          },
+          "arts": {
+            "medical": 24,
+            "poison": 40,
+            "mechanism": 14,
+            "formation": 30
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "skills": [
+            "qingxin_heal",
+            "hidden_poison_dart",
+            "poison_talisman"
+          ],
+          "ai": {
+            "healTarget": "zl_boss",
+            "healBelowPct": 65,
+            "preferTarget": "su_qingyi",
+            "skillPriority": {"hidden_poison_dart": 92, "poison_talisman": 80},
+            "skillConditions": {
+              "hidden_poison_dart": {"cooldown": 2, "targetPolicy": "rearmost"}
+            }
+          }
+        },
+        {
+          "id": "zl_bot_back",
+          "name": "黄巾符兵",
+          "role": "阵眼后下",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#6b4720",
+            "robe": "#2b2017",
+            "hair": "#171310",
+            "accent": "#e6b850"
+          },
+          "row": 2,
+          "col": 2,
+          "hp": 185,
+          "attrs": {
+            "str": 20,
+            "con": 16,
+            "agi": 22,
+            "nei": 20,
+            "int": 20
+          },
+          "weapons": {
+            "sword": 24,
+            "blade": 10,
+            "fist": 12,
+            "dart": 30
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 24,
+            "mechanism": 18,
+            "formation": 18
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "enemy_talisman_slash",
+            "poison_talisman"
+          ],
+          "ai": {
+            "skillPriority": {"poison_talisman": 88, "enemy_talisman_slash": 78},
+            "skillConditions": {
+              "poison_talisman": {"cooldown": 2, "preferNoStatus": "poison"}
+            }
+          }
+        },
+        {
+          "id": "zl_boss",
+          "name": "人公将军·张梁",
+          "role": "太平道三公",
+          "isBoss": true,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#80231b",
+            "robe": "#e0b84c",
+            "hair": "#1a1612",
+            "accent": "#ffe77a"
+          },
+          "row": 1,
+          "col": 1,
+          "hp": 420,
+          "attrs": {
+            "str": 26,
+            "con": 26,
+            "agi": 27,
+            "nei": 34,
+            "int": 32
+          },
+          "weapons": {
+            "sword": 32,
+            "blade": 26,
+            "fist": 28,
+            "dart": 16
+          },
+          "arts": {
+            "medical": 18,
+            "poison": 38,
+            "mechanism": 16,
+            "formation": 36
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "chargeEvery": 2,
+          "chargeSkill": "yellow_heaven_wrath",
+          "shouts": [
+            "苍天已死，黄天当立！",
+            "吾乃人公将军张梁，领受黄天雷狱！"
+          ],
+          "skills": [
+            "basic_sword",
+            "poison_talisman"
+          ],
+          "chargeFirst": 1,
+          "ai": {
+            "skillPriority": {"poison_talisman": 85, "basic_sword": 10},
+            "skillConditions": {
+              "yellow_heaven_wrath": {"chargeOnFrenzy": true}
+            }
+          }
+        }
+      ],
+      "tier": "RECON_CHECK",
+      "enemyFormation": "bagua",
+      "preBattleModifiers": [
+        {
+          "flagKey": "FLAG_T1_SABOTAGE_LAMP",
+          "ifFalse": {
+            "bannerTitle": "引雷灯明 · 雷狱狂暴",
+            "bannerDesc": "引雷灯未熄！敌军起手真气充盈、每轮额外回气，张梁首轮即蓄超载雷狱。",
+            "enemyStartQiDelta": 2,
+            "enemyQiRegenDelta": 1,
+            "enemyChargeSkill": "yellow_heaven_wrath",
+            "enemyFirstChargeTurn": 1,
+            "enemyChargePowerMultiplier": 1.35
+          },
+          "ifTrue": {
+            "bannerTitle": "雷灯已熄",
+            "bannerDesc": "雷法延迟且削弱。",
+            "enemyChargeSkill": "yellow_heaven_wrath",
+            "enemyFirstChargeTurn": 3,
+            "enemyChargePowerMultiplier": 0.75
+          }
+        },
+        {
+          "flagKey": "FLAG_T1_SABOTAGE_INCENSE",
+          "ifFalse": {
+            "bannerTitle": "紫烟弥阵 · 瘴毒蚀骨",
+            "bannerDesc": "毒香炉未废！全队每轮受 55 点无视防御毒雾侵蚀，且身法迟滞、受击加重。",
+            "allyRoundEndHpLoss": 55,
+            "allyDmgTakenPct": 0.25,
+            "allySpeedDelta": -10
+          },
+          "ifTrue": {
+            "bannerTitle": "毒炉已净",
+            "bannerDesc": "散雾护体，前两轮毒发减半。",
+            "allyPoisonMultiplier": 0.5,
+            "durationTurns": 2,
+            "allyStatus": "anti_poison"
+          }
+        },
+        {
+          "flagKey": "FLAG_T1_SABOTAGE_FLAG",
+          "ifFalse": {
+            "bannerTitle": "黄天狂热 · 铁壁先声",
+            "bannerDesc": "帅旗高扬！敌军抢占首轮先手，且外功暴涨、铜墙铁壁难以撼动。",
+            "enemyFirstStrike": true,
+            "enemyAtkPct": 0.5,
+            "enemyDmgReducePct": 0.42
+          },
+          "ifTrue": {
+            "bannerTitle": "帅旗已断",
+            "bannerDesc": "我方真气充盈，敌军暂失防备。",
+            "allyStartQiDelta": 1,
+            "enemyDefenseMultiplier": 0.85,
+            "durationTurns": 2,
+            "enemyStatus": "exposed"
+          }
+        }
+      ]
+    },
+    "arena_test": {
+      "id": "arena_test",
+      "title": "燕赵演武场 · 四将试阵",
+      "subtitle": "借演武之机，请诸位同道一试身手。先察对手站位，再定我方阵势。",
+      "rewards": {
+        "exp": 65,
+        "silver": 40
+      },
+      "enemies": [
+        {
+          "id": "a_1",
+          "name": "铁甲校尉",
+          "role": "前排阵眼（免击退）",
+          "isBoss": false,
+          "spriteStyle": "armored",
+          "immuneKnockback": true,
+          "palette": {
+            "cloak": "#4d5866",
+            "robe": "#2b3038",
+            "hair": "#1c1a18",
+            "accent": "#c9b485"
+          },
+          "row": 1,
+          "col": 0,
+          "hp": 230,
+          "attrs": {
+            "str": 22,
+            "con": 28,
+            "agi": 16,
+            "nei": 14,
+            "int": 14
+          },
+          "weapons": {
+            "sword": 14,
+            "blade": 24,
+            "fist": 16,
+            "dart": 8
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 6,
+            "mechanism": 10,
+            "formation": 18
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_blade",
+            "iron_bulwark"
+          ]
+        },
+        {
+          "id": "a_2",
+          "name": "轻骑剑手",
+          "role": "中上阵眼",
+          "isBoss": false,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 0,
+          "col": 1,
+          "hp": 165,
+          "attrs": {
+            "str": 20,
+            "con": 16,
+            "agi": 28,
+            "nei": 18,
+            "int": 18
+          },
+          "weapons": {
+            "sword": 26,
+            "blade": 10,
+            "fist": 12,
+            "dart": 10
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 8,
+            "mechanism": 10,
+            "formation": 16
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_sword",
+            "snow_evade"
+          ]
+        },
+        {
+          "id": "a_3",
+          "name": "毒箭暗卫",
+          "role": "中下阵眼",
+          "isBoss": false,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#5b4238",
+            "robe": "#2e2420",
+            "hair": "#1c1a18",
+            "accent": "#d9a452"
+          },
+          "row": 2,
+          "col": 1,
+          "hp": 160,
+          "attrs": {
+            "str": 18,
+            "con": 15,
+            "agi": 24,
+            "nei": 20,
+            "int": 22
+          },
+          "weapons": {
+            "sword": 12,
+            "blade": 8,
+            "fist": 14,
+            "dart": 24
+          },
+          "arts": {
+            "medical": 8,
+            "poison": 28,
+            "mechanism": 14,
+            "formation": 14
+          },
+          "maxQi": 5,
+          "startQi": 1,
+          "skills": [
+            "basic_needle",
+            "poison_talisman"
+          ]
+        },
+        {
+          "id": "a_4",
+          "name": "演武教头",
+          "role": "后排主将",
+          "isBoss": true,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#7a2520",
+            "robe": "#3d2c20",
+            "hair": "#d8d1c5",
+            "accent": "#f0c05a"
+          },
+          "row": 1,
+          "col": 2,
+          "hp": 295,
+          "attrs": {
+            "str": 24,
+            "con": 24,
+            "agi": 22,
+            "nei": 28,
+            "int": 26
+          },
+          "weapons": {
+            "sword": 28,
+            "blade": 20,
+            "fist": 20,
+            "dart": 12
+          },
+          "arts": {
+            "medical": 14,
+            "poison": 26,
+            "mechanism": 16,
+            "formation": 28
+          },
+          "maxQi": 6,
+          "startQi": 2,
+          "chargeEvery": 2,
+          "chargeSkill": "boss_thunder_t",
+          "shouts": [
+            "好小子，看看你经脉练得如何！"
+          ],
+          "skills": [
+            "basic_sword",
+            "enemy_talisman_slash"
+          ],
+          "neigongName": "军阵武艺"
+        }
+      ]
+    },
+    "t2_changshe_road": {
+      "id": "t2_changshe_road",
+      "title": "长社官道 · 救下信使",
+      "subtitle": "两骑从侧翼夹上来。护住信使，先击退领头的什长。",
+      "tier": "LIGHT",
+      "enemyFormation": null,
+      "rewards": {"exp":45,"silver":40},
+      "enemies": [
+        {
+          "id": "t2_road_lead", "name": "波才游骑什长", "role": "波才游骑什长",
+          "row": 1, "col": 0, "hp": 175, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":24,"con":20,"agi":26,"nei":14,"int":14},
+          "weapons": {"blade":26,"sword":18}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","sweep_wind"],
+          "artId": "c_3"
+        },
+        {
+          "id": "t2_road_1", "name": "黄巾游骑甲", "role": "黄巾游骑甲",
+          "row": 0, "col": 1, "hp": 140, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":21,"con":17,"agi":24,"nei":12,"int":12},
+          "weapons": {"spear":22,"sword":16}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","pierce_cloud"]
+        },
+        {
+          "id": "t2_road_2", "name": "黄巾游骑乙", "role": "黄巾游骑乙",
+          "row": 2, "col": 1, "hp": 140, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":21,"con":17,"agi":24,"nei":12,"int":12},
+          "weapons": {"spear":22,"sword":16}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","pierce_cloud"]
+        }
+      ]
+    },
+    "t2_grass_patrol": {
+      "id": "t2_grass_patrol",
+      "title": "夜探草营 · 火把巡哨",
+      "subtitle": "巡哨身上带着猛火罐。速战速决，莫让火星沾上衣袍。",
+      "tier": "LIGHT",
+      "enemyFormation": null,
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t2_watch_1", "name": "草营火把巡哨甲", "role": "草营火把巡哨甲",
+          "row": 0, "col": 0, "hp": 155, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":22,"con":18,"agi":25,"nei":14,"int":16},
+          "weapons": {"sword":24}, "arts": {"medical":0,"poison":0,"mechanism":20,"formation":0},
+          "skills": ["basic_sword","enemy_fire_oil"],
+          "ai": {"skillPriority":{"enemy_fire_oil":95,"basic_sword":10},"skillConditions":{"enemy_fire_oil":{"preferNoStatus":"burn"}}}
+        },
+        {
+          "id": "t2_watch_2", "name": "草营火把巡哨乙", "role": "草营火把巡哨乙",
+          "row": 2, "col": 0, "hp": 155, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":22,"con":18,"agi":25,"nei":14,"int":16},
+          "weapons": {"sword":24}, "arts": {"medical":0,"poison":0,"mechanism":20,"formation":0},
+          "skills": ["basic_sword","enemy_fire_oil"],
+          "ai": {"skillPriority":{"enemy_fire_oil":95,"basic_sword":10},"skillConditions":{"enemy_fire_oil":{"preferNoStatus":"burn"}}}
+        }
+      ]
+    },
+    "t2_boss_bocai": {
+      "id": "t2_boss_bocai",
+      "title": "长社火海 · 夜破连营",
+      "subtitle": "盾牌结成连营，营长能借力反震。听曹操号令，寻机抢攻。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "lianying",
+      "rewards": {"exp":130,"silver":100},
+      "reinforcement": {"id":"t2_relief","name":"连营刀盾援兵","role":"连营刀盾援兵","row":1,"col":0,"hp":225,"attrs":{"str":26,"con":24,"agi":20,"nei":14,"int":14},"weapons":{"blade":28},"arts":{"medical":0,"poison":0,"mechanism":0,"formation":0},"maxQi":5,"startQi":1,"skills":["basic_blade","iron_bulwark"],"artId":"e_guard_front"},
+      "recon": {
+        "label": "草营火势",
+        "flags": ["FLAG_T2_FIRE_WEST","FLAG_T2_FIRE_MIDDLE","FLAG_T2_FIRE_EAST"],
+        "unprepared": {"name":"铁壁严阵","startShield":120,"dmgReducePct":0.25},
+        "levels": [
+          {"bonusOverride":{"startShield":60,"dmgReduce":0.22},"reinforcementRounds":[2,4]},
+          {"bonusOverride":{"startShield":60,"dmgReduce":0.22},"reinforcementRounds":[3],
+            "effects":[{"name":"零星起火","target":"enemy","startShield":60,"dmgReducePct":0.12}]},
+          {"bonusOverride":{"startShield":0,"dmgReduce":0.15},"dispatch":"火势蔓延，连营的护盾与援军皆已断绝。",
+            "effects":[{"name":"火势蔓延","target":"enemy","hpLossPct":0.1}]},
+          {"enemyFormation":null,"dispatch":"三处草营尽燃，敌军连营已散，再无援兵。",
+            "effects":[
+              {"name":"火海惊乱","target":"enemy","hpLossPct":0.2,"dmgTakenPct":0.25,"defenseMultiplier":0.85},
+              {"name":"油火蔓延","target":"enemy","burnDamage":16,"durationTurns":2}
+            ]}
+        ],
+        "advice": ["上风口","曹操勒马相救，带众人退回上风口。","循风寻草垛，先乱守营之势。","西营与中营的干草能断援军。","留意东营深处藏着的油桶。"]
+      },
+      "enemies": [
+        {
+          "id": "t2_captain", "name": "黄天重盾营长", "role": "黄天重盾营长",
+          "row": 0, "col": 0, "hp": 295, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":28,"con":34,"agi":16,"nei":16,"int":14},
+          "weapons": {"blade":32}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","reflect_iron_bell"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"basic_blade":10},"skillConditions":{"reflect_iron_bell":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"enemy_shield_slam"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t2_spear_1", "name": "黄巾陷阵枪兵甲", "role": "黄巾陷阵枪兵甲",
+          "row": 1, "col": 0, "hp": 225, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":26,"con":24,"agi":20,"nei":14,"int":14},
+          "weapons": {"spear":28}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t2_spear_2", "name": "黄巾陷阵枪兵乙", "role": "黄巾陷阵枪兵乙",
+          "row": 2, "col": 0, "hp": 225, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":26,"con":24,"agi":20,"nei":14,"int":14},
+          "weapons": {"spear":28}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t2_bocai", "name": "波才亲卫大渠帅", "role": "波才亲卫",
+          "row": 1, "col": 1, "hp": 410, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":32,"con":28,"agi":26,"nei":24,"int":22},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":24,"formation":30},
+          "skills": ["basic_blade","split_mountain","enemy_fire_oil"],
+          "isBoss": true,
+          "shouts": ["连营固若金汤，谁敢上前！"],
+          "ai": {"skillPriority":{"split_mountain":99,"enemy_fire_oil":90,"basic_blade":10},"skillConditions":{"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2}}}
+        },
+        {
+          "id": "t2_firemaster", "name": "暗司督战火手", "role": "暗司督战火手",
+          "row": 1, "col": 2, "hp": 220, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":20,"con":18,"agi":27,"nei":24,"int":30},
+          "weapons": {}, "arts": {"medical":0,"poison":28,"mechanism":36,"formation":0},
+          "skills": ["enemy_fire_oil","hidden_poison_dart","buff_gallop_qi"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"enemy_fire_oil":95,"hidden_poison_dart":80},"skillConditions":{"buff_gallop_qi":{"skipIfAllyHas":"attr_buff","cooldown":3,"requireSkillBeforeRepeat":"enemy_fire_oil"},"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2,"requireSkillBeforeRepeat":"hidden_poison_dart"}},"profile":"war_commander"}
+        }
+      ]
+    },
+    "t2_caocao_map": {
+      "id": "t2_caocao_map",
+      "title": "长社枯井 · 追索兵备图",
+      "subtitle": "衣着虽像黄巾，这些人的剑路却出自同一师门。",
+      "tier": "LIGHT",
+      "enemyFormation": null,
+      "rewards": {},
+      "questNote": "将兵备图归还曹操",
+      "enemies": [
+        {
+          "id": "t2_well_chief", "name": "伪装黄巾的暗司头目", "role": "伪装黄巾的暗司头目",
+          "row": 1, "col": 0, "hp": 215, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":26,"con":20,"agi":32,"nei":20,"int":24},
+          "weapons": {"sword":32}, "arts": {"medical":0,"poison":26,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","hidden_poison_dart"],
+          "ai": {"skillPriority":{"hidden_poison_dart":91,"pierce_cloud":83,"basic_sword":10},"skillConditions":{"hidden_poison_dart":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t2_well_blade_1", "name": "黑衣死士甲", "role": "黑衣死士甲",
+          "row": 0, "col": 1, "hp": 160, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":23,"con":17,"agi":29,"nei":16,"int":18},
+          "weapons": {"sword":26}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","sweep_wind"]
+        },
+        {
+          "id": "t2_well_blade_2", "name": "黑衣死士乙", "role": "黑衣死士乙",
+          "row": 2, "col": 1, "hp": 160, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":23,"con":17,"agi":29,"nei":16,"int":18},
+          "weapons": {"sword":26}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","sweep_wind"]
+        }
+      ]
+    },
+    "t2_academy_spy": {
+      "id": "t2_academy_spy",
+      "title": "颍川书院 · 藏书阁擒贼",
+      "subtitle": "刺客动作极快，专寻后排破绽。护住持药的同伴。",
+      "tier": "ELITE",
+      "enemyFormation": "heyi",
+      "rewards": {"exp":95,"silver":70},
+      "questNote": "取回秘档并查清接头字条后，再向荀彧、郭嘉请教散灵破势剑。",
+      "enemies": [
+        {
+          "id": "t2_amu", "name": "暗司死士·阿木", "role": "藏书阁内应",
+          "row": 1, "col": 1, "hp": 275, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":27,"con":22,"agi":36,"nei":24,"int":28},
+          "weapons": {"sword":34}, "arts": {"medical":0,"poison":34,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart","poison_talisman"],
+          "isBoss": true,
+          "shouts": ["想拿我，先顾好你们自己！"],
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"poison_talisman":80,"basic_sword":10},"skillConditions":{"hidden_poison_dart":{"cooldown":2,"targetPolicy":"rearmost","preferNoStatus":"poison"}}}
+        },
+        {
+          "id": "t2_spy_1", "name": "翻墙毒刺甲", "role": "翻墙毒刺甲",
+          "row": 0, "col": 0, "hp": 175, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":24,"con":17,"agi":32,"nei":18,"int":22},
+          "weapons": {"sword":28}, "arts": {"medical":0,"poison":26,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart"]
+        },
+        {
+          "id": "t2_spy_2", "name": "翻墙毒刺乙", "role": "翻墙毒刺乙",
+          "row": 2, "col": 0, "hp": 175, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":24,"con":17,"agi":32,"nei":18,"int":22},
+          "weapons": {"sword":28}, "arts": {"medical":0,"poison":26,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart"]
+        },
+        {
+          "id": "t2_spy_3", "name": "翻墙毒刺丙", "role": "翻墙毒刺丙",
+          "row": 1, "col": 2, "hp": 175, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":24,"con":17,"agi":32,"nei":18,"int":22},
+          "weapons": {"sword":28}, "arts": {"medical":0,"poison":26,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart"]
+        }
+      ]
+    },
+    "t2_xushu_street": {
+      "id": "t2_xushu_street",
+      "title": "颍川街市 · 白衣仗剑",
+      "subtitle": "白衣少年拔剑相助，一同护住被恶捕围困的乡人。",
+      "captions": {"xu_fu_t2":{"name":"白衣少年","title":"持剑游侠"}},
+      "tier": "NORMAL",
+      "enemyFormation": null,
+      "rewards": {"exp":70},
+      "enemies": [
+        {
+          "id": "t2_wang_coach", "name": "王家铁拳教头", "role": "王家铁拳教头",
+          "row": 1, "col": 0, "hp": 245, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":29,"con":27,"agi":22,"nei":20,"int":16},
+          "weapons": {"fist":34,"blade":23}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","iron_bulwark","knockback_palm"],
+          "ai": {"skillPriority":{"knockback_palm":94,"basic_blade":10},"skillConditions":{"iron_bulwark":{"cooldown":3,"requireSkillBeforeRepeat":"knockback_palm"}}}
+        },
+        {
+          "id": "t2_constable", "name": "县衙恶捕头目", "role": "县衙恶捕头目",
+          "row": 0, "col": 0, "hp": 205, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":25,"con":22,"agi":24,"nei":14,"int":16},
+          "weapons": {"blade":28,"sword":20}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","sweep_wind"]
+        },
+        {
+          "id": "t2_bailiff_1", "name": "县衙恶捕甲", "role": "县衙恶捕甲",
+          "row": 2, "col": 0, "hp": 165, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":22,"con":19,"agi":21,"nei":12,"int":12},
+          "weapons": {"blade":24}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade"]
+        },
+        {
+          "id": "t2_bailiff_2", "name": "县衙恶捕乙", "role": "县衙恶捕乙",
+          "row": 1, "col": 1, "hp": 165, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":22,"con":19,"agi":21,"nei":12,"int":12},
+          "weapons": {"blade":24}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade"]
+        }
+      ]
+    },
+    "t2_dianwei_pursuit": {
+      "id": "t2_dianwei_pursuit",
+      "title": "己吾山道 · 双戟退追兵",
+      "subtitle": "典韦提戟挡路。林中杀手绕行侧后，留意飞蝗镖。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "fengshi",
+      "rewards": {"exp":105,"silver":85},
+      "recon": {
+        "label": "山道机关",
+        "flags": ["FLAG_T2_TRAP_LOG","FLAG_T2_TRAP_ROPE"],
+        "unprepared": {"name":"铁骑围山","dmgDealPct":0.22,"speedDelta":15},
+        "routes": [
+          {"flag":"FLAG_T2_TRAP_LOG","done":{"effects":[
+            {"name":"滚木撞击","target":"enemy","hpLoss":65,"unitIds":["t2_heavy","t2_spear_guard_1","t2_spear_guard_2"]}
+          ]}},
+          {"flag":"FLAG_T2_TRAP_ROPE","done":{"effects":[
+            {"name":"绊马失足","target":"enemy","speedDelta":-10,"durationTurns":2}
+          ]}}
+        ],
+        "levels": [{},{},{"effects":[{"name":"踉跄破甲","target":"enemy","defenseMultiplier":0.6,"startQiSet":0,"durationTurns":2,"status":"exposed"}]}],
+        "advice": ["酒棚","典韦护着众人退到竹林酒棚。","西坡的滚木架有些松动。","东坡灌木间，似乎藏着索桩。","先破敌方前列，再压住暗司的毒镖。"]
+      },
+      "enemies": [
+        {
+          "id": "t2_heavy", "name": "官府重步捕快长", "role": "官府重步捕快长",
+          "row": 1, "col": 0, "hp": 285, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":28,"con":32,"agi":18,"nei":16,"int":14},
+          "weapons": {"blade":32}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "immuneKnockback": true,
+          "artId": "s_1"
+        },
+        {
+          "id": "t2_spear_guard_1", "name": "县衙精锐铁捕甲", "role": "县衙精锐铁捕甲",
+          "row": 0, "col": 1, "hp": 215, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":26,"con":23,"agi":24,"nei":14,"int":14},
+          "weapons": {"spear":28}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t2_spear_guard_2", "name": "县衙精锐铁捕乙", "role": "县衙精锐铁捕乙",
+          "row": 2, "col": 1, "hp": 215, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":26,"con":23,"agi":24,"nei":14,"int":14},
+          "weapons": {"spear":28}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t2_black_chief", "name": "暗司督战首领", "role": "黑衣督战",
+          "row": 1, "col": 2, "hp": 260, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":26,"con":22,"agi":35,"nei":26,"int":30},
+          "weapons": {"sword":32}, "arts": {"medical":0,"poison":36,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman","enemy_talisman_slash"],
+          "isBoss": true,
+          "shouts": ["进了这山道，便休想离开！"],
+          "ai": {"skillPriority":{"hidden_poison_dart":95,"poison_talisman":86,"enemy_talisman_slash":79},"skillConditions":{"hidden_poison_dart":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison","requireSkillBeforeRepeat":"enemy_talisman_slash"}}}
+        },
+        {
+          "id": "t2_crossbow", "name": "暗司弩手", "role": "暗司弩手",
+          "row": 0, "col": 2, "hp": 185, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":22,"con":18,"agi":32,"nei":18,"int":26},
+          "weapons": {"dart":32}, "arts": {"medical":0,"poison":28,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart"],
+          "artId": "c_4"
+        }
+      ]
+    },
+    "t2_tiger_hunt": {
+      "id": "t2_tiger_hunt",
+      "title": "逐虎过涧 · 白额巨虎",
+      "subtitle": "猛虎不惧震退，逢偶数轮怒啸蓄势。别让伤重的同伴独挡虎扑。",
+      "tier": "LEGEND",
+      "enemyFormation": null,
+      "rewards": {"exp":140,"dropEquip":"tiger_bracer"},
+      "enemies": [
+        {
+          "id": "t2_tiger", "name": "吊睛白额巨虎", "role": "山中猛兽",
+          "row": 1, "col": 0, "hp": 640, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":42,"con":38,"agi":34,"nei":20,"int":16},
+          "weapons": {"fist":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["tiger_roar","tiger_pounce"],
+          "isBoss": true,
+          "shouts": ["吼——！"],
+          "immuneKnockback": true,
+          "spriteStyle": "beast",
+          "neigongName": "虎威",
+          "qiRegen": 1,
+          "ai": {"skillPriority":{"tiger_pounce":100},"skillConditions":{},"scheduledSkill":"tiger_roar","everyRounds":2}
+        },
+        {
+          "id": "t2_wolf_1", "name": "山狼甲", "role": "山狼甲",
+          "row": 0, "col": 1, "hp": 180, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":26,"con":18,"agi":35,"nei":10,"int":12},
+          "weapons": {"fist":28,"blade":21,"sword":21}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","pierce_cloud"],
+          "spriteStyle": "beast",
+          "neigongName": "兽性"
+        },
+        {
+          "id": "t2_wolf_2", "name": "山狼乙", "role": "山狼乙",
+          "row": 2, "col": 1, "hp": 180, "maxQi": 4, "startQi": 1,
+          "attrs": {"str":26,"con":18,"agi":35,"nei":10,"int":12},
+          "weapons": {"fist":28,"blade":21,"sword":21}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","pierce_cloud"],
+          "spriteStyle": "beast",
+          "neigongName": "兽性"
+        }
+      ]
+    },
+    "t2_herb_hoarder": {
+      "id": "t2_herb_hoarder",
+      "title": "万盛药行 · 夺回救命草药",
+      "subtitle": "护院分守两翼，暗司监工在其后放毒。掌柜躲在后排替同伙疗伤。",
+      "tier": "NORMAL",
+      "enemyFormation": "sancai",
+      "rewards": {"exp":110,"silver":120},
+      "enemySlots": [{"row":0,"col":0},{"row":1,"col":2},{"row":2,"col":0}],
+      "enemies": [
+        {
+          "id": "t2_store_guard_1", "name": "药行重盾护院甲", "role": "药行重盾护院甲",
+          "row": 0, "col": 0, "hp": 265, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":27,"con":30,"agi":16,"nei":16,"int":14},
+          "weapons": {"blade":28}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "e_guard_front"
+        },
+        {
+          "id": "t2_store_guard_2", "name": "药行重盾护院乙", "role": "药行重盾护院乙",
+          "row": 2, "col": 0, "hp": 265, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":27,"con":30,"agi":16,"nei":16,"int":14},
+          "weapons": {"blade":28}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "e_guard_front"
+        },
+        {
+          "id": "t2_store_toxin_1", "name": "暗司毒术监工甲", "role": "暗司毒术监工甲",
+          "row": 0, "col": 1, "hp": 225, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":24,"con":20,"agi":32,"nei":26,"int":32},
+          "weapons": {}, "arts": {"medical":0,"poison":38,"mechanism":0,"formation":0},
+          "skills": ["poison_talisman","hidden_poison_dart"],
+          "ai": {"skillPriority":{"poison_talisman":88,"hidden_poison_dart":82},"skillConditions":{"poison_talisman":{"cooldown":2,"preferNoStatus":"poison","requireSkillBeforeRepeat":"hidden_poison_dart"},"hidden_poison_dart":{"preferNoStatus":"poison"}}}
+        },
+        {
+          "id": "t2_store_toxin_2", "name": "暗司毒术监工乙", "role": "暗司毒术监工乙",
+          "row": 2, "col": 1, "hp": 225, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":24,"con":20,"agi":32,"nei":26,"int":32},
+          "weapons": {}, "arts": {"medical":0,"poison":38,"mechanism":0,"formation":0},
+          "skills": ["poison_talisman","hidden_poison_dart"],
+          "ai": {"skillPriority":{"poison_talisman":88,"hidden_poison_dart":82},"skillConditions":{"poison_talisman":{"cooldown":2,"preferNoStatus":"poison","requireSkillBeforeRepeat":"hidden_poison_dart"},"hidden_poison_dart":{"preferNoStatus":"poison"}}}
+        },
+        {
+          "id": "t2_shopkeeper", "name": "万盛黑心掌柜", "role": "万盛黑心掌柜",
+          "row": 1, "col": 2, "hp": 195, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":18,"con":22,"agi":20,"nei":18,"int":26},
+          "weapons": {}, "arts": {"medical":26,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["qingxin_heal"],
+          "artId": "inn_merchant",
+          "ai": {"healBelowPct":65}
+        }
+      ]
+    },
+    "t2_side_broken_sword": {
+      "id": "t2_side_broken_sword",
+      "title": "瀑布古碑 · 断臂重剑客",
+      "subtitle": "齐岳以一臂持重剑，金钟反震未散时，宜先试散灵破势剑。",
+      "tier": "ELITE",
+      "enemyFormation": null,
+      "rewards": {"dropEquip":"mirror_jade"},
+      "enemies": [
+        {
+          "id": "t2_qiyue", "name": "断臂重剑客·齐岳", "role": "古碑守剑人",
+          "row": 1, "col": 0, "hp": 520, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":40,"con":38,"agi":29,"nei":27,"int":28},
+          "weapons": {"sword":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":26},
+          "skills": ["basic_sword","reflect_iron_bell","sweep_wind"],
+          "isBoss": true,
+          "shouts": ["且试一试这一臂之力！"],
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"sweep_wind":93,"basic_sword":10},"skillConditions":{"reflect_iron_bell":{"cooldown":3,"skipIfSelfHas":"reflect"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t2_sword_puppet_1", "name": "古木剑傀甲", "role": "古木剑傀甲",
+          "row": 0, "col": 1, "hp": 240, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":27,"con":27,"agi":18,"nei":16,"int":14},
+          "weapons": {"sword":30}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud"],
+          "artId": "e_monk_1"
+        },
+        {
+          "id": "t2_sword_puppet_2", "name": "古木剑傀乙", "role": "古木剑傀乙",
+          "row": 2, "col": 1, "hp": 240, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":27,"con":27,"agi":18,"nei":16,"int":14},
+          "weapons": {"sword":30}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud"],
+          "artId": "e_monk_1"
+        }
+      ]
+    },
+    "t2_boss_yingchuan": {
+      "id": "t2_boss_yingchuan",
+      "title": "宗祠秘窟 · 七星绝杀阵",
+      "subtitle": "铁傀以金钟反震守阵。留意黑煞判官的绝命刺，它会直取气血最低的人。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "qixing_kill",
+      "rewards": {"exp":220,"silver":200,"unlockFormation":"qixing_kill","dropEquip":"ghost_dart"},
+      "recon": {
+        "label": "秘窟奇袭",
+        "flags": ["FLAG_T2_SHRINE_DARTS_OFF","FLAG_T2_SHRINE_FURNACE_BROKEN","FLAG_T2_SHRINE_SECRET_ELIXIR"],
+        "unprepared": {"name":"机关尽启"},
+        "routes": [
+          {"flag":"FLAG_T2_SHRINE_DARTS_OFF",
+            "done":{"dispatch":"前廊机关不再运转，暗室毒箭已停。"},
+            "missed":{"hazard":{"name":"暗室毒箭","damage":32,"poisonChance":0.5,"poisonTurns":2,"poisonArt":38}}},
+          {"flag":"FLAG_T2_SHRINE_FURNACE_BROKEN",
+            "done":{"effects":[{"name":"动力枯竭","target":"enemy","unitIds":["t2_golem_1","t2_golem_2"],
+              "maxHpPct":-0.22,"clearShield":true,"suppressAnchor":true,"durationTurns":2,"status":"exposed"}]},
+            "missed":{"effects":[{"name":"铁傀充能","target":"enemy","unitIds":["t2_golem_1","t2_golem_2"],"startShield":60}]}}
+        ],
+        "advice": ["前廊","典韦挡住追兵，护送众人退回前廊。","沿右墙细察箭孔与开关。","西厅的锻炉仍在为铁傀供力。","北墙灯座上的旧擦痕不像是巧合。"]
+      },
+      "enemies": [
+        {
+          "id": "t2_golem_1", "name": "南宗玄铁机关傀甲", "role": "南宗玄铁机关傀甲",
+          "row": 0, "col": 0, "hp": 360, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":32,"con":40,"agi":16,"nei":18,"int":22},
+          "weapons": {"blade":32}, "arts": {"medical":0,"poison":0,"mechanism":42,"formation":0},
+          "skills": ["enemy_shield_slam","puppet_cannon","reflect_iron_bell"],
+          "artId": "e_monk_1",
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"puppet_cannon":94},"skillConditions":{"reflect_iron_bell":{"skipIfSelfHas":"reflect","cooldown":3,"requireSkillBeforeRepeat":"puppet_cannon"},"enemy_shield_slam":{"requireSkillBeforeRepeat":"puppet_cannon"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t2_golem_2", "name": "南宗玄铁机关傀乙", "role": "南宗玄铁机关傀乙",
+          "row": 2, "col": 0, "hp": 360, "maxQi": 5, "startQi": 1,
+          "attrs": {"str":32,"con":40,"agi":16,"nei":18,"int":22},
+          "weapons": {"blade":32}, "arts": {"medical":0,"poison":0,"mechanism":42,"formation":0},
+          "skills": ["enemy_shield_slam","puppet_cannon"],
+          "artId": "e_monk_1",
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"puppet_cannon":94},"skillConditions":{"enemy_shield_slam":{"requireSkillBeforeRepeat":"puppet_cannon"}}}
+        },
+        {
+          "id": "t2_judge", "name": "中原舵主·黑煞判官", "role": "暗司中原舵主",
+          "row": 1, "col": 1, "hp": 560, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":36,"con":32,"agi":40,"nei":36,"int":38},
+          "weapons": {"sword":46}, "arts": {"medical":0,"poison":44,"mechanism":0,"formation":42},
+          "skills": ["poison_talisman","enemy_talisman_slash","buff_steady_mind"],
+          "isBoss": true,
+          "shouts": ["七星绝杀，给我封死生门！"],
+          "chargeSkill": "dark_execution",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "phase": {"belowPct":35,"prepare":true,"grantBuff":"buff_steady_mind"},
+          "ai": {"skillPriority":{"poison_talisman":91,"enemy_talisman_slash":80},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"enemy_talisman_slash"},"buff_steady_mind":{"skipIfAllyHas":"attr_buff","cooldown":3,"requireSkillBeforeRepeat":"poison_talisman"}},"profile":"war_commander"}
+        },
+        {
+          "id": "t2_shadow_left", "name": "暗司影刺·左", "role": "暗司影刺·左",
+          "row": 0, "col": 2, "hp": 250, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":28,"con":22,"agi":38,"nei":24,"int":32},
+          "weapons": {"sword":36}, "arts": {"medical":0,"poison":40,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman","dispel_break_qi"],
+          "ai": {"skillPriority":{"hidden_poison_dart":94,"poison_talisman":82},"skillConditions":{"hidden_poison_dart":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"dispel_break_qi":{"requireTargetHasBuff":true}},"profile":"tactical_dispeller"}
+        },
+        {
+          "id": "t2_shadow_right", "name": "暗司影刺·右", "role": "暗司影刺·右",
+          "row": 2, "col": 2, "hp": 250, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":28,"con":22,"agi":38,"nei":24,"int":32},
+          "weapons": {"sword":36}, "arts": {"medical":0,"poison":40,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman"],
+          "ai": {"skillPriority":{"poison_talisman":90,"hidden_poison_dart":86},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"hidden_poison_dart"}}}
+        }
+      ]
+    },
+    "t3_zuofeng_convoy": {
+      "id": "t3_zuofeng_convoy",
+      "title": "风雨驿道 · 截取黑账",
+      "subtitle": "盾卫护着押运统领。提防背后冷箭，莫让统领蓄势刺杀。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "fengshi",
+      "rewards": {},
+      "questNote": "押解左丰亲信至帅帐翻案",
+      "recon": {
+        "label": "风雨截证",
+        "flags": ["FLAG_T3_CONVOY_POISONED","FLAG_T3_CONVOY_ACCOUNT","FLAG_T3_CONVOY_ROCK"],
+        "unprepared": {"name":"仪仗伏击","dmgDealPct":0.25,"dmgReducePct":0.2,"startShield":45},
+        "levels": [{},{"effects":[{"name":"车阵戒备","target":"enemy","startShield":45}]},{},{}],
+        "routes": [
+          {"flag":"FLAG_T3_CONVOY_ACCOUNT",
+            "done":{"effects":[{"name":"识破诱饵","target":"player","firstStrike":true}]},
+            "missed":{"effects":[{"name":"诱兵","target":"enemy","firstStrike":true}]}},
+          {"flag":"FLAG_T3_CONVOY_ROCK","done":{"effects":[
+            {"name":"滚石破阵","target":"enemy","unitIds":["t3_escort_1","t3_escort_2"],"hpLoss":85,"clearShield":true}
+          ]}}
+        ],
+        "advice": ["风雨驿站","众人借着雨势退回驿站。","马厩中的温酒还未送出。","红漆账箱太过显眼，细察马鞍夹层。","驿道旁的山坡上有松动的巨石。"]
+      },
+      "enemies": [
+        {
+          "id": "t3_escort_1", "name": "仪仗玄甲盾卫甲", "role": "仪仗玄甲盾卫甲",
+          "row": 1, "col": 0, "hp": 360, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":40,"agi":18,"nei":18,"int":16},
+          "weapons": {"blade":36}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}}}
+        },
+        {
+          "id": "t3_escort_2", "name": "仪仗玄甲盾卫乙", "role": "仪仗玄甲盾卫乙",
+          "row": 0, "col": 0, "hp": 360, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":40,"agi":18,"nei":18,"int":16},
+          "weapons": {"blade":36}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}}}
+        },
+        {
+          "id": "t3_transport_leader", "name": "暗司押运统领", "role": "左丰亲信",
+          "row": 0, "col": 1, "hp": 440, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":36,"con":32,"agi":38,"nei":32,"int":34},
+          "weapons": {"sword":44}, "arts": {"medical":0,"poison":38,"mechanism":0,"formation":0},
+          "skills": ["pierce_cloud","poison_talisman"],
+          "isBoss": true,
+          "shouts": ["护住账箱，休让他们近身！"],
+          "chargeSkill": "dark_execution",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"pierce_cloud":80,"poison_talisman":95},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t3_crossbow_1", "name": "京城毒弩手甲", "role": "京城毒弩手甲",
+          "row": 2, "col": 1, "hp": 265, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":28,"con":22,"agi":36,"nei":22,"int":30},
+          "weapons": {"dart":38}, "arts": {"medical":0,"poison":34,"mechanism":34,"formation":0},
+          "skills": ["hidden_poison_dart","mechanism_bolt"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"mechanism_bolt":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"mechanism_bolt"}}}
+        },
+        {
+          "id": "t3_crossbow_2", "name": "京城毒弩手乙", "role": "京城毒弩手乙",
+          "row": 1, "col": 2, "hp": 265, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":28,"con":22,"agi":36,"nei":22,"int":30},
+          "weapons": {"dart":38}, "arts": {"medical":0,"poison":34,"mechanism":34,"formation":0},
+          "skills": ["hidden_poison_dart","mechanism_bolt"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"mechanism_bolt":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"mechanism_bolt"}}}
+        }
+      ]
+    },
+    "t3_guangzong_mercy": {
+      "id": "t3_guangzong_mercy",
+      "title": "广宗降营 · 护民斩酷吏",
+      "subtitle": "王酷会驱散护身劲。先破铁卫反震，再攻阵心。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "qixing_kill",
+      "rewards": {"exp":180},
+      "recon": {
+        "label": "广宗救民",
+        "flags": ["FLAG_T3_SAVED_PORRIDGE","FLAG_T3_EXPOSED_FAKE_ORDER","FLAG_T3_CLEARED_ESCAPE_PATH"],
+        "routes": [
+          {"flag":"FLAG_T3_SAVED_PORRIDGE",
+            "done":{"dispatch":"粥锅已掀，众乡勇未曾中招。"},
+            "missed":{"effects":[{"name":"毒粥散气","target":"player","durationTurns":3,"status":"qi_loss",
+              "startQiSet":0,"qiGainDelta":-1,"dmgDealPct":-0.18}]}},
+          {"flag":"FLAG_T3_EXPOSED_FAKE_ORDER","done":{
+            "subtitle":"重甲护卫已经退去。趁暗司杂兵立足未稳，先破阵眼，再攻王酷。",
+            "dispatch":"假令败露，重甲官兵退场，王酷仓促调来两名暗司杂兵补位。",
+            "replace":{
+              "t3_guard_1":{
+                "id":"t3_auxiliary_1","name":"暗司杂兵甲","role":"暗司杂兵甲","row":0,"col":0,"hp":220,
+                "attrs":{"str":26,"con":20,"agi":25,"nei":18,"int":16},"weapons":{"sword":26},
+                "arts":{"medical":0,"poison":0,"mechanism":0,"formation":0},"maxQi":4,"startQi":1,
+                "skills":["basic_sword","enemy_talisman_slash"],"artId":"e_bandit_1"
+              },
+              "t3_guard_2":{
+                "id":"t3_auxiliary_2","name":"暗司杂兵乙","role":"暗司杂兵乙","row":2,"col":0,"hp":220,
+                "attrs":{"str":26,"con":20,"agi":25,"nei":18,"int":16},"weapons":{"sword":26},
+                "arts":{"medical":0,"poison":0,"mechanism":0,"formation":0},"maxQi":4,"startQi":1,
+                "skills":["basic_sword","enemy_talisman_slash"],"artId":"e_bandit_1"
+              }
+            }
+          }},
+          {"flag":"FLAG_T3_CLEARED_ESCAPE_PATH","done":{"dispatch":"太行山路已通，随后断后可早一轮撤离。"}}
+        ],
+        "advice": ["降卒营外","周仓领着众人暂退营外。","先查降卒营的麦粥。","取回监军帐中的假令，官兵自会退去。","提前清好山路，断后时便可早些脱身。"]
+      },
+      "enemies": [
+        {
+          "id": "t3_guard_1", "name": "酷吏重甲护卫甲", "role": "酷吏重甲护卫甲",
+          "row": 0, "col": 0, "hp": 380, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":36,"con":42,"agi":18,"nei":18,"int":14},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","reflect_iron_bell"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"reflect_iron_bell":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"enemy_shield_slam"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t3_guard_2", "name": "酷吏重甲护卫乙", "role": "酷吏重甲护卫乙",
+          "row": 2, "col": 0, "hp": 380, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":36,"con":42,"agi":18,"nei":18,"int":14},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","reflect_iron_bell"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"reflect_iron_bell":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"enemy_shield_slam"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t3_wangku", "name": "监军酷吏·王酷", "role": "监军酷吏",
+          "row": 1, "col": 1, "hp": 480, "maxQi": 6, "startQi": 4,
+          "attrs": {"str":32,"con":34,"agi":36,"nei":36,"int":38},
+          "weapons": {"sword":42}, "arts": {"medical":0,"poison":44,"mechanism":34,"formation":40},
+          "skills": ["poison_talisman","enemy_fire_oil","dispel_break_qi"],
+          "isBoss": true,
+          "shouts": ["阻我军令者，杀！"],
+          "chargeSkill": "dark_execution",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"poison_talisman":90,"enemy_fire_oil":95},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2},"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2},"dispel_break_qi":{"requireTargetHasBuff":true}},"profile":"tactical_dispeller"}
+        },
+        {
+          "id": "t3_shadow_1", "name": "暗司影杀甲", "role": "暗司影杀甲",
+          "row": 0, "col": 2, "hp": 285, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":32,"con":24,"agi":42,"nei":26,"int":34},
+          "weapons": {"sword":40}, "arts": {"medical":0,"poison":42,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"poison_talisman":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison"}}}
+        },
+        {
+          "id": "t3_shadow_2", "name": "暗司影杀乙", "role": "暗司影杀乙",
+          "row": 2, "col": 2, "hp": 285, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":32,"con":24,"agi":42,"nei":26,"int":34},
+          "weapons": {"sword":40}, "arts": {"medical":0,"poison":42,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"poison_talisman":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison"}}}
+        }
+      ]
+    },
+    "t3_taihang_rear": {
+      "id": "t3_taihang_rear",
+      "title": "太行山道 · 为民断后",
+      "subtitle": "护送百姓入山，坚持至最后一轮，或提前击退所有追骑。",
+      "tier": "NORMAL",
+      "enemyFormation": null,
+      "rewards": {},
+      "holdRounds": 3,
+      "recon": {
+        "label": "太行山路",
+        "flags": ["FLAG_T3_CLEARED_ESCAPE_PATH"],
+        "routes": [{"flag":"FLAG_T3_CLEARED_ESCAPE_PATH","done":{"holdRounds":2}}]
+      },
+      "enemies": [
+        {
+          "id": "t3_horse_1", "name": "西凉追骑甲", "role": "西凉追骑甲",
+          "row": 0, "col": 0, "hp": 310, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":32,"agi":39,"nei":20,"int":22},
+          "weapons": {"spear":40}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t3_horse_2", "name": "西凉追骑乙", "role": "西凉追骑乙",
+          "row": 2, "col": 0, "hp": 310, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":32,"agi":39,"nei":20,"int":22},
+          "weapons": {"spear":40}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t3_light_horse_1", "name": "暗司快骑甲", "role": "暗司快骑甲",
+          "row": 1, "col": 0, "hp": 240, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":30,"con":24,"agi":44,"nei":24,"int":24},
+          "weapons": {"sword":36}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud"]
+        },
+        {
+          "id": "t3_light_horse_2", "name": "暗司快骑乙", "role": "暗司快骑乙",
+          "row": 1, "col": 2, "hp": 240, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":30,"con":24,"agi":44,"nei":24,"int":24},
+          "weapons": {"sword":36}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud"]
+        }
+      ]
+    },
+    "t3_side_taishan_elder": {
+      "id": "t3_side_taishan_elder",
+      "title": "太行残碑 · 泰山借力",
+      "subtitle": "岳磐体魄雄健。留意护身金光，先散其势，再出重招。",
+      "tier": "ELITE",
+      "enemyFormation": null,
+      "rewards": {"unlockSkill":"reflect_taishan"},
+      "questNote": "随岳磐参悟守御之道，全队体质提高",
+      "enemies": [
+        {
+          "id": "t3_yuepan", "name": "太行老宗师·岳磐", "role": "太行老宗师",
+          "row": 1, "col": 0, "hp": 660, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":44,"con":52,"agi":22,"nei":36,"int":34},
+          "weapons": {"blade":50}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","split_mountain","reflect_taishan","buff_steady_mind"],
+          "isBoss": true,
+          "shouts": ["以根骨化泰山，以己身借敌锋！"],
+          "immuneKnockback": true,
+          "neigongName": "泰山守御诀",
+          "ai": {"skillPriority":{"basic_blade":10,"split_mountain":95},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"split_mountain"},"buff_steady_mind":{"skipIfAllyHas":"attr_buff","cooldown":3,"requireSkillBeforeRepeat":"split_mountain"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t3_stone_1", "name": "守碑石卫甲", "role": "守碑石卫甲",
+          "row": 0, "col": 1, "hp": 340, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":40,"agi":15,"nei":20,"int":22},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "immuneKnockback": true,
+          "artId": "e_monk_1"
+        },
+        {
+          "id": "t3_stone_2", "name": "守碑石卫乙", "role": "守碑石卫乙",
+          "row": 2, "col": 1, "hp": 340, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":40,"agi":15,"nei":20,"int":22},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "immuneKnockback": true,
+          "artId": "e_monk_1"
+        }
+      ]
+    },
+    "t3_sunjian_spar": {
+      "id": "t3_sunjian_spar",
+      "title": "宛城辕门 · 江东猛虎",
+      "subtitle": "孙坚的刀罡能破甲灼身。此番点到为止，落败无罚。",
+      "tier": "LEGEND",
+      "enemyFormation": null,
+      "rewards": {"unlockSkill":"tiger_flame_blade"},
+      "enemies": [
+        {
+          "id": "t3_sunjian", "name": "江东猛虎·孙坚", "role": "破虏将军",
+          "row": 1, "col": 0, "hp": 580, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":46,"con":42,"agi":38,"nei":30,"int":32},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":38},
+          "skills": ["basic_blade","tiger_flame_blade","jiangdong_roar"],
+          "isBoss": true,
+          "shouts": ["好身手，再接某一刀！"],
+          "immuneKnockback": true,
+          "neigongName": "江东虎威",
+          "ai": {"skillPriority":{"tiger_flame_blade":98,"basic_blade":10},"skillConditions":{"jiangdong_roar":{"skipIfAllyHas":"attr_buff","cooldown":2,"requireSkillBeforeRepeat":"tiger_flame_blade"},"tiger_flame_blade":{"preferNoStatus":"burn"}},"profile":"war_commander"}
+        },
+        {
+          "id": "t3_jiangdong_1", "name": "江东锐卒甲", "role": "江东锐卒甲",
+          "row": 0, "col": 1, "hp": 280, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":36,"con":30,"agi":28,"nei":18,"int":18},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "artId": "e_guard_front"
+        },
+        {
+          "id": "t3_jiangdong_2", "name": "江东锐卒乙", "role": "江东锐卒乙",
+          "row": 2, "col": 1, "hp": 280, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":36,"con":30,"agi":28,"nei":18,"int":18},
+          "weapons": {"blade":38}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "artId": "e_guard_front"
+        }
+      ]
+    },
+    "t3_boss_wancheng": {
+      "id": "t3_boss_wancheng",
+      "title": "宛城攀城 · 火雨夺垛",
+      "subtitle": "拖延太久，韩忠将引落雷狱。留心持盾渠帅的反震。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "bagua",
+      "rewards": {"exp":240,"silver":220,"dropEquip":"bronze_tiger"},
+      "recon": {
+        "label": "宛城外濠",
+        "flags": ["FLAG_T3_WANCHENG_OIL_OFF","FLAG_T3_WANCHENG_ARROWS_BURNED"],
+        "unprepared": {"name":"居高临下","dmgDealPct":0.1},
+        "routes": [
+          {"flag":"FLAG_T3_WANCHENG_OIL_OFF",
+            "done":{"dispatch":"城头铜管已断，滚油再也泼不下来。"},
+            "missed":{"hazard":{"name":"热油泼城","damage":30}}},
+          {"flag":"FLAG_T3_WANCHENG_ARROWS_BURNED",
+            "done":{"dispatch":"箭垛焚毁，城头的守军失去了居高临下的优势。"},
+            "missed":{"effects":[{"name":"箭垛齐射","target":"enemy","dmgDealPct":0.25}]}}
+        ],
+        "advice": ["宛城外濠","江东锐士掩护众人退回外濠。","暗沟中的铜管还在输送火油。","箭垛居高临下，迟早要将其除去。","若已卸去地利，先散反震，再破奇门。"]
+      },
+      "enemies": [
+        {
+          "id": "t3_warden", "name": "城头铁盾渠帅", "role": "城头铁盾渠帅",
+          "row": 0, "col": 0, "hp": 410, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":38,"con":44,"agi":18,"nei":18,"int":14},
+          "weapons": {"blade":42}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark","reflect_taishan"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"enemy_shield_slam"},"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t3_spear", "name": "黄巾悍卒", "role": "黄巾悍卒",
+          "row": 2, "col": 1, "hp": 300, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":34,"con":32,"agi":24,"nei":16,"int":14},
+          "weapons": {"spear":36,"sword":30}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["changshan_spear","sweep_wind"],
+          "ai": {"skillPriority":{"changshan_spear":88,"sweep_wind":82},"skillConditions":{"changshan_spear":{"cooldown":2}}}
+        },
+        {
+          "id": "t3_hanzhong", "name": "南阳渠帅·韩忠", "role": "南阳渠帅",
+          "row": 1, "col": 1, "hp": 620, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":42,"con":38,"agi":32,"nei":30,"int":28},
+          "weapons": {"blade":50}, "arts": {"medical":0,"poison":40,"mechanism":34,"formation":40},
+          "skills": ["split_mountain","enemy_fire_oil"],
+          "isBoss": true,
+          "shouts": ["上天助我，雷火封城！"],
+          "chargeSkill": "yellow_heaven_wrath",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"split_mountain":95,"enemy_fire_oil":86},"skillConditions":{"split_mountain":{"preferNoStatus":"break"},"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2}}}
+        },
+        {
+          "id": "t3_oil_master", "name": "暗司火油妖师", "role": "暗司火油妖师",
+          "row": 0, "col": 2, "hp": 360, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":26,"con":26,"agi":38,"nei":40,"int":42},
+          "weapons": {}, "arts": {"medical":40,"poison":46,"mechanism":46,"formation":0},
+          "skills": ["enemy_fire_oil","poison_talisman","baicao_needle","buff_war_drum"],
+          "artId": "zl_center",
+          "ai": {"skillPriority":{"enemy_fire_oil":95,"poison_talisman":84},"skillConditions":{"buff_war_drum":{"skipIfAllyHas":"attr_buff","cooldown":3,"requireSkillBeforeRepeat":"enemy_fire_oil"},"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison"}},"profile":"war_commander"}
+        },
+        {
+          "id": "t3_archer", "name": "城楼毒弓手", "role": "城楼毒弓手",
+          "row": 2, "col": 2, "hp": 265, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":28,"con":22,"agi":40,"nei":22,"int":30},
+          "weapons": {"dart":42}, "arts": {"medical":0,"poison":36,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost"}}}
+        }
+      ]
+    },
+    "t4_shia_duel": {
+      "id": "t4_shia_duel",
+      "title": "王越武馆 · 同门试锋",
+      "subtitle": "史阿的残影步可借势反击。辨清他的步法，伺机还招。",
+      "tier": "ELITE",
+      "enemyFormation": "fengshi",
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t4_shia", "name": "剑圣门下·史阿", "role": "王越亲传",
+          "row": 1, "col": 0, "hp": 620, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":42,"con":38,"agi":54,"nei":42,"int":40},
+          "weapons": {"sword":64}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":40},
+          "skills": ["basic_sword","wangyue_cross","shadow_sword_step"],
+          "isBoss": true,
+          "shouts": ["师弟，看清我这一步！"],
+          "qiRegen": 1,
+          "neigongName": "燕赵剑心",
+          "ai": {"skillPriority":{"wangyue_cross":98,"basic_sword":10},"skillConditions":{"shadow_sword_step":{"skipIfSelfHas":"evade","cooldown":3}}}
+        },
+        {
+          "id": "t4_student_1", "name": "王越门徒甲", "role": "王越门徒甲",
+          "row": 0, "col": 1, "hp": 340, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":37,"con":34,"agi":44,"nei":28,"int":34},
+          "weapons": {"sword":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","sweep_wind"],
+          "ai": {"skillPriority":{"sweep_wind":87,"pierce_cloud":86},"skillConditions":{"sweep_wind":{"cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t4_student_2", "name": "王越门徒乙", "role": "王越门徒乙",
+          "row": 2, "col": 1, "hp": 340, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":37,"con":34,"agi":44,"nei":28,"int":34},
+          "weapons": {"sword":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","sweep_wind"],
+          "ai": {"skillPriority":{"sweep_wind":87,"pierce_cloud":86},"skillConditions":{"sweep_wind":{"cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        }
+      ]
+    },
+    "t4_xiaoqi_alley": {
+      "id": "t4_xiaoqi_alley",
+      "title": "朱雀暗巷 · 反杀清道夫",
+      "subtitle": "冰蟾无影刺可越过挡路护卫，万毒蚀心雾专攻中毒之敌。",
+      "captions": {"xiao_qi":{"name":"负伤的女子","title":"暗巷双匕客"}},
+      "tier": "NORMAL",
+      "enemyFormation": null,
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t4_cleaner", "name": "金印清道夫头目", "role": "暗司金印",
+          "row": 1, "col": 1, "hp": 480, "maxQi": 6, "startQi": 4,
+          "attrs": {"str":40,"con":37,"agi":46,"nei":40,"int":44},
+          "weapons": {"sword":48}, "arts": {"medical":0,"poison":50,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","poison_talisman","ice_toad_snipe"],
+          "isBoss": true,
+          "shouts": ["叛徒休走！"],
+          "ai": {"skillPriority":{"ice_toad_snipe":96,"poison_talisman":86,"pierce_cloud":78,"basic_sword":10},"skillConditions":{"ice_toad_snipe":{"targetPolicy":"rearmost","cooldown":2},"poison_talisman":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t4_shadow_1", "name": "暗司影杀甲", "role": "暗司影杀甲",
+          "row": 0, "col": 0, "hp": 310, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":34,"con":26,"agi":46,"nei":30,"int":38},
+          "weapons": {"sword":46}, "arts": {"medical":0,"poison":44,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart","pierce_cloud"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"pierce_cloud":84,"basic_sword":10},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t4_shadow_2", "name": "暗司影杀乙", "role": "暗司影杀乙",
+          "row": 2, "col": 0, "hp": 310, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":34,"con":26,"agi":46,"nei":30,"int":38},
+          "weapons": {"sword":46}, "arts": {"medical":0,"poison":44,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart","pierce_cloud"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"pierce_cloud":84,"basic_sword":10},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t4_shadow_3", "name": "暗司影杀丙", "role": "暗司影杀丙",
+          "row": 1, "col": 2, "hp": 310, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":34,"con":26,"agi":46,"nei":30,"int":38},
+          "weapons": {"sword":46}, "arts": {"medical":0,"poison":44,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","hidden_poison_dart","pierce_cloud"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"pierce_cloud":84,"basic_sword":10},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        }
+      ]
+    },
+    "t4_mojia_rival": {
+      "id": "t4_mojia_rival",
+      "title": "洛阳黑市 · 墨门旧怨",
+      "subtitle": "两尊玄铁傀儡皆能借力反震。看清炉火间隙，散去护身劲。",
+      "tier": "ELITE",
+      "enemyFormation": null,
+      "rewards": {},
+      "questNote": "墨衡领悟非攻天罗盾",
+      "enemies": [
+        {
+          "id": "t4_gongshu", "name": "南宗叛徒·公输戾", "role": "墨家南宗",
+          "row": 1, "col": 1, "hp": 580, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":38,"con":42,"agi":44,"nei":42,"int":56},
+          "weapons": {}, "arts": {"medical":0,"poison":0,"mechanism":58,"formation":0},
+          "skills": ["enemy_fire_oil","puppet_cannon"],
+          "isBoss": true,
+          "shouts": ["我这玄铁傀，哪怕千军也挡得！"],
+          "neigongName": "南宗机要",
+          "qiRegen": 1,
+          "ai": {"skillPriority":{"puppet_cannon":95,"enemy_fire_oil":90},"skillConditions":{"puppet_cannon":{"cooldown":2},"enemy_fire_oil":{"preferNoStatus":"burn"}}}
+        },
+        {
+          "id": "t4_puppet_1", "name": "玄铁机关傀甲", "role": "玄铁机关傀甲",
+          "row": 0, "col": 0, "hp": 430, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":44,"con":52,"agi":22,"nei":20,"int":30},
+          "weapons": {"blade":48}, "arts": {"medical":0,"poison":0,"mechanism":52,"formation":0},
+          "skills": ["enemy_shield_slam","puppet_cannon","reflect_taishan"],
+          "artId": "e_monk_1",
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"puppet_cannon":95,"enemy_shield_slam":86},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"puppet_cannon"},"enemy_shield_slam":{"requireSkillBeforeRepeat":"puppet_cannon"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t4_puppet_2", "name": "玄铁机关傀乙", "role": "玄铁机关傀乙",
+          "row": 2, "col": 0, "hp": 430, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":44,"con":52,"agi":22,"nei":20,"int":30},
+          "weapons": {"blade":48}, "arts": {"medical":0,"poison":0,"mechanism":52,"formation":0},
+          "skills": ["enemy_shield_slam","puppet_cannon","reflect_taishan"],
+          "artId": "e_monk_1",
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"puppet_cannon":95,"enemy_shield_slam":86},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"puppet_cannon"},"enemy_shield_slam":{"requireSkillBeforeRepeat":"puppet_cannon"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t4_fireworker", "name": "火油匠", "role": "火油匠",
+          "row": 1, "col": 2, "hp": 300, "maxQi": 5, "startQi": 2,
+          "attrs": {"str":28,"con":28,"agi":40,"nei":36,"int":46},
+          "weapons": {"sword":34}, "arts": {"medical":0,"poison":0,"mechanism":46,"formation":0},
+          "skills": ["basic_sword","enemy_fire_oil"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"enemy_fire_oil":95,"basic_sword":10},"skillConditions":{"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2}}}
+        }
+      ]
+    },
+    "t4_xushu_rescue": {
+      "id": "t4_xushu_rescue",
+      "title": "颍川法场 · 刑台夺人",
+      "subtitle": "护卫拥住刑台。监斩统领蓄势时，可用封招打断绝命刺。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "qixing_kill",
+      "rewards": {"exp":220},
+      "reinforcement": {"id":"t4_county_relief","name":"郡兵援军","role":"郡兵援军","row":1,"col":0,"hp":320,"attrs":{"str":38,"con":34,"agi":33,"nei":22,"int":24},"weapons":{"spear":44},"arts":{"medical":0,"poison":0,"mechanism":0,"formation":0},"maxQi":6,"startQi":2,"skills":["basic_spear","changshan_spear"],"artId":"e_guard_front"},
+      "recon": {
+        "label": "法场布防",
+        "flags": ["FLAG_T4_XUSHU_POLITICAL","FLAG_T4_XUSHU_POISONED","FLAG_T4_XUSHU_TRAPS_OFF"],
+        "routes": [
+          {"flag":"FLAG_T4_XUSHU_POLITICAL","done":{"effects":[{"name":"郡兵退散","target":"enemy","startQiDelta":-1}]},"missed":{"reinforcementRounds":[2,4]}},
+          {"flag":"FLAG_T4_XUSHU_POISONED","done":{"effects":[{"name":"监斩官散气","target":"enemy","unitIds":["t4_executioner"],"status":"qi_loss","startQiSet":0,"durationTurns":1}]}},
+          {"flag":"FLAG_T4_XUSHU_TRAPS_OFF",
+            "done":{"dispatch":"高台暗弩已停，众人可放手上前。"},
+            "missed":{"hazard":{"name":"高台暗弩","damage":40}}}
+        ],
+        "advice": ["法场外街","众人冲出郡兵围困，暂退法场外。","借尚书台或荀彧的文书，先退郡兵。","监斩官常去街口茶寮。","刑台四面的暗弩须逐架收弦。"]
+      },
+      "enemies": [
+        {
+          "id": "t4_jailer_1", "name": "法场铁卫甲", "role": "法场铁卫甲",
+          "row": 0, "col": 0, "hp": 420, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":48,"agi":26,"nei":24,"int":24},
+          "weapons": {"blade":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}}}
+        },
+        {
+          "id": "t4_jailer_2", "name": "法场铁卫乙", "role": "法场铁卫乙",
+          "row": 2, "col": 0, "hp": 420, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":48,"agi":26,"nei":24,"int":24},
+          "weapons": {"blade":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}}}
+        },
+        {
+          "id": "t4_executioner", "name": "暗司监斩大统领", "role": "监斩官",
+          "row": 1, "col": 1, "hp": 640, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":44,"con":42,"agi":50,"nei":46,"int":48},
+          "weapons": {"sword":54}, "arts": {"medical":0,"poison":52,"mechanism":0,"formation":48},
+          "skills": ["pierce_cloud","poison_talisman"],
+          "isBoss": true,
+          "shouts": ["胆敢劫场者，一并处决！"],
+          "chargeSkill": "dark_execution",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"poison_talisman":95,"pierce_cloud":85},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2,"requireSkillBeforeRepeat":"pierce_cloud"}}}
+        },
+        {
+          "id": "t4_enforcer_1", "name": "暗司毒弩手甲", "role": "暗司毒弩手甲",
+          "row": 0, "col": 2, "hp": 330, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":35,"con":32,"agi":48,"nei":36,"int":42},
+          "weapons": {"dart":50}, "arts": {"medical":0,"poison":46,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"poison_talisman":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison"}}}
+        },
+        {
+          "id": "t4_enforcer_2", "name": "暗司毒弩手乙", "role": "暗司毒弩手乙",
+          "row": 2, "col": 2, "hp": 330, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":35,"con":32,"agi":48,"nei":36,"int":42},
+          "weapons": {"dart":50}, "arts": {"medical":0,"poison":46,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"poison_talisman":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison"}}}
+        }
+      ]
+    },
+    "t4_taishici_beihai": {
+      "id": "t4_taishici_beihai",
+      "title": "北海松林 · 假章突围",
+      "subtitle": "铁卫挡在前头，太史慈的贯日箭却能直取后排弓手。",
+      "tier": "ELITE",
+      "enemyFormation": null,
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t4_cavalry_lead", "name": "青州刺史精骑统领", "role": "青州刺史部曲",
+          "row": 1, "col": 0, "hp": 540, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":46,"con":42,"agi":50,"nei":30,"int":34},
+          "weapons": {"spear":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear","dragon_counter"],
+          "isBoss": true,
+          "shouts": ["截下公文，休叫弓手走脱！"],
+          "ai": {"skillPriority":{"changshan_spear":88,"basic_spear":10},"skillConditions":{"dragon_counter":{"skipIfSelfHas":"evade","cooldown":3}}}
+        },
+        {
+          "id": "t4_archer_1", "name": "暗司截杀弓手甲", "role": "暗司截杀弓手甲",
+          "row": 0, "col": 2, "hp": 330, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":40,"con":30,"agi":48,"nei":26,"int":36},
+          "weapons": {"dart":52}, "arts": {"medical":0,"poison":36,"mechanism":0,"formation":0},
+          "skills": ["twin_volley","hidden_poison_dart"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"twin_volley":95,"hidden_poison_dart":84},"skillConditions":{"twin_volley":{"cooldown":2},"hidden_poison_dart":{"targetPolicy":"rearmost","requireSkillBeforeRepeat":"twin_volley"}}}
+        },
+        {
+          "id": "t4_archer_2", "name": "暗司截杀弓手乙", "role": "暗司截杀弓手乙",
+          "row": 2, "col": 2, "hp": 330, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":40,"con":30,"agi":48,"nei":26,"int":36},
+          "weapons": {"dart":52}, "arts": {"medical":0,"poison":36,"mechanism":0,"formation":0},
+          "skills": ["twin_volley","hidden_poison_dart"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"twin_volley":95,"hidden_poison_dart":84},"skillConditions":{"twin_volley":{"cooldown":2},"hidden_poison_dart":{"targetPolicy":"rearmost","requireSkillBeforeRepeat":"twin_volley"}}}
+        },
+        {
+          "id": "t4_mail_1", "name": "铁甲卫甲", "role": "铁甲卫甲",
+          "row": 0, "col": 0, "hp": 390, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":42,"con":46,"agi":26,"nei":22,"int":20},
+          "weapons": {"blade":46}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "artId": "s_1"
+        },
+        {
+          "id": "t4_mail_2", "name": "铁甲卫乙", "role": "铁甲卫乙",
+          "row": 2, "col": 0, "hp": 390, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":42,"con":46,"agi":26,"nei":22,"int":20},
+          "weapons": {"blade":46}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam"],
+          "artId": "s_1"
+        }
+      ]
+    },
+    "t4_side_imperial_clinic": {
+      "id": "t4_side_imperial_clinic",
+      "title": "太医署 · 夜夺秘典",
+      "subtitle": "影首的银针能越过前排，直散护身真气。盾卫起反震时切莫强攻。",
+      "tier": "ELITE",
+      "enemyFormation": null,
+      "rewards": {},
+      "questNote": "取回失窃的秘典，交由苏清漪与吴普合验。",
+      "enemies": [
+        {
+          "id": "t4_clinic_chief", "name": "暗司偷药影首", "role": "暗司影首",
+          "row": 1, "col": 1, "hp": 580, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":34,"con":38,"agi":54,"nei":50,"int":52},
+          "weapons": {"fist":46}, "arts": {"medical":48,"poison":54,"mechanism":0,"formation":0},
+          "skills": ["dispel_needle_wind","venom_bloom","hidden_poison_dart"],
+          "isBoss": true,
+          "shouts": ["尔等护体罡气，挡得住我一针么？"],
+          "ai": {"skillPriority":{"venom_bloom":95,"hidden_poison_dart":86},"skillConditions":{"dispel_needle_wind":{"requireTargetHasBuff":true},"venom_bloom":{"cooldown":2},"hidden_poison_dart":{"targetPolicy":"rearmost","requireSkillBeforeRepeat":"venom_bloom"}},"profile":"tactical_dispeller"}
+        },
+        {
+          "id": "t4_clinic_guard_1", "name": "太医署盾卫甲", "role": "太医署盾卫甲",
+          "row": 0, "col": 0, "hp": 400, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":42,"con":48,"agi":28,"nei":24,"int":24},
+          "weapons": {"blade":46}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","reflect_iron_bell"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"basic_blade":10},"skillConditions":{"reflect_iron_bell":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"enemy_shield_slam"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t4_clinic_guard_2", "name": "太医署盾卫乙", "role": "太医署盾卫乙",
+          "row": 2, "col": 0, "hp": 400, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":42,"con":48,"agi":28,"nei":24,"int":24},
+          "weapons": {"blade":46}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","reflect_iron_bell"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"basic_blade":10},"skillConditions":{"reflect_iron_bell":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"enemy_shield_slam"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t4_clinic_dart", "name": "暗司毒刺", "role": "暗司毒刺",
+          "row": 1, "col": 2, "hp": 320, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":33,"con":30,"agi":50,"nei":34,"int":44},
+          "weapons": {"dart":48}, "arts": {"medical":0,"poison":50,"mechanism":0,"formation":0},
+          "skills": ["hidden_poison_dart","poison_talisman"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"hidden_poison_dart":92,"poison_talisman":80},"skillConditions":{"hidden_poison_dart":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"poison_talisman"},"poison_talisman":{"preferNoStatus":"poison"}}}
+        }
+      ]
+    },
+    "t4_side_jingke_pavilion": {
+      "id": "t4_side_jingke_pavilion",
+      "title": "荆轲故剑亭 · 燕赵悲歌",
+      "subtitle": "古筑每两轮振奋全军。趁乐声未歇，击破七星阵心。",
+      "tier": "ELITE",
+      "enemyFormation": "qixing_kill",
+      "rewards": {"unlockSkill":"buff_war_drum"},
+      "inspiration": {"period":2,"skill":"buff_war_drum"},
+      "questNote": "老琴师传下古筑残曲，全队羁绊提高",
+      "enemies": [
+        {
+          "id": "t4_assassin_chief", "name": "十常侍暗杀总管", "role": "内廷暗使",
+          "row": 1, "col": 1, "hp": 640, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":50,"con":44,"agi":54,"nei":42,"int":46},
+          "weapons": {"sword":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":50},
+          "skills": ["basic_sword","yanzhao_t_sword","buff_war_drum"],
+          "isBoss": true,
+          "shouts": ["断了那筑声！"],
+          "ai": {"skillPriority":{"yanzhao_t_sword":95,"basic_sword":10},"skillConditions":{"buff_war_drum":{"skipIfAllyHas":"attr_buff","cooldown":3}},"profile":"war_commander"}
+        },
+        {
+          "id": "t4_deadman_1", "name": "内廷死士甲", "role": "内廷死士甲",
+          "row": 0, "col": 0, "hp": 350, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":34,"agi":48,"nei":30,"int":36},
+          "weapons": {"sword":50}, "arts": {"medical":0,"poison":42,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","poison_talisman"],
+          "ai": {"skillPriority":{"poison_talisman":88,"pierce_cloud":80,"basic_sword":10},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2}}}
+        },
+        {
+          "id": "t4_deadman_2", "name": "内廷死士乙", "role": "内廷死士乙",
+          "row": 2, "col": 0, "hp": 350, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":34,"agi":48,"nei":30,"int":36},
+          "weapons": {"sword":50}, "arts": {"medical":0,"poison":42,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","poison_talisman"],
+          "ai": {"skillPriority":{"poison_talisman":88,"pierce_cloud":80,"basic_sword":10},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2}}}
+        },
+        {
+          "id": "t4_deadman_3", "name": "内廷死士丙", "role": "内廷死士丙",
+          "row": 0, "col": 2, "hp": 350, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":34,"agi":48,"nei":30,"int":36},
+          "weapons": {"sword":50}, "arts": {"medical":0,"poison":42,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","poison_talisman"],
+          "ai": {"skillPriority":{"poison_talisman":88,"pierce_cloud":80,"basic_sword":10},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2}}}
+        },
+        {
+          "id": "t4_deadman_4", "name": "内廷死士丁", "role": "内廷死士丁",
+          "row": 2, "col": 2, "hp": 350, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":34,"agi":48,"nei":30,"int":36},
+          "weapons": {"sword":50}, "arts": {"medical":0,"poison":42,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","pierce_cloud","poison_talisman"],
+          "ai": {"skillPriority":{"poison_talisman":88,"pierce_cloud":80,"basic_sword":10},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","cooldown":2}}}
+        }
+      ]
+    },
+    "t4_boss_peiwujiu_1": {
+      "id": "t4_boss_peiwujiu_1",
+      "title": "洛阳总坛 · 断汉绝灭",
+      "subtitle": "裴无咎每三轮蓄势。先制住御医，再以封招阻断剑阵。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "qixing_kill",
+      "rewards": {"exp":280,"silver":250},
+      "recon": {
+        "label": "总坛密道",
+        "flags": ["FLAG_T4_HQ_TRAPS_OFF","FLAG_T4_HQ_POISON_BURNED","FLAG_T4_HQ_SECRET_VAULT"],
+        "unprepared": {"name":"百毒严阵","dmgDealPct":0.05},
+        "routes": [
+          {"flag":"FLAG_T4_HQ_TRAPS_OFF",
+            "done":{"dispatch":"东翼铜闸已断，飞刀阵失灵。"},
+            "missed":{"hazard":{"name":"九宫飞刀","damage":45}}},
+          {"flag":"FLAG_T4_HQ_POISON_BURNED",
+            "done":{"dispatch":"西翼毒池已毁，敌军失去百毒护持。"},
+            "missed":{"effects":[{"name":"百毒池","target":"enemy","dmgDealPct":0.3}]}},
+          {"flag":"FLAG_T4_HQ_SECRET_VAULT","done":{"effects":[
+            {"name":"九窍金丹","target":"player","stats":{"str":4,"con":4,"agi":4,"nei":4,"int":4,"hp":45},"startQiDelta":1}
+          ]}}
+        ],
+        "advice": ["暗司总坛外廊","众人掩护伤者，且战且退。","东翼的铜闸掌管飞刀。","西翼的毒池供着暗司的百毒阵。","南壁藏砖之后或许另有乾坤。"]
+      },
+      "enemies": [
+        {
+          "id": "t4_gold_guard_1", "name": "金印断汉铁卫甲", "role": "金印断汉铁卫甲",
+          "row": 0, "col": 0, "hp": 480, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":46,"con":52,"agi":26,"nei":28,"int":24},
+          "weapons": {"blade":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}}}
+        },
+        {
+          "id": "t4_gold_guard_2", "name": "金印断汉铁卫乙", "role": "金印断汉铁卫乙",
+          "row": 2, "col": 0, "hp": 480, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":46,"con":52,"agi":26,"nei":28,"int":24},
+          "weapons": {"blade":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","iron_bulwark"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90},"skillConditions":{"iron_bulwark":{"skipIfSelfHas":"shield","requireSkillBeforeRepeat":"enemy_shield_slam"}}}
+        },
+        {
+          "id": "t4_peiwujiu", "name": "暗司阁主·裴无咎", "role": "暗司阁主",
+          "row": 1, "col": 1, "hp": 920, "maxQi": 8, "startQi": 5,
+          "attrs": {"str":52,"con":48,"agi":54,"nei":56,"int":60},
+          "weapons": {"sword":66}, "arts": {"medical":0,"poison":60,"mechanism":0,"formation":62},
+          "skills": ["wangyue_cross","poison_talisman","buff_war_drum"],
+          "isBoss": true,
+          "shouts": ["你们苦求的真相，就在这剑下。"],
+          "immuneKnockback": true,
+          "qiRegen": 1,
+          "neigongName": "断汉心诀",
+          "chargeSkill": "duanhan_extinction",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"wangyue_cross":98,"poison_talisman":86},"skillConditions":{"poison_talisman":{"preferNoStatus":"poison","requireSkillBeforeRepeat":"wangyue_cross"},"buff_war_drum":{"skipIfAllyHas":"attr_buff","cooldown":3,"requireSkillBeforeRepeat":"wangyue_cross"}},"profile":"war_commander"}
+        },
+        {
+          "id": "t4_alchemist", "name": "暗司御医毒师", "role": "暗司御医毒师",
+          "row": 0, "col": 2, "hp": 410, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":28,"con":32,"agi":44,"nei":50,"int":52},
+          "weapons": {"fist":44}, "arts": {"medical":48,"poison":58,"mechanism":0,"formation":0},
+          "skills": ["baicao_needle","venom_bloom","dispel_needle_wind"],
+          "artId": "zl_center",
+          "ai": {"skillPriority":{"venom_bloom":95},"skillConditions":{"dispel_needle_wind":{"requireTargetHasBuff":true}},"profile":"master_healer","healBelowPct":70}
+        },
+        {
+          "id": "t4_assassin", "name": "暗司影杀首领", "role": "暗司影杀首领",
+          "row": 2, "col": 2, "hp": 420, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":44,"con":32,"agi":56,"nei":36,"int":44},
+          "weapons": {"sword":56}, "arts": {"medical":0,"poison":54,"mechanism":0,"formation":0},
+          "skills": ["ice_toad_snipe"],
+          "artId": "s_2",
+          "chargeSkill": "dark_execution",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"ice_toad_snipe":96},"skillConditions":{"ice_toad_snipe":{"targetPolicy":"rearmost"}}}
+        }
+      ]
+    },
+    "t5_curfew_patrol": {
+      "id": "t5_curfew_patrol",
+      "title": "洛阳宵禁 · 西市解围",
+      "subtitle": "骑兵来势汹汹，护住身后学子。",
+      "tier": "NORMAL",
+      "enemyFormation": null,
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t5_rider_lead", "name": "西凉铁骑什长", "role": "西凉铁骑",
+          "row": 1, "col": 0, "hp": 440, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":44,"con":42,"agi":46,"nei":30,"int":30},
+          "weapons": {"blade":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","split_mountain"],
+          "isBoss": true,
+          "shouts": ["宵禁已下，谁敢出门！"],
+          "ai": {"skillPriority":{"split_mountain":95,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t5_plunder_1", "name": "西凉劫掠骑兵甲", "role": "西凉劫掠骑兵甲",
+          "row": 0, "col": 1, "hp": 340, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":40,"con":34,"agi":48,"nei":24,"int":24},
+          "weapons": {"spear":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t5_plunder_2", "name": "西凉劫掠骑兵乙", "role": "西凉劫掠骑兵乙",
+          "row": 2, "col": 1, "hp": 340, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":40,"con":34,"agi":48,"nei":24,"int":24},
+          "weapons": {"spear":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t5_plunder_3", "name": "西凉劫掠骑兵丙", "role": "西凉劫掠骑兵丙",
+          "row": 1, "col": 2, "hp": 340, "maxQi": 6, "startQi": 2,
+          "attrs": {"str":40,"con":34,"agi":48,"nei":24,"int":24},
+          "weapons": {"spear":48}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        }
+      ]
+    },
+    "t5_gaoshun_clash": {
+      "id": "t5_gaoshun_clash",
+      "title": "洛阳郊野 · 初会陷阵营",
+      "subtitle": "高顺善用护盾和反震。先散其劲，再断三才。",
+      "tier": "ELITE",
+      "enemyFormation": "sancai",
+      "rewards": {"exp":180},
+      "enemies": [
+        {
+          "id": "t5_gaoshun", "name": "陷阵营统领·高顺", "role": "陷阵营统领",
+          "row": 1, "col": 0, "hp": 780, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":54,"con":58,"agi":42,"nei":40,"int":44},
+          "weapons": {"blade":62}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":56},
+          "skills": ["xianzhen_vow","iron_pride","reflect_taishan","buff_steady_mind"],
+          "isBoss": true,
+          "shouts": ["陷阵之志，有死无生！"],
+          "immuneKnockback": true,
+          "neigongName": "陷阵军诀",
+          "qiRegen": 2,
+          "ai": {"skillPriority":{"iron_pride":98},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","cooldown":4},"xianzhen_vow":{"skipIfSelfHas":"shield","cooldown":4},"buff_steady_mind":{"skipIfAllyHas":"attr_buff","cooldown":4}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t5_guard_1", "name": "陷阵营重步死士甲", "role": "陷阵营重步死士甲",
+          "row": 1, "col": 1, "hp": 460, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":48,"con":52,"agi":36,"nei":28,"int":24},
+          "weapons": {"blade":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"basic_blade":10,"enemy_shield_slam":90,"split_mountain":95},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t5_guard_2", "name": "陷阵营重步死士乙", "role": "陷阵营重步死士乙",
+          "row": 1, "col": 2, "hp": 460, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":48,"con":52,"agi":36,"nei":28,"int":24},
+          "weapons": {"blade":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"basic_blade":10,"enemy_shield_slam":90,"split_mountain":95},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        }
+      ]
+    },
+    "t5_zhangliao_duel": {
+      "id": "t5_zhangliao_duel",
+      "title": "陈留断桥 · 疾风张辽",
+      "subtitle": "张辽持戟冲阵，破阵戟可贯穿一行，受其会心更助其回气。",
+      "tier": "ELITE",
+      "enemyFormation": "heyi",
+      "rewards": {"exp":200},
+      "recon": {
+        "label": "桥头拒马",
+        "flags": ["FLAG_T5_BRIDGE_STAKES"],
+        "routes": [{"flag":"FLAG_T5_BRIDGE_STAKES","done":{"effects":[{"name":"拒马阻骑","target":"enemy","unitIds":["t5_zhangliao"],"dmgDealPct":-0.2}]},"missed":{"effects":[{"name":"铁骑冲锋","target":"enemy","unitIds":["t5_zhangliao"],"speedDelta":20}]}}]
+      },
+      "enemies": [
+        {
+          "id": "t5_zhangliao", "name": "张辽（文远）", "role": "并州先锋",
+          "row": 1, "col": 1, "hp": 760, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":48,"agi":58,"nei":44,"int":52},
+          "weapons": {"spear":64}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":54},
+          "skills": ["basic_spear","xiaoyao_halberd","buff_gallop_qi"],
+          "isBoss": true,
+          "shouts": ["雪急马疾，谁能挡我！"],
+          "neigongName": "狼骑行军诀",
+          "ai": {"skillPriority":{"xiaoyao_halberd":98,"basic_spear":10},"skillConditions":{"buff_gallop_qi":{"skipIfAllyHas":"attr_buff","cooldown":3}},"profile":"war_commander"}
+        },
+        {
+          "id": "t5_wolf_rider_1", "name": "并州狼骑甲", "role": "并州狼骑甲",
+          "row": 0, "col": 0, "hp": 380, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":44,"con":38,"agi":50,"nei":30,"int":30},
+          "weapons": {"spear":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t5_wolf_rider_2", "name": "并州狼骑乙", "role": "并州狼骑乙",
+          "row": 2, "col": 0, "hp": 380, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":44,"con":38,"agi":50,"nei":30,"int":30},
+          "weapons": {"spear":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t5_wolf_rider_3", "name": "并州狼骑丙", "role": "并州狼骑丙",
+          "row": 1, "col": 2, "hp": 380, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":44,"con":38,"agi":50,"nei":30,"int":30},
+          "weapons": {"spear":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        }
+      ]
+    },
+    "t5_boss_lubu_hold": {
+      "id": "t5_boss_lubu_hold",
+      "title": "陈留断桥 · 硬撼温侯",
+      "subtitle": "死守三轮。吕布第二轮施展无双鬼神画戟，点穴只能令其迟缓。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": null,
+      "rewards": {"exp":280},
+      "holdRounds": 3,
+      "heroicGoal": {"target":"t5_lubu","belowPct":50,"byRound":3,"rewards":{"exp":350,"dropEquip":"wenhou_pendant"}},
+      "recon": {
+        "label": "雪夜阻骑",
+        "flags": ["FLAG_T5_BRIDGE_STAKES","FLAG_T5_STREAM_POISONED","FLAG_T5_BRIDGE_ELIXIR"],
+        "unprepared": {"name":"西凉突袭","dmgDealPct":0.12},
+        "routes": [
+          {"flag":"FLAG_T5_BRIDGE_STAKES",
+            "done":{"effects":[{"name":"拒马阻骑","target":"enemy","unitIds":["t5_lubu"],"dmgDealPct":-0.2}]},
+            "missed":{"effects":[{"name":"赤兔狂袭","target":"enemy","unitIds":["t5_lubu"],"speedDelta":20,"dmgDealPct":0.25}]}},
+          {"flag":"FLAG_T5_BRIDGE_ELIXIR","done":{"effects":[
+            {"name":"虎骨续命丹","target":"player","stats":{"con":6,"hp":50},"dmgReducePct":0.1}
+          ]}}
+        ],
+        "advice": ["桥西废驿","雪帘遮住了追骑，众人退至驿亭。","窄道上的拒马桩足以遏制赤兔冲势。","桥下溪水是铁骑必经之处。","驿亭木板积雪甚厚，底下似有暗窖。"]
+      },
+      "enemies": [
+        {
+          "id": "t5_lubu", "name": "飞将·吕布", "role": "温侯·奉先",
+          "row": 1, "col": 0, "hp": 1850, "maxQi": 9, "startQi": 5,
+          "attrs": {"str":82,"con":72,"agi":76,"nei":60,"int":38},
+          "weapons": {"spear":92}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["chitu_snow","wushuang_halberd"],
+          "isBoss": true,
+          "shouts": ["普天之下，谁能挡我！"],
+          "immuneKnockback": true,
+          "immuneStun": true,
+          "neigongName": "无双战意",
+          "ai": {"skillPriority":{"chitu_snow":99},"skillConditions":{},"scheduledSkill":"wushuang_halberd","atRound":2}
+        },
+        {
+          "id": "t5_rider_1", "name": "西凉铁骑护卫甲", "role": "西凉铁骑护卫甲",
+          "row": 0, "col": 1, "hp": 440, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":50,"con":46,"agi":52,"nei":32,"int":30},
+          "weapons": {"spear":56,"dart":56}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear","twin_volley"],
+          "ai": {"skillPriority":{"twin_volley":95,"changshan_spear":80,"basic_spear":10},"skillConditions":{}}
+        },
+        {
+          "id": "t5_rider_2", "name": "西凉铁骑护卫乙", "role": "西凉铁骑护卫乙",
+          "row": 2, "col": 1, "hp": 440, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":50,"con":46,"agi":52,"nei":32,"int":30},
+          "weapons": {"spear":56,"dart":56}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear","twin_volley"],
+          "ai": {"skillPriority":{"twin_volley":95,"changshan_spear":80,"basic_spear":10},"skillConditions":{}}
+        }
+      ]
+    },
+    "t6_yangren_huaxiong": {
+      "id": "t6_yangren_huaxiong",
+      "title": "破晓阳人 · 江东斩将",
+      "subtitle": "华雄身居锋矢之首。留心战鼓，用破法散去增伤气劲。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "fengshi",
+      "rewards": {"exp":240,"silver":200},
+      "recon": {
+        "label": "阳人夜探",
+        "flags": ["FLAG_T6_YANGREN_STAKES","FLAG_T6_YANGREN_POISON","FLAG_T6_YANGREN_ELIXIR"],
+        "unprepared": {"name":"西凉严阵","dmgDealPct":0.25,"dmgReducePct":0.25},
+        "routes": [
+          {"flag":"FLAG_T6_YANGREN_STAKES",
+            "done":{"dispatch":"鹿角已拆，华雄和两名先锋失去了阵前壁垒。"},
+            "missed":{"effects":[{"name":"鹿角壁垒","target":"enemy","unitIds":["t6_huaxiong","t6_lancer_1","t6_lancer_2"],"startShield":90}]}},
+          {"flag":"FLAG_T6_YANGREN_ELIXIR","done":{"effects":[
+            {"name":"西凉血参丸","target":"player","stats":{"str":6,"con":6,"hp":50}}
+          ]}}
+        ],
+        "advice": ["阳人营外","江东军掩护众人退回营外。","毁去鹿角，便可卸掉重骑壁垒。","先锋营里有一眼饮用水井。","西凉残垒的暗仓似有药香。"]
+      },
+      "enemies": [
+        {
+          "id": "t6_huaxiong", "name": "西凉都督·华雄", "role": "西凉都督",
+          "row": 1, "col": 0, "hp": 1080, "maxQi": 8, "startQi": 5,
+          "attrs": {"str":66,"con":60,"agi":48,"nei":42,"int":32},
+          "weapons": {"blade":72}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","xiliang_blade","buff_war_drum"],
+          "isBoss": true,
+          "shouts": ["华雄在此，谁来接刀！"],
+          "immuneKnockback": true,
+          "qiRegen": 1,
+          "neigongName": "凉州军诀",
+          "ai": {"skillPriority":{"xiliang_blade":98,"basic_blade":10},"skillConditions":{"buff_war_drum":{"skipIfAllyHas":"attr_buff","cooldown":3}},"profile":"war_commander"}
+        },
+        {
+          "id": "t6_lancer_1", "name": "西凉铁骑先锋甲", "role": "西凉铁骑先锋甲",
+          "row": 0, "col": 1, "hp": 480, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":54,"con":48,"agi":52,"nei":36,"int":34},
+          "weapons": {"spear":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t6_lancer_2", "name": "西凉铁骑先锋乙", "role": "西凉铁骑先锋乙",
+          "row": 2, "col": 1, "hp": 480, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":54,"con":48,"agi":52,"nei":36,"int":34},
+          "weapons": {"spear":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_spear","changshan_spear"]
+        },
+        {
+          "id": "t6_archer_1", "name": "西凉弓骑督战甲", "role": "西凉弓骑督战甲",
+          "row": 0, "col": 2, "hp": 390, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":48,"con":38,"agi":56,"nei":32,"int":42},
+          "weapons": {"dart":56}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["sun_pierce_arrow","twin_volley"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"sun_pierce_arrow":98,"twin_volley":85},"skillConditions":{"sun_pierce_arrow":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"twin_volley"}}}
+        },
+        {
+          "id": "t6_archer_2", "name": "西凉弓骑督战乙", "role": "西凉弓骑督战乙",
+          "row": 2, "col": 2, "hp": 390, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":48,"con":38,"agi":56,"nei":32,"int":42},
+          "weapons": {"dart":56}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["sun_pierce_arrow","twin_volley"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"sun_pierce_arrow":98,"twin_volley":85},"skillConditions":{"sun_pierce_arrow":{"targetPolicy":"rearmost","cooldown":2,"requireSkillBeforeRepeat":"twin_volley"}}}
+        }
+      ]
+    },
+    "t6_yangren_gaoshun": {
+      "id": "t6_yangren_gaoshun",
+      "title": "阳人断后 · 再会高顺",
+      "subtitle": "陷阵营护着身后伤兵，三才相持。先破护体，再断其阵。",
+      "tier": "ELITE",
+      "enemyFormation": "sancai",
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t6_gaoshun", "name": "陷阵营统领·高顺", "role": "陷阵营统领",
+          "row": 1, "col": 0, "hp": 960, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":60,"con":66,"agi":46,"nei":44,"int":48},
+          "weapons": {"blade":70}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":60},
+          "skills": ["xianzhen_vow","iron_pride","reflect_taishan","buff_steady_mind"],
+          "isBoss": true,
+          "shouts": ["陷阵之志，有死无生！"],
+          "immuneKnockback": true,
+          "neigongName": "陷阵军诀",
+          "qiRegen": 2,
+          "ai": {"skillPriority":{"iron_pride":98},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","cooldown":4},"xianzhen_vow":{"skipIfSelfHas":"shield","cooldown":4},"buff_steady_mind":{"skipIfAllyHas":"attr_buff","cooldown":4}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t6_shock_1", "name": "陷阵死士甲", "role": "陷阵死士甲",
+          "row": 1, "col": 1, "hp": 520, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":54,"con":58,"agi":38,"nei":32,"int":30},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"basic_blade":10,"enemy_shield_slam":90,"split_mountain":95},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t6_shock_2", "name": "陷阵死士乙", "role": "陷阵死士乙",
+          "row": 1, "col": 2, "hp": 520, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":54,"con":58,"agi":38,"nei":32,"int":30},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"basic_blade":10,"enemy_shield_slam":90,"split_mountain":95},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t6_shock_3", "name": "陷阵死士丙", "role": "陷阵死士丙",
+          "row": 2, "col": 0, "hp": 520, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":54,"con":58,"agi":38,"nei":32,"int":30},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"basic_blade":10,"enemy_shield_slam":90,"split_mountain":95},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        }
+      ]
+    },
+    "t6_luoyang_fire": {
+      "id": "t6_luoyang_fire",
+      "title": "洛阳劫火 · 医棚救民",
+      "subtitle": "护住医棚，先除纵火校尉和暗处的毒刺。",
+      "tier": "NORMAL",
+      "enemyFormation": null,
+      "rewards": {},
+      "enemies": [
+        {
+          "id": "t6_arson_lead", "name": "凉州纵火督战校尉", "role": "凉州督战校尉",
+          "row": 1, "col": 1, "hp": 660, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":50,"con":50,"agi":46,"nei":38,"int":46},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":62,"formation":0},
+          "skills": ["basic_blade","enemy_fire_oil","split_mountain"],
+          "isBoss": true,
+          "shouts": ["不许放过一人！"],
+          "ai": {"skillPriority":{"enemy_fire_oil":98,"split_mountain":86,"basic_blade":10},"skillConditions":{"enemy_fire_oil":{"preferNoStatus":"burn","cooldown":2},"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t6_fire_shadow_1", "name": "暗司毒刺甲", "role": "暗司毒刺甲",
+          "row": 0, "col": 2, "hp": 430, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":40,"agi":58,"nei":44,"int":50},
+          "weapons": {"dart":54}, "arts": {"medical":0,"poison":58,"mechanism":0,"formation":0},
+          "skills": ["ice_toad_snipe","hidden_poison_dart"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"ice_toad_snipe":94,"hidden_poison_dart":82},"skillConditions":{"ice_toad_snipe":{"targetPolicy":"rearmost","cooldown":2},"hidden_poison_dart":{"preferNoStatus":"poison","requireSkillBeforeRepeat":"ice_toad_snipe"}}}
+        },
+        {
+          "id": "t6_fire_shadow_2", "name": "暗司毒刺乙", "role": "暗司毒刺乙",
+          "row": 2, "col": 2, "hp": 430, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":42,"con":40,"agi":58,"nei":44,"int":50},
+          "weapons": {"dart":54}, "arts": {"medical":0,"poison":58,"mechanism":0,"formation":0},
+          "skills": ["ice_toad_snipe","hidden_poison_dart"],
+          "artId": "s_2",
+          "ai": {"skillPriority":{"ice_toad_snipe":94,"hidden_poison_dart":82},"skillConditions":{"ice_toad_snipe":{"targetPolicy":"rearmost","cooldown":2},"hidden_poison_dart":{"preferNoStatus":"poison","requireSkillBeforeRepeat":"ice_toad_snipe"}}}
+        },
+        {
+          "id": "t6_axe_1", "name": "凉州重斧手甲", "role": "凉州重斧手甲",
+          "row": 0, "col": 0, "hp": 490, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":56,"con":54,"agi":36,"nei":28,"int":24},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","split_mountain"],
+          "artId": "s_1"
+        },
+        {
+          "id": "t6_axe_2", "name": "凉州重斧手乙", "role": "凉州重斧手乙",
+          "row": 2, "col": 0, "hp": 490, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":56,"con":54,"agi":36,"nei":28,"int":24},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","split_mountain"],
+          "artId": "s_1"
+        }
+      ]
+    },
+    "t6_ganning_cameo": {
+      "id": "t6_ganning_cameo",
+      "title": "河岸银铃 · 锦帆少年",
+      "subtitle": "铃声一起，甘宁的快刀极易击出会心。此番切磋，落败无罚。",
+      "tier": "LEGEND",
+      "enemyFormation": null,
+      "rewards": {"dropEquip":"brocade_bell"},
+      "enemies": [
+        {
+          "id": "t6_ganning", "name": "少年甘宁（兴霸）", "role": "巴蜀锦帆少年",
+          "row": 1, "col": 0, "hp": 880, "maxQi": 8, "startQi": 5,
+          "attrs": {"str":60,"con":54,"agi":68,"nei":42,"int":46},
+          "weapons": {"blade":72,"dart":64}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","jinfan_bell","twin_volley"],
+          "isBoss": true,
+          "shouts": ["铃声响处锦帆来！"],
+          "neigongName": "锦帆快意诀",
+          "ai": {"skillPriority":{"jinfan_bell":98,"twin_volley":83,"basic_blade":10},"skillConditions":{"jinfan_bell":{"cooldown":2}}}
+        },
+        {
+          "id": "t6_sailor_1", "name": "巴蜀豪客甲", "role": "巴蜀豪客甲",
+          "row": 0, "col": 1, "hp": 420, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":50,"con":44,"agi":54,"nei":30,"int":30},
+          "weapons": {"blade":56,"sword":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","sweep_wind","split_mountain"],
+          "ai": {"skillPriority":{"split_mountain":90,"sweep_wind":82,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t6_sailor_2", "name": "巴蜀豪客乙", "role": "巴蜀豪客乙",
+          "row": 2, "col": 1, "hp": 420, "maxQi": 6, "startQi": 3,
+          "attrs": {"str":50,"con":44,"agi":54,"nei":30,"int":30},
+          "weapons": {"blade":56,"sword":52}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","sweep_wind","split_mountain"],
+          "ai": {"skillPriority":{"split_mountain":90,"sweep_wind":82,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        }
+      ]
+    },
+    "t6_side_taiji_daoist": {
+      "id": "t6_side_taiji_daoist",
+      "title": "函谷古道 · 乾坤借力",
+      "subtitle": "玄真道人能借来劲反震回气。散去护身劲，断开三才，再进招。",
+      "tier": "LEGEND",
+      "enemyFormation": "sancai",
+      "rewards": {"unlockSkill":"reflect_qiankun","dropEquip":"taiji_pendant"},
+      "enemySlots": [{"row":0,"col":0},{"row":2,"col":0},{"row":1,"col":1}],
+      "enemies": [
+        {
+          "id": "t6_xuanzhen", "name": "隐世玄真老道", "role": "隐世道人",
+          "row": 1, "col": 1, "hp": 1120, "maxQi": 9, "startQi": 6,
+          "attrs": {"str":48,"con":68,"agi":52,"nei":70,"int":66},
+          "weapons": {"fist":74}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":64},
+          "skills": ["basic_needle","knockback_palm","reflect_qiankun"],
+          "isBoss": true,
+          "shouts": ["刚极易折，孤盾难久。"],
+          "immuneKnockback": true,
+          "neigongName": "阴阳相济",
+          "ai": {"skillPriority":{"knockback_palm":95,"basic_needle":10},"skillConditions":{"reflect_qiankun":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"knockback_palm"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t6_taiji_acolyte_1", "name": "守阵道童甲", "role": "守阵道童甲",
+          "row": 0, "col": 0, "hp": 520, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":42,"con":56,"agi":48,"nei":56,"int":48},
+          "weapons": {"fist":56}, "arts": {"medical":50,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_needle","acupoint_strike","qingxin_heal"],
+          "artId": "e_monk_1",
+          "ai": {"skillPriority":{"acupoint_strike":90,"basic_needle":10},"skillConditions":{"acupoint_strike":{"cooldown":3,"targetPolicy":"rearmost"}},"healBelowPct":60}
+        },
+        {
+          "id": "t6_taiji_acolyte_2", "name": "守阵道童乙", "role": "守阵道童乙",
+          "row": 2, "col": 0, "hp": 520, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":42,"con":56,"agi":48,"nei":56,"int":48},
+          "weapons": {"fist":56}, "arts": {"medical":50,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_needle","acupoint_strike","qingxin_heal"],
+          "artId": "e_monk_1",
+          "ai": {"skillPriority":{"acupoint_strike":90,"basic_needle":10},"skillConditions":{"acupoint_strike":{"cooldown":3,"targetPolicy":"rearmost"}},"healBelowPct":60}
+        }
+      ]
+    },
+    "t6_side_sword_tomb": {
+      "id": "t6_side_sword_tomb",
+      "title": "洛阳古冢 · 无名剑魂",
+      "subtitle": "太虚无极斩能同时驱散两道护身劲。勿将同伴聚在一列。",
+      "tier": "LEGEND",
+      "enemyFormation": null,
+      "rewards": {"unlockSkill":"dispel_taixu"},
+      "questNote": "林昭参悟古剑余意，剑法提高",
+      "enemies": [
+        {
+          "id": "t6_sword_spirit", "name": "古剑冢无名残魂", "role": "无名剑魂",
+          "row": 1, "col": 0, "hp": 1240, "maxQi": 9, "startQi": 6,
+          "attrs": {"str":66,"con":58,"agi":68,"nei":68,"int":70},
+          "weapons": {"sword":80}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":62},
+          "skills": ["basic_sword","dispel_taixu","wangyue_cross"],
+          "isBoss": true,
+          "shouts": ["若有执念，何以破虚？"],
+          "qiRegen": 1,
+          "neigongName": "太虚无极",
+          "ai": {"skillPriority":{"wangyue_cross":98,"basic_sword":10},"skillConditions":{"dispel_taixu":{"requireTargetHasBuff":true}},"profile":"tactical_dispeller"}
+        },
+        {
+          "id": "t6_sword_echo_1", "name": "青铜剑影甲", "role": "青铜剑影甲",
+          "row": 0, "col": 1, "hp": 560, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":54,"agi":58,"nei":48,"int":46},
+          "weapons": {"sword":64}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","yanzhao_t_sword","pierce_cloud"],
+          "ai": {"skillPriority":{"yanzhao_t_sword":95,"pierce_cloud":82,"basic_sword":10},"skillConditions":{"yanzhao_t_sword":{"cooldown":2},"pierce_cloud":{"requireSkillBeforeRepeat":"yanzhao_t_sword"}}}
+        },
+        {
+          "id": "t6_sword_echo_2", "name": "青铜剑影乙", "role": "青铜剑影乙",
+          "row": 2, "col": 1, "hp": 560, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":54,"agi":58,"nei":48,"int":46},
+          "weapons": {"sword":64}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_sword","yanzhao_t_sword","pierce_cloud"],
+          "ai": {"skillPriority":{"yanzhao_t_sword":95,"pierce_cloud":82,"basic_sword":10},"skillConditions":{"yanzhao_t_sword":{"cooldown":2},"pierce_cloud":{"requireSkillBeforeRepeat":"yanzhao_t_sword"}}}
+        }
+      ]
+    },
+    "t6_side_han_vault": {
+      "id": "t6_side_han_vault",
+      "title": "函谷密室 · 汉初古军阵",
+      "subtitle": "虎贲令振奋全军。破其阵眼，散去合军之势。",
+      "tier": "LEGEND",
+      "enemyFormation": "fengshi",
+      "rewards": {"unlockSkill":"buff_jiuzhou_banner"},
+      "enemySlots": [{"row":0,"col":0},{"row":2,"col":0},{"row":1,"col":1}],
+      "questNote": "得汉初古军阵全图。亲手展卷，再与同伴共研阵法。",
+      "enemies": [
+        {
+          "id": "t6_huben_spirit", "name": "汉初虎贲阵灵将", "role": "汉初虎贲将",
+          "row": 1, "col": 1, "hp": 1180, "maxQi": 9, "startQi": 6,
+          "attrs": {"str":68,"con":66,"agi":52,"nei":56,"int":60},
+          "weapons": {"blade":74}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":74},
+          "skills": ["basic_blade","heifeng_cleave","buff_jiuzhou_banner"],
+          "isBoss": true,
+          "shouts": ["九州同心，虎贲听令！"],
+          "immuneKnockback": true,
+          "qiRegen": 1,
+          "neigongName": "汉初兵书",
+          "ai": {"skillPriority":{"heifeng_cleave":98,"basic_blade":10},"skillConditions":{"buff_jiuzhou_banner":{"skipIfAllyHas":"attr_buff","cooldown":2,"requireSkillBeforeRepeat":"heifeng_cleave"}},"profile":"war_commander"}
+        },
+        {
+          "id": "t6_han_puppet_1", "name": "汉初古兵傀甲", "role": "汉初古兵傀甲",
+          "row": 0, "col": 0, "hp": 540, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":56,"agi":42,"nei":32,"int":36},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":58,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","puppet_cannon"],
+          "artId": "e_monk_1",
+          "ai": {"skillPriority":{"puppet_cannon":94,"enemy_shield_slam":88,"basic_blade":10},"skillConditions":{"puppet_cannon":{"cooldown":2}}}
+        },
+        {
+          "id": "t6_han_puppet_2", "name": "汉初古兵傀乙", "role": "汉初古兵傀乙",
+          "row": 2, "col": 0, "hp": 540, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":56,"agi":42,"nei":32,"int":36},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":58,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","puppet_cannon"],
+          "artId": "e_monk_1",
+          "ai": {"skillPriority":{"puppet_cannon":94,"enemy_shield_slam":88,"basic_blade":10},"skillConditions":{"puppet_cannon":{"cooldown":2}}}
+        },
+        {
+          "id": "t6_han_puppet_3", "name": "汉初古兵傀丙", "role": "汉初古兵傀丙",
+          "row": 0, "col": 2, "hp": 540, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":56,"agi":42,"nei":32,"int":36},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":58,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","puppet_cannon"],
+          "artId": "e_monk_1",
+          "ai": {"skillPriority":{"puppet_cannon":94,"enemy_shield_slam":88,"basic_blade":10},"skillConditions":{"puppet_cannon":{"cooldown":2}}}
+        },
+        {
+          "id": "t6_han_puppet_4", "name": "汉初古兵傀丁", "role": "汉初古兵傀丁",
+          "row": 2, "col": 2, "hp": 540, "maxQi": 7, "startQi": 4,
+          "attrs": {"str":56,"con":56,"agi":42,"nei":32,"int":36},
+          "weapons": {"blade":60}, "arts": {"medical":0,"poison":0,"mechanism":58,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","puppet_cannon"],
+          "artId": "e_monk_1",
+          "ai": {"skillPriority":{"puppet_cannon":94,"enemy_shield_slam":88,"basic_blade":10},"skillConditions":{"puppet_cannon":{"cooldown":2}}}
+        }
+      ]
+    },
+    "t7_boss_peiwujiu_final": {
+      "id": "t7_boss_peiwujiu_final",
+      "title": "郿坞深牢 · 九年宿怨",
+      "subtitle": "裴无咎可驱散整列护身劲。气血不足一半时，他将祭起断汉绝命剑阵。",
+      "tier": "RECON_CHECK",
+      "enemyFormation": "qixing_kill",
+      "rewards": {"exp":350},
+      "questNote": "师父身上的铁链未解，速往囚室石台相救。",
+      "earlyQuestNote": {"beforeFlag":"FLAG_T7_CELL_OPEN","text":"裴无咎已倒，快去推开囚室的玄铁石门。"},
+      "recon": {
+        "label": "郿坞入局",
+        "flags": ["FLAG_T7_MEIWU_TRAPS_OFF","FLAG_T7_MEIWU_POISONED","FLAG_T7_MEIWU_SECRET_ELIXIR"],
+        "routes": [
+          {"flag":"FLAG_T7_MEIWU_TRAPS_OFF",
+            "done":{"dispatch":"东廊的总枢已停，九重连弩尽数失效。"},
+            "missed":{"hazard":{"name":"九重连弩","damage":55}}},
+          {"flag":"FLAG_T7_MEIWU_SECRET_ELIXIR","done":{"effects":[
+            {"name":"太清还阳丹","target":"player","stats":{"str":6,"con":6,"agi":6,"nei":6,"int":6,"hp":70},"startQiDelta":1}
+          ]}}
+        ],
+        "advice": ["郿坞廊外","众人退至暗牢外，重整行装。","东廊连弩的总枢尚未停下。","西酒库的御酒将送往四名影使。","私库的金铜麒麟灯座似曾旋动。"]
+      },
+      "enemies": [
+        {
+          "id": "t7_golem_1", "name": "郿坞玄铁死士傀甲", "role": "郿坞玄铁死士傀甲",
+          "row": 0, "col": 0, "hp": 660, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":58,"con":68,"agi":30,"nei":32,"int":28},
+          "weapons": {"blade":62}, "arts": {"medical":0,"poison":0,"mechanism":68,"formation":0},
+          "skills": ["enemy_shield_slam","puppet_cannon","reflect_taishan"],
+          "artId": "e_monk_1",
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"puppet_cannon":95,"enemy_shield_slam":88},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"puppet_cannon"},"enemy_shield_slam":{"requireSkillBeforeRepeat":"puppet_cannon"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t7_golem_2", "name": "郿坞玄铁死士傀乙", "role": "郿坞玄铁死士傀乙",
+          "row": 2, "col": 0, "hp": 660, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":58,"con":68,"agi":30,"nei":32,"int":28},
+          "weapons": {"blade":62}, "arts": {"medical":0,"poison":0,"mechanism":68,"formation":0},
+          "skills": ["enemy_shield_slam","puppet_cannon","reflect_taishan"],
+          "artId": "e_monk_1",
+          "immuneKnockback": true,
+          "ai": {"skillPriority":{"puppet_cannon":95,"enemy_shield_slam":88},"skillConditions":{"reflect_taishan":{"skipIfSelfHas":"reflect","requireSkillBeforeRepeat":"puppet_cannon"},"enemy_shield_slam":{"requireSkillBeforeRepeat":"puppet_cannon"}},"profile":"reflect_bulwark"}
+        },
+        {
+          "id": "t7_peiwujiu", "name": "暗司阁主·裴无咎", "role": "断汉阁主",
+          "row": 1, "col": 1, "hp": 1580, "maxQi": 9, "startQi": 6,
+          "attrs": {"str":66,"con":62,"agi":68,"nei":70,"int":72},
+          "weapons": {"sword":82}, "arts": {"medical":0,"poison":76,"mechanism":0,"formation":74},
+          "skills": ["wangyue_cross","venom_bloom","dispel_taixu"],
+          "isBoss": true,
+          "shouts": ["九年了，你的剑可有了答案？"],
+          "immuneKnockback": true,
+          "neigongName": "断汉心诀",
+          "qiRegen": 2,
+          "phase": {"belowPct":50,"prepare":true,"chargeSkill":"duanhan_final","period":3},
+          "ai": {"skillPriority":{"wangyue_cross":96,"venom_bloom":92},"skillConditions":{"dispel_taixu":{"requireTargetHasBuff":true},"wangyue_cross":{"cooldown":2}},"profile":"tactical_dispeller"}
+        },
+        {
+          "id": "t7_alchemist", "name": "暗司大药师", "role": "暗司大药师",
+          "row": 0, "col": 2, "hp": 540, "maxQi": 8, "startQi": 5,
+          "attrs": {"str":32,"con":42,"agi":54,"nei":64,"int":64},
+          "weapons": {"fist":58}, "arts": {"medical":64,"poison":70,"mechanism":0,"formation":0},
+          "skills": ["qingnang_salvation","dispel_needle_wind","venom_bloom"],
+          "artId": "zl_center",
+          "qiRegen": 1,
+          "ai": {"skillPriority":{"venom_bloom":95},"skillConditions":{"dispel_needle_wind":{"requireTargetHasBuff":true}},"profile":"master_healer","healBelowPct":70}
+        },
+        {
+          "id": "t7_shadow", "name": "暗司影刃首席", "role": "暗司影刃首席",
+          "row": 2, "col": 2, "hp": 560, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":58,"con":42,"agi":72,"nei":44,"int":52},
+          "weapons": {"sword":72}, "arts": {"medical":0,"poison":68,"mechanism":0,"formation":0},
+          "skills": ["ice_toad_snipe"],
+          "artId": "s_2",
+          "chargeSkill": "dark_execution",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"ice_toad_snipe":98},"skillConditions":{"ice_toad_snipe":{"targetPolicy":"rearmost"}}}
+        }
+      ]
+    },
+    "t7_tingwei_jailbreak": {
+      "id": "t7_tingwei_jailbreak",
+      "title": "廷尉大牢 · 破围救蔡",
+      "subtitle": "趁夜救出蔡氏父女。甲士并肩拦路，可用剑阵穿列突围。",
+      "tier": "NORMAL",
+      "enemyFormation": null,
+      "rewards": {},
+      "questNote": "护送蔡氏父女平安离京，再得修为 220。",
+      "enemies": [
+        {
+          "id": "t7_jail_lead", "name": "廷尉铁甲校尉", "role": "廷尉校尉",
+          "row": 1, "col": 1, "hp": 760, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":58,"con":60,"agi":48,"nei":42,"int":44},
+          "weapons": {"blade":66}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","split_mountain","iron_pride"],
+          "isBoss": true,
+          "shouts": ["守住牢门！"],
+          "ai": {"skillPriority":{"iron_pride":96,"split_mountain":86,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t7_guard_1", "name": "廷尉重步甲士甲", "role": "廷尉重步甲士甲",
+          "row": 0, "col": 0, "hp": 480, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":50,"con":56,"agi":36,"nei":28,"int":28},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"split_mountain":95,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t7_guard_2", "name": "廷尉重步甲士乙", "role": "廷尉重步甲士乙",
+          "row": 2, "col": 0, "hp": 480, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":50,"con":56,"agi":36,"nei":28,"int":28},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"split_mountain":95,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t7_guard_3", "name": "廷尉重步甲士丙", "role": "廷尉重步甲士丙",
+          "row": 0, "col": 2, "hp": 480, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":50,"con":56,"agi":36,"nei":28,"int":28},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"split_mountain":95,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t7_guard_4", "name": "廷尉重步甲士丁", "role": "廷尉重步甲士丁",
+          "row": 2, "col": 2, "hp": 480, "maxQi": 7, "startQi": 3,
+          "attrs": {"str":50,"con":56,"agi":36,"nei":28,"int":28},
+          "weapons": {"blade":58}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["basic_blade","enemy_shield_slam","split_mountain"],
+          "artId": "s_1",
+          "ai": {"skillPriority":{"enemy_shield_slam":90,"split_mountain":95,"basic_blade":10},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        }
+      ]
+    },
+    "t7_boss_zhueque_final": {
+      "id": "t7_boss_zhueque_final",
+      "title": "朱雀门孤灯 · 万民守城",
+      "subtitle": "击溃樊稠即可守住朱雀门。每三回合主将蓄势，铁骑踏阵将波及全军。",
+      "defeatTarget": "t7_fanchou",
+      "tier": "LEGEND",
+      "enemyFormation": "fengshi",
+      "rewards": {},
+      "recon": {
+        "label": "朱雀城防",
+        "flags": ["FLAG_T7_GATE_STAKES","FLAG_T7_GATE_FORMATION"],
+        "requires": {"FLAG_T7_GATE_FORMATION":"FLAG_XUSHU_FREE"},
+        "routes": [
+          {"flag":"FLAG_T7_GATE_STAKES",
+            "done":{"effects":[{"name":"玄铁拒马车","target":"enemy","durationTurns":1,"dmgDealPct":-0.2}]},
+            "missed":{"effects":[{"name":"西凉冲锋","target":"enemy","firstStrike":true}]}},
+          {"flag":"FLAG_T7_GATE_FORMATION","done":{"effects":[
+            {"name":"九宫守城阵","target":"player","regenPct":0.08,"qiRegenDelta":1}
+          ]}}
+        ],
+        "advice": ["朱雀门内","城中百姓尚未撤尽，守城之战还须再谋。","墨衡能在门洞前设下拒马车。","徐庶登城布阵，可助全军调养气息。","见到樊稠扬枪聚势，先行封招。"]
+      },
+      "enemies": [
+        {
+          "id": "t7_ram_1", "name": "凉州重甲破城锤甲", "role": "凉州重甲破城锤甲",
+          "row": 0, "col": 0, "hp": 720, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":64,"con":72,"agi":34,"nei":32,"int":24},
+          "weapons": {"blade":68}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"split_mountain":95,"enemy_shield_slam":90},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t7_ram_2", "name": "凉州重甲破城锤乙", "role": "凉州重甲破城锤乙",
+          "row": 2, "col": 0, "hp": 720, "maxQi": 8, "startQi": 4,
+          "attrs": {"str":64,"con":72,"agi":34,"nei":32,"int":24},
+          "weapons": {"blade":68}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["enemy_shield_slam","split_mountain"],
+          "immuneKnockback": true,
+          "artId": "s_1",
+          "ai": {"skillPriority":{"split_mountain":95,"enemy_shield_slam":90},"skillConditions":{"split_mountain":{"preferNoStatus":"break"}}}
+        },
+        {
+          "id": "t7_fanchou", "name": "西凉悍将·樊稠", "role": "西凉先锋大将",
+          "row": 1, "col": 0, "hp": 1650, "maxQi": 9, "startQi": 6,
+          "attrs": {"str":74,"con":68,"agi":60,"nei":50,"int":44},
+          "weapons": {"spear":80}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":60},
+          "skills": ["basic_spear","changshan_spear","buff_jiuzhou_banner"],
+          "isBoss": true,
+          "shouts": ["西凉铁骑，踏破朱雀门！"],
+          "immuneKnockback": true,
+          "qiRegen": 1,
+          "neigongName": "凉州军诀",
+          "chargeSkill": "xiliang_charge",
+          "chargeFirst": 3,
+          "chargeEvery": 3,
+          "ai": {"skillPriority":{"changshan_spear":95,"basic_spear":10},"skillConditions":{"buff_jiuzhou_banner":{"skipIfAllyHas":"attr_buff","cooldown":2}},"profile":"war_commander"}
+        },
+        {
+          "id": "t7_horse_1", "name": "李郭督战骑将甲", "role": "李郭督战骑将甲",
+          "row": 0, "col": 1, "hp": 620, "maxQi": 8, "startQi": 5,
+          "attrs": {"str":62,"con":54,"agi":64,"nei":42,"int":40},
+          "weapons": {"blade":66,"dart":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["tiger_flame_blade","twin_volley"],
+          "ai": {"skillPriority":{"tiger_flame_blade":96,"twin_volley":88},"skillConditions":{"tiger_flame_blade":{"preferNoStatus":"burn","cooldown":2,"requireSkillBeforeRepeat":"twin_volley"}}}
+        },
+        {
+          "id": "t7_horse_2", "name": "李郭督战骑将乙", "role": "李郭督战骑将乙",
+          "row": 2, "col": 1, "hp": 620, "maxQi": 8, "startQi": 5,
+          "attrs": {"str":62,"con":54,"agi":64,"nei":42,"int":40},
+          "weapons": {"blade":66,"dart":60}, "arts": {"medical":0,"poison":0,"mechanism":0,"formation":0},
+          "skills": ["tiger_flame_blade","twin_volley"],
+          "ai": {"skillPriority":{"tiger_flame_blade":96,"twin_volley":88},"skillConditions":{"tiger_flame_blade":{"preferNoStatus":"burn","cooldown":2,"requireSkillBeforeRepeat":"twin_volley"}}}
+        }
+      ]
+    }
+  }
+}

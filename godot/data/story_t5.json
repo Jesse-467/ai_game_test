@@ -1,0 +1,28 @@
+{
+  "STORY_POINTS": {
+    "luoyang": [
+      {"id":"t5_student_one","name":"太学生","title":"朱雀坊废宅","x":34,"y":39,"badge":"援手","skin":"t1_liubei"},
+      {"id":"t5_student_two","name":"受伤的学子","title":"朱雀坊废宅","x":38,"y":36,"badge":"探望","skin":"t1_atie_home"},
+      {"id":"t5_student_three","name":"捧简的学生","title":"朱雀坊废宅","x":42,"y":38,"badge":"相助","skin":"road_scout_2"},
+      {"id":"t5_riders","name":"西凉悍卒","title":"长街巡骑","x":40,"y":44,"badge":"巡骑","skin":"s_1"},
+      {"id":"t5_gaoshun","name":"高顺","title":"陷阵营统领","x":24,"y":59,"badge":"军门","skin":"gao_shun_ally"},
+      {"id":"t5_token","name":"残缺暗记","title":"相国府后墙","x":63,"y":34,"badge":"查验","skin":"t0_ash","isProp":true},
+      {"id":"t5_climb","name":"旧檐瓦","title":"偏院外墙","x":67,"y":33,"badge":"翻墙","skin":"t0_bridle","isProp":true},
+      {"id":"t5_kitchen","name":"守卫酒食","title":"厨棚檐下","x":80,"y":28,"badge":"饮食","skin":"t1_pot","isProp":true,"hidden":true},
+      {"id":"t5_window","name":"书房外窗","title":"相国府偏院","x":74,"y":13,"badge":"窃听","skin":"t1_wax_note","isProp":true},
+      {"id":"t5_leave","name":"飞爪","title":"相国府后墙","x":66,"y":31,"badge":"撤离","skin":"t0_bridle","isProp":true},
+      {"id":"t5_cao","name":"曹操","title":"城南破庙","x":59,"y":54,"badge":"接应","skin":"cao_cao_t2"}
+    ],
+    "chenliu_bridge": [
+      {"id":"t5_campfire","name":"雪中火光","title":"桥西官道","x":44,"y":53,"badge":"查看","skin":"t1_hearth","isProp":true},
+      {"id":"t5_stakes","name":"旧鹿角","title":"桥头窄道","x":48,"y":37,"badge":"观察","skin":"t1_thread","isProp":true,"hidden":true},
+      {"id":"t5_stream","name":"溪潭","title":"饮马溪上游","x":25,"y":24,"badge":"饮食","skin":"t1_water_vat","isProp":true,"hidden":true},
+      {"id":"t5_cellar","name":"积雪木板","title":"荒废驿亭","x":22,"y":47,"badge":"察看","skin":"t1_atie","isProp":true,"hidden":true},
+      {"id":"t5_pill","name":"封泥药罐","title":"驿亭地窖","x":16,"y":45,"badge":"翻查","skin":"t1_reserve","isProp":true,"hidden":true},
+      {"id":"t5_zhangliao","name":"张辽","title":"并州虎将 · 字文远","x":58,"y":31,"badge":"断后","skin":"c_3"},
+      {"id":"t5_lubu","name":"吕布","title":"温侯 · 字奉先","x":58,"y":31,"badge":"守桥","skin":"zl_boss"},
+      {"id":"t5_fuse","name":"火绳","title":"石桥东岸","x":68,"y":31,"badge":"引燃","skin":"t0_bridle","isProp":true},
+      {"id":"t5_feast","name":"曹操","title":"陈留义军大营","x":79,"y":34,"badge":"赴宴","skin":"cao_cao_t2"}
+    ]
+  }
+}

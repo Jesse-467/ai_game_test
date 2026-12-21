@@ -1,0 +1,63 @@
+{
+  "STORY_POINTS": {
+    "zhuojun_inn": [
+      {"id":"t0_hot_tea","name":"驱寒热茶","title":"老赵掌柜赠茶","x":42,"y":31,"badge":"饮食","skin":"冒着热气的白瓷茶杯","icon_id":"wine_cup"},
+      {"id":"t0_poison_wine","name":"疤脸布商","title":"沉默的商客","x":45,"y":30,"badge":"敬酒","skin":"面有刀疤、捧酒壶的布商"},
+      {"id":"t0_bridle","name":"断缰","title":"马槽边的旧皮绳","x":36,"y":32,"badge":"物证","skin":"断开的皮缰绳","icon_id":"bridle"},
+      {"id":"t0_hoof","name":"雪地蹄印","title":"西墙外的新鲜印迹","x":34,"y":24,"badge":"追踪","skin":"雪地马蹄印"},
+      {"id":"t0_horse_thief","name":"牵马客","title":"小树林里的黑衣人","x":27,"y":21,"badge":"盘问","skin":"黑衣斗笠的瘦高男子"},
+      {"id":"t0_ash","name":"潮湿符灰","title":"雪地上的残灰","x":59,"y":37,"badge":"追踪","skin":"泛黄纸灰"},
+      {"id":"t0_black_arrow","name":"黑羽折箭","title":"钉在雪松上的箭","x":72,"y":36,"badge":"追踪","skin":"黑色箭羽","icon_id":"black_feather"},
+      {"id":"t0_blood_scroll","name":"染血黄帛","title":"玄符道人遗物","x":80,"y":37,"badge":"翻查","skin":"沾血诏书","icon_id":"blood_scroll"},
+      {"id":"t1_liubei","name":"刘备","title":"涿郡义勇·字玄德","x":27,"y":44,"badge":"结交","skin":"浅黄衣袍宽厚长耳的青年短须儒将"}
+    ],
+    "changshan_village": [
+      {"id":"t1_millet","name":"热粟米粥","title":"乡亲送来的热粥","x":21,"y":23,"badge":"饮食","skin":"陶碗热粥","icon_id":"wine_cup"},
+      {"id":"t1_cart","name":"翻倒的木车","title":"逃难百姓遗留的杂物","x":14,"y":37,"badge":"翻查","skin":"翻倒的两轮难民木车"},
+      {"id":"t1_child","name":"小豆子","title":"真定村童","x":22,"y":36,"badge":"救援","skin":"满身泥灰麻衣小男孩"},
+      {"id":"t1_tiezhu","name":"铁柱","title":"西栅乡勇","x":30,"y":36,"badge":"查验","skin":"束布巾持草叉的庄稼汉"},
+      {"id":"t1_zhao_leave","name":"赵云","title":"常山青年豪杰","x":32,"y":35,"badge":"辞乡","skin":"赵云"},
+      {"id":"t1_arrow","name":"焦木桩","title":"桥头箭痕","x":48,"y":37,"badge":"搜箭","skin":"插着残箭的焦木桩","icon_id":"broken_arrow"},
+      {"id":"t1_perilla","name":"紫苏药丛","title":"村西药圃","x":32,"y":23,"badge":"采药","skin":"紫绿叶片药草丛","icon_id":"perilla"},
+      {"id":"t1_spear_page","name":"旧枪谱木匣","title":"树根间的暗格","x":22,"y":16,"badge":"探寻","skin":"陈旧木匣","icon_id":"spear_page"},
+      {"id":"t1_footprint","name":"草鞋印","title":"溪畔深陷的脚印","x":55,"y":40,"badge":"追踪","skin":"泥地脚印"},
+      {"id":"t1_thread","name":"粗麻线","title":"挂在竹篱上的红丝","x":65,"y":49,"badge":"追踪","skin":"红丝粗麻线"},
+      {"id":"t1_wheat","name":"麦粒","title":"土路上散落的谷物","x":72,"y":56,"badge":"追踪","skin":"一把金色麦粒","icon_id":"wheat"},
+      {"id":"t1_seed_thief","name":"拴柱瘦骡","title":"荒庙门外的骡子","x":77,"y":62,"badge":"追查","skin":"驮着麻袋的瘦骡"},
+      {"id":"t1_aqing_home","name":"阿青","title":"落户常山的冀州姑娘","x":13,"y":44,"badge":"故人","skin":"破布衫、结双髻的少女阿青"},
+      {"id":"t1_atie_home","name":"阿铁","title":"落户常山的农人","x":16,"y":44,"badge":"故人","skin":"左眉有疤的瘦弱农夫阿铁"}
+    ],
+    "guangzong_camp": [
+      {"id":"t1_water_vat","name":"巡兵水缸","title":"前哨营帐外","x":81,"y":25,"badge":"饮食","skin":"粗陶大水缸","icon_id":"clock_pot"},
+      {"id":"t1_shadow_vendor","name":"行脚药商","title":"广宗杂货暗商","x":60,"y":35,"badge":"商铺","skin":"戴斗笠的褐袍药商"},
+      {"id":"yellow_gate_clerk","name":"小黄门","title":"左丰亲随","x":43,"y":37,"badge":"暗流","skin":"绯红丝袍的小黄门"},
+      {"id":"t1_drill","name":"北军教头","title":"东校场阵法教头","x":61,"y":16,"badge":"练兵","skin":"束红巾的老教头"},
+      {"id":"t1_quiver","name":"废箭筒","title":"兵器架旁","x":68,"y":20,"badge":"翻查","skin":"废弃铁制箭筒","icon_id":"broken_arrow"},
+      {"id":"t1_pot","name":"野菜粥锅","title":"北军伙房","x":66,"y":32,"badge":"察看","skin":"冒热气的生铁大锅"},
+      {"id":"t1_medic","name":"军医助手","title":"南营药棚","x":45,"y":54,"badge":"备药","skin":"戴青色包巾的年轻军医"},
+      {"id":"t1_wrench","name":"玄铁扳手","title":"工坊修弩用具","x":23,"y":30,"badge":"递送","skin":"黑铁工具"},
+      {"id":"t1_dongming","name":"董明","title":"军需副校尉","x":29,"y":33,"badge":"对质","skin":"深红衣袍、尖细胡须、眼神狡诈的军需副校尉"},
+      {"id":"t1_fire_pot","name":"焦黑陶罐","title":"三号仓前的灰烬","x":25,"y":33,"badge":"勘查","skin":"带齿轮的焦黑陶罐","icon_id":"clock_pot"},
+      {"id":"t1_cook","name":"伙夫老孙","title":"西营火头军","x":17,"y":32,"badge":"证人","skin":"灰白发、脏围裙的伙夫"},
+      {"id":"t1_wax_note","name":"后栅缺口","title":"粮仓背面","x":24,"y":24,"badge":"勘查","skin":"落在泥里的蜡丸纸条","icon_id":"wax_note"},
+      {"id":"t1_quack","name":"张半仙","title":"行脚游医","x":49,"y":55,"badge":"围观","skin":"摇铜铃、留山羊胡的瘦道士"},
+      {"id":"t1_stove","name":"伤兵营药炉","title":"为众伤兵煎药","x":51,"y":57,"badge":"义诊","skin":"陶土药炉和黑药罐"},
+      {"id":"t1_aqing","name":"阿青","title":"流离失所的冀州少女","x":33,"y":56,"badge":"寻亲","skin":"破布衫、结双髻的少女阿青"},
+      {"id":"t1_rag","name":"破黄布条","title":"折断的芦苇丛","x":24,"y":60,"badge":"追踪","skin":"沾泥的破黄布条"},
+      {"id":"t1_smoke","name":"微弱白烟","title":"山坳灌木","x":14,"y":62,"badge":"追踪","skin":"灌木后的白色炊烟"},
+      {"id":"t1_atie","name":"废窑木门","title":"荒坡下的旧砖窑","x":10,"y":64,"badge":"寻人","skin":"左眉有疤的瘦弱农夫阿铁"},
+      {"id":"t1_hearth","name":"废窑灶膛","title":"窑中余火","x":12,"y":65,"badge":"焚衣","skin":"砖窑灶火"},
+      {"id":"t1_postman","name":"北军驿卒","title":"东门驿道","x":71,"y":36,"badge":"传闻","skin":"墨青短褐戴皮帽的年轻驿卒"},
+      {"id":"t1_courier","name":"锦衣小厮","title":"东南驿道拐角","x":84,"y":57,"badge":"截查","skin":"怀抱油布密信筒的锦衣信使"},
+      {"id":"t1_hidden_bag","name":"旧兵囊","title":"苍苔枯树下","x":76,"y":62,"badge":"探寻","skin":"长满青苔的旧军囊","icon_id":"bag"},
+      {"id":"t1_shadow","name":"林间树影","title":"压低的说话声","x":61,"y":56,"badge":"潜近","skin":"微光树影"},
+      {"id":"t1_campfire","name":"炖肉铁锅","title":"西营篝火","x":27,"y":41,"badge":"夜话","skin":"炉火上的炖锅"},
+      {"id":"t1_lamp","name":"引雷灯台","title":"西坡青铜灯台","x":79,"y":21,"badge":"拆芯","skin":"发着金光的青铜灯台"},
+      {"id":"t1_incense","name":"毒香炉","title":"风口紫烟","x":85,"y":15,"badge":"解毒","skin":"紫烟缭绕的大铜炉"},
+      {"id":"t1_banner","name":"黄天帅旗","title":"东崖高旗","x":91,"y":22,"badge":"断旗","skin":"高杆黄巾帅旗"},
+      {"id":"t1_reserve","name":"行军药囊","title":"隐蔽石缝","x":90,"y":9,"badge":"探寻","skin":"遗落的行军药囊","icon_id":"herbal_pouch"},
+      {"id":"t1_priest","name":"大祭酒","title":"奇门阵中枢","x":84,"y":37,"badge":"审讯","skin":"紫袍太平道大祭酒"},
+      {"id":"t1_body","name":"暗司密使","title":"残旗旁的遗物","x":84,"y":37,"badge":"搜身","skin":"云纹玄铁腰牌","icon_id":"iron_token"}
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[node name="Keepsake" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LetterArea" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.66
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Letter" type="MarginContainer" parent="LetterArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(790, 298)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_bottom = 70
+theme_override_constants/margin_left = 91
+theme_override_constants/margin_right = 91
+
+[node name="LetterText" type="Label" parent="LetterArea/Letter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(608, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.384, 0.176, 0.094, 1)
+theme_override_constants/line_spacing = 7
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DetailArea" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.59
+anchor_right = 1.0
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Scrap" type="MarginContainer" parent="DetailArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(396, 164)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 47
+theme_override_constants/margin_right = 47
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ScrapText" type="Label" parent="DetailArea/Scrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(302, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.384, 0.176, 0.094, 1)
+theme_override_constants/line_spacing = 7
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

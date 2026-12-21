@@ -1,0 +1,52 @@
+{
+  "STORY_POINTS": {
+    "suanzao": [
+      {"id":"t6_lords","name":"诸侯酒宴","title":"盟主营前","x":47,"y":47,"badge":"旁听","skin":"t1_campfire","isProp":true},
+      {"id":"t6_cao","name":"曹操","title":"自汴水归营","x":53,"y":39,"badge":"相见","skin":"cao_cao_t2"},
+      {"id":"t6_grain","name":"赈粮车","title":"酸枣后营","x":25,"y":31,"badge":"翻查","skin":"t1_cart","isProp":true,"hidden":true},
+      {"id":"t6_ledger","name":"粮秣账簿","title":"辎重帐","x":31,"y":19,"badge":"翻阅","skin":"t0_blood_scroll","isProp":true,"hidden":true},
+      {"id":"t6_merchant","name":"郡中豪右","title":"后营粮商","x":22,"y":24,"badge":"对质","skin":"inn_merchant"},
+      {"id":"t6_dispatch","name":"南行营门","title":"阳人方向","x":61,"y":52,"badge":"动身","skin":"t1_banner","isProp":true}
+    ],
+    "yangren": [
+      {"id":"t6_sun","name":"孙坚","title":"长沙义军","x":47,"y":53,"badge":"会面","skin":"sun_jian_t3"},
+      {"id":"t6_dupes","name":"胡轸军旗","title":"山麓小营","x":28,"y":38,"badge":"察看","skin":"t1_banner","isProp":true,"hidden":true},
+      {"id":"t6_stakes","name":"西凉鹿角","title":"先锋营","x":36,"y":31,"badge":"观察","skin":"t1_thread","isProp":true,"hidden":true},
+      {"id":"t6_well","name":"营井","title":"先锋营后","x":67,"y":35,"badge":"饮食","skin":"t1_water_vat","isProp":true,"hidden":true},
+      {"id":"t6_store","name":"残垒夹壁","title":"西凉粮仓","x":20,"y":22,"badge":"察看","skin":"t1_atie","isProp":true,"hidden":true},
+      {"id":"t6_ginseng","name":"泥封瓷瓶","title":"隐蔽暗仓","x":15,"y":19,"badge":"查验","skin":"t1_reserve","isProp":true,"hidden":true},
+      {"id":"t6_huaxiong","name":"华雄","title":"西凉都督","x":51,"y":23,"badge":"迎战","skin":"c_3"},
+      {"id":"t6_gaoshun","name":"高顺","title":"陷阵营统领","x":73,"y":17,"badge":"拦路","skin":"gao_shun_ally"},
+      {"id":"t6_wounded","name":"受伤的步卒","title":"陷阵营伤兵","x":69,"y":21,"badge":"照料","skin":"shock_infantry"}
+    ],
+    "luoyang_ruins": [
+      {"id":"t6_infirmary","name":"倒塌的棚架","title":"太学石经废墟","x":40,"y":50,"badge":"查看","skin":"t1_thread","isProp":true},
+      {"id":"t6_water","name":"残井","title":"太学西侧","x":31,"y":50,"badge":"汲水","skin":"t1_water_vat","isProp":true},
+      {"id":"t6_clutter","name":"挡路的木梁","title":"医棚边","x":39,"y":43,"badge":"移开","skin":"t1_wrench","isProp":true},
+      {"id":"t6_family","name":"避火的母女","title":"太学残垣","x":36,"y":49,"badge":"接应","skin":"t6_family"},
+      {"id":"t6_elder","name":"年迈的老妇","title":"石经废墟","x":43,"y":49,"badge":"搀扶","skin":"t6_elder"},
+      {"id":"t6_treatment","name":"青囊医棚","title":"太学石经旁","x":40,"y":50,"badge":"安置","skin":"t1_rag","isProp":true},
+      {"id":"t6_books","name":"残卷","title":"东观石室","x":58,"y":42,"badge":"抢救","skin":"t0_blood_scroll","isProp":true},
+      {"id":"t6_arsonists","name":"纵火督战队","title":"石经残垣","x":49,"y":43,"badge":"迎敌","skin":"s_2"},
+      {"id":"t6_seal","name":"孙坚","title":"洛阳太庙","x":57,"y":27,"badge":"拜会","skin":"sun_jian_t3"},
+      {"id":"t6_yuan","name":"黑衣人的衣襟","title":"残墙下","x":45,"y":21,"badge":"搜查","skin":"t1_body","isProp":true},
+      {"id":"t6_map","name":"遗落的图袋","title":"太庙后院","x":66,"y":16,"badge":"翻查","skin":"t1_spear_page","isProp":true},
+      {"id":"t6_arrow","name":"石阶上的铁箭","title":"太庙废墟","x":72,"y":29,"badge":"察看","skin":"t0_black_arrow","isProp":true},
+      {"id":"t6_night","name":"赵云","title":"西郊火堆","x":26,"y":32,"badge":"长谈","skin":"zhao_yun"},
+      {"id":"t6_hidden_chain","name":"石上拖痕","title":"西城断垣","x":26,"y":26,"badge":"察看","skin":"t1_footprint","isProp":true,"hidden":true},
+      {"id":"t6_hidden_path","name":"石板缝隙","title":"北宫西侧","x":32,"y":20,"badge":"察看","skin":"t0_ash","isProp":true,"hidden":true},
+      {"id":"t6_iron_lid","name":"焦黑铁板","title":"西郊旧宅","x":18,"y":41,"badge":"察看","skin":"t1_atie","isProp":true,"hidden":true},
+      {"id":"t6_sword_soul","name":"古剑","title":"地下石座","x":10,"y":36,"badge":"","icon_id":"qingshuang_sword","isProp":true,"hidden":true}
+    ],
+    "hangu": [
+      {"id":"t6_gan_ning","name":"锦帆少年","title":"官道酒肆","x":48,"y":43,"badge":"切磋","skin":"t6_ganning"},
+      {"id":"t6_west_gate","name":"函谷关","title":"西进官道","x":48,"y":13,"badge":"启程","skin":"t1_banner","isProp":true},
+      {"id":"t6_bend_a","name":"竹间石阶","title":"雨后湿痕","x":34,"y":54,"badge":"","skin":"t1_smoke","isProp":true,"hidden":true},
+      {"id":"t6_bend_b","name":"溪畔石阶","title":"水滴穿石","x":24,"y":50,"badge":"","skin":"t1_smoke","isProp":true,"hidden":true},
+      {"id":"t6_bend_c","name":"岩边石阶","title":"竹风阵阵","x":17,"y":57,"badge":"","skin":"t1_smoke","isProp":true,"hidden":true},
+      {"id":"t6_xuanzhen","name":"道门隐士","title":"悬崖孤观","x":10,"y":50,"badge":"","skin":"daoist_wanderer","hidden":true},
+      {"id":"t6_bronze_gate","name":"青铜门枢","title":"废堡墙缝","x":78,"y":49,"badge":"察看","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t6_sand_table","name":"旧沙盘","title":"汉初石室","x":82,"y":43,"badge":"","skin":"t1_spear_page","isProp":true,"hidden":true}
+    ]
+  }
+}

@@ -1,0 +1,737 @@
+{
+  "pointSources": [
+    "res://data/story_points.json",
+    "res://data/story_t2.json",
+    "res://data/story_t3.json",
+    "res://data/story_t4.json",
+    "res://data/story_t5.json",
+    "res://data/story_t6.json",
+    "res://data/story_t7.json",
+    "res://data/interior_points.json"
+  ],
+  "MAPS": {
+    "zhuojun_inn": {
+      "id": "zhuojun_inn",
+      "scene": "res://world/regions/Zhuojun.tscn",
+      "name": "幽州 · 涿郡",
+      "region": "幽州·涿郡",
+      "unlockSeason": "T0",
+      "desc": "北道风雪入城，醉雪客栈灯火通明。西市有行商，东驿常有游侠歇脚。",
+      "notices": [
+        {"season":"T1","desc":"西市里又有了卖新菜的摊子。客栈檐下的雪化尽了，南门外马蹄声渐密。"}
+      ],
+      "spawn": {
+        "x": 47,
+        "y": 33
+      },
+      "npcs": [
+        {
+          "id": "su_qingyi",
+          "name": "苏清漪",
+          "title": "同门师姐",
+          "x": 47,
+          "y": 31,
+          "spriteStyle": "maiden",
+          "palette": {
+            "cloak": "#2d6e5a",
+            "robe": "#f0ece1",
+            "hair": "#211c1a",
+            "accent": "#7ce0b2"
+          },
+          "badge": "主线"
+        },
+        {
+          "id": "innkeeper",
+          "name": "老赵掌柜",
+          "title": "醉雪客栈东家",
+          "x": 43,
+          "y": 31,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#5e4430",
+            "robe": "#c9b79c",
+            "hair": "#69625b",
+            "accent": "#d9a441"
+          },
+          "badge": "传闻"
+        },
+        {
+          "id": "inn_merchant",
+          "name": "燕赵货郎",
+          "title": "行脚商贩",
+          "x": 50,
+          "y": 31,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#6b4f2a",
+            "robe": "#d9ccb2",
+            "hair": "#302820",
+            "accent": "#f0c456"
+          },
+          "badge": "商铺"
+        },
+        {
+          "id": "daoist_wanderer",
+          "name": "青衣游方道",
+          "title": "隐世奇人",
+          "x": 52,
+          "y": 32,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#355c6e",
+            "robe": "#d9d3c3",
+            "hair": "#262321",
+            "accent": "#86c5e0"
+          },
+          "badge": "奇遇"
+        },
+        {
+          "id": "ambush_scout",
+          "name": "黄巾暗桩",
+          "title": "形迹可疑的蒙面人",
+          "x": 46,
+          "y": 36,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#8a6b24",
+            "robe": "#3b3227",
+            "hair": "#1a1612",
+            "accent": "#e0be53"
+          },
+          "badge": "战斗"
+        },
+        {
+          "id": "shi_a",
+          "name": "史阿",
+          "title": "王越亲传弟子",
+          "x": 62,
+          "y": 36,
+          "spriteStyle": "swordsman",
+          "palette": {
+            "cloak": "#6e231e",
+            "robe": "#2e2926",
+            "hair": "#171514",
+            "accent": "#e3b256"
+          },
+          "badge": "主线"
+        },
+        {
+          "id": "xuanfu_boss",
+          "name": "玄符道人",
+          "title": "太平道渠帅暗使",
+          "x": 79,
+          "y": 37,
+          "spriteStyle": "daoist",
+          "isBoss": true,
+          "palette": {
+            "cloak": "#591b24",
+            "robe": "#c9a64d",
+            "hair": "#e8e2d5",
+            "accent": "#ffcf5c"
+          },
+          "badge": "决战"
+        },
+        {
+          "id": "t1_guanyu",
+          "name": "关羽·张飞",
+          "title": "涿郡起兵豪杰",
+          "x": 30,
+          "y": 44,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#1f613f",
+            "robe": "#264f3a",
+            "hair": "#141210",
+            "accent": "#f2c963"
+          },
+          "badge": "切磋"
+        },
+        {
+          "id": "chest_sword",
+          "name": "机簧行囊箱",
+          "title": "客栈墙角",
+          "x": 41,
+          "y": 33,
+          "isChest": true,
+          "badge": "机关"
+        },
+        {
+          "id": "sign_worldmap",
+          "name": "官道路碑",
+          "title": "通往九州各郡",
+          "x": 86,
+          "y": 36,
+          "isSign": true,
+          "badge": "行脚"
+        }
+      ],
+      "themes": {
+        "T0": "winter",
+        "T1": "spring_inn"
+      }
+    },
+    "changshan_village": {
+      "id": "changshan_village",
+      "scene": "res://world/regions/Changshan.tscn",
+      "name": "冀州 · 常山真定村",
+      "region": "冀州·常山",
+      "unlockSeason": "T1",
+      "desc": "溪水初融，三道木桥连着田畴与桃林，村西木栅守着来路。",
+      "notices": [
+        {"flag":"FLAG_T1_BRIDGE_SAVED","desc":"溪流绕过村舍，三道木桥连着田畴与桃林。"}
+      ],
+      "spawn": {
+        "x": 37,
+        "y": 36
+      },
+      "npcs": [
+        {
+          "id": "t1_zhaoyun",
+          "name": "赵云（子龙）",
+          "title": "常山青年豪杰",
+          "x": 49,
+          "y": 35,
+          "spriteStyle": "spearman",
+          "palette": {
+            "cloak": "#2d577a",
+            "robe": "#f2f4f7",
+            "hair": "#18181a",
+            "accent": "#78d2f5"
+          },
+          "badge": "招募"
+        },
+        {
+          "id": "t1_injured_elder",
+          "name": "负伤老丈",
+          "title": "常山村乡老",
+          "x": 25,
+          "y": 23,
+          "spriteStyle": "daoist",
+          "palette": {
+            "cloak": "#665b4d",
+            "robe": "#c9bfa8",
+            "hair": "#d9d4c7",
+            "accent": "#b8a78c"
+          },
+          "badge": "医术"
+        },
+        {
+          "id": "chest_waterwheel",
+          "name": "受损水车机括",
+          "title": "溪畔水利机关",
+          "x": 50,
+          "y": 33,
+          "isChest": true,
+          "badge": "机关"
+        },
+        {
+          "id": "sign_worldmap_cs",
+          "name": "出村路碑",
+          "title": "返回行脚大地图",
+          "x": 36,
+          "y": 36,
+          "isSign": true,
+          "badge": "行脚"
+        }
+      ],
+      "themes": {
+        "T0": "spring_village",
+        "T1": "spring_village"
+      }
+    },
+    "guangzong_camp": {
+      "id": "guangzong_camp",
+      "scene": "res://world/regions/Guangzong.tscn",
+      "name": "冀州 · 广宗北军大营",
+      "region": "冀州·广宗",
+      "unlockSeason": "T1",
+      "desc": "北军临广宗扎营，粮仓在西，哨垒在东。帅帐前卢植正与诸将议事。",
+      "notices": [
+        {"flag":"FLAG_T1_BOSS_WON","desc":"天色初明，伤兵在帐下歇息。粮仓外还有几缕烟。"},
+        {"flag":"FLAG_T1_NIGHT_ALERT","desc":"军鼓催醒了营中的人，火把连成一线，向东营移去。"}
+      ],
+      "spawn": {
+        "x": 39,
+        "y": 36
+      },
+      "npcs": [
+        {
+          "id": "t1_luzhi",
+          "name": "卢植",
+          "title": "北中郎将 · 字子干",
+          "x": 46,
+          "y": 31,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#7a2520",
+            "robe": "#e0d6c2",
+            "hair": "#9e978b",
+            "accent": "#f2c963"
+          },
+          "badge": "主线"
+        },
+        {
+          "id": "t1_moheng",
+          "name": "墨衡",
+          "title": "墨家机关游侠",
+          "x": 26,
+          "y": 31,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#3f4959",
+            "robe": "#4f3e2e",
+            "hair": "#26211e",
+            "accent": "#8cbce8"
+          },
+          "badge": "招募"
+        },
+        {
+          "id": "camp_quartermaster",
+          "name": "北军军需官",
+          "title": "神兵与兵法补给",
+          "x": 61,
+          "y": 32,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#4d5866",
+            "robe": "#c7bda8",
+            "hair": "#292521",
+            "accent": "#d9b259"
+          },
+          "badge": "军需"
+        },
+        {
+          "id": "t1_zhoucang",
+          "name": "周仓",
+          "title": "黄巾义士",
+          "x": 66,
+          "y": 56,
+          "spriteStyle": "armored",
+          "palette": {
+            "cloak": "#6b471d",
+            "robe": "#2e241b",
+            "hair": "#171310",
+            "accent": "#f0c55b"
+          },
+          "badge": "伏笔"
+        },
+        {
+          "id": "t1_zhangliang",
+          "name": "人公将军·张梁",
+          "title": "太平道三公",
+          "x": 82,
+          "y": 36,
+          "spriteStyle": "daoist",
+          "isBoss": true,
+          "palette": {
+            "cloak": "#80231b",
+            "robe": "#e0b84c",
+            "hair": "#1a1612",
+            "accent": "#ffe77a"
+          },
+          "badge": "决战"
+        },
+        {
+          "id": "sign_worldmap_gz",
+          "name": "大营辕门",
+          "title": "打开九州行脚图",
+          "x": 38,
+          "y": 36,
+          "isSign": true,
+          "badge": "行脚"
+        }
+      ],
+      "themes": {
+        "T0": "war_camp",
+        "T1": "war_camp"
+      }
+    },
+    "changshe_outskirts": {
+      "id": "changshe_outskirts",
+      "scene": "res://world/regions/ChangsheOutskirts.tscn",
+      "name": "豫州 · 长社郊野",
+      "region": "豫州·长社郊野",
+      "unlockSeason": "T2",
+      "desc": "麦浪里露出两重旌旗。白日尘起北道，傍晚风过草营。",
+      "spawn": {
+        "x": 6,
+        "y": 36
+      },
+      "npcs": [],
+      "themes": {
+        "T2": "summer"
+      }
+    },
+    "yingchuan_academy": {
+      "id": "yingchuan_academy",
+      "scene": "res://world/regions/YingchuanAcademy.tscn",
+      "name": "颍川 · 书院",
+      "region": "颍川·书院",
+      "unlockSeason": "T2",
+      "desc": "书院沿水而建。檐下新挂起晒简的细绳，藏书楼前久无人声。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T2": "summer"
+      }
+    },
+    "changshe_market": {
+      "id": "changshe_market",
+      "scene": "res://world/regions/ChangsheMarket.tscn",
+      "name": "豫州 · 长社集",
+      "region": "豫州·长社集",
+      "unlockSeason": "T2",
+      "desc": "酒旗斜挑在井栏上方，负薪人从里巷间穿过。",
+      "notices": [
+        {"flag":"FLAG_T2_QINGYI_TRUTH","desc":"檐头积水一滴滴落下，义诊棚前已经有人挑着空担回家。"},
+        {"flag":"FLAG_T2_PLAGUE_CURED","desc":"夜雨打湿了南市酒旗。几处药棚还亮着灯。"}
+      ],
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T2": "summer"
+      }
+    },
+    "jiwu_valley": {
+      "id": "jiwu_valley",
+      "scene": "res://world/regions/JiwuValley.tscn",
+      "name": "陈留 · 己吾山",
+      "region": "陈留·己吾山",
+      "unlockSeason": "T2",
+      "desc": "山道沿溪绕行，石罅留着猎户折下的枯枝。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T2": "pine"
+      }
+    },
+    "herb_valley": {
+      "id": "herb_valley",
+      "scene": "res://world/regions/HerbValley.tscn",
+      "name": "颍川 · 药谷",
+      "region": "颍川·药谷",
+      "unlockSeason": "T2",
+      "desc": "瀑声越过石梁，谷中药畦杂生，草尖凝露。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T2": "mist"
+      }
+    },
+    "yingchuan_shrine": {
+      "id": "yingchuan_shrine",
+      "scene": "res://world/regions/YingchuanShrine.tscn",
+      "name": "颍川 · 宗祠",
+      "region": "颍川·宗祠",
+      "unlockSeason": "T2",
+      "desc": "重檐压着乌云，雨水沿着祠前石阶往下流。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T2": "rain"
+      }
+    },
+    "guangzong_front": {
+      "id": "guangzong_front",
+      "scene": "res://world/regions/GuangzongFront.tscn",
+      "name": "冀州 · 广宗前线",
+      "region": "冀州·广宗前线",
+      "unlockSeason": "T3",
+      "desc": "驿道上车辙积满水，城楼与旧营隔雨相望。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T3": "rain"
+      }
+    },
+    "wancheng": {
+      "id": "wancheng",
+      "scene": "res://world/regions/Wancheng.tscn",
+      "name": "南阳 · 宛城",
+      "region": "南阳·宛城",
+      "unlockSeason": "T3",
+      "desc": "城外旌旗遮日，城中断垣间仍有人家生火。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T3": "autumn"
+      }
+    },
+    "luoyang": {
+      "id": "luoyang",
+      "scene": "res://world/regions/Luoyang.tscn",
+      "name": "司隶 · 洛阳",
+      "region": "司隶·洛阳",
+      "unlockSeason": "T4",
+      "desc": "朱雀大街纵贯里坊，门阙之下，行商与士子擦肩而过。",
+      "notices": [
+        {"season":"T5","desc":"暮鼓过后，朱雀坊一户户闭了门。巷口偶尔亮起火光，远处有马嘶声。"}
+      ],
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T4": "summer",
+        "T5": "curfew"
+      }
+    },
+    "yingchuan_court": {
+      "id": "yingchuan_court",
+      "scene": "res://world/regions/YingchuanCourt.tscn",
+      "name": "颍川 · 法场",
+      "region": "颍川·法场",
+      "unlockSeason": "T4",
+      "desc": "栅外挤满围观百姓，高台四面是巡守的兵卒。",
+      "spawn": {
+        "x": 47,
+        "y": 59
+      },
+      "npcs": [],
+      "themes": {
+        "T4": "overcast"
+      }
+    },
+    "beihai": {
+      "id": "beihai",
+      "scene": "res://world/regions/Beihai.tscn",
+      "name": "青州 · 北海",
+      "region": "青州·北海",
+      "unlockSeason": "T4",
+      "desc": "海风翻卷营旗，孔门旧识与新来的游侠在此相逢。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T4": "coast"
+      }
+    },
+    "chenliu_bridge": {
+      "id": "chenliu_bridge",
+      "scene": "res://world/regions/ChenliuBridge.tscn",
+      "name": "陈留 · 官道石桥",
+      "region": "陈留·官道石桥",
+      "change": {"flag": "FLAG_T5_BRIDGE_BROKEN", "name": "陈留 · 断桥", "region": "陈留·断桥", "desc": "桥拱已断，追骑止步。风雪中，东岸营火未熄。"},
+      "unlockSeason": "T5",
+      "desc": "寒霜覆在桥头的木桩上，河面隐约传来马蹄声。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T5": "winter"
+      }
+    },
+    "suanzao": {
+      "id": "suanzao",
+      "scene": "res://world/regions/Suanzao.tscn",
+      "name": "陈留 · 酸枣",
+      "region": "陈留·酸枣",
+      "unlockSeason": "T6",
+      "desc": "诸侯各树牙旗，营中车马往还，号令不一。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T6": "war_camp"
+      }
+    },
+    "yangren": {
+      "id": "yangren",
+      "scene": "res://world/regions/Yangren.tscn",
+      "name": "河南 · 阳人",
+      "region": "河南·阳人",
+      "unlockSeason": "T6",
+      "desc": "荒原满是折断的车辕，角声低沉，关隘横在官道尽头。",
+      "spawn": {
+        "x": 47,
+        "y": 59
+      },
+      "npcs": [],
+      "themes": {
+        "T6": "dust"
+      }
+    },
+    "luoyang_ruins": {
+      "id": "luoyang_ruins",
+      "scene": "res://world/regions/LuoyangRuins.tscn",
+      "name": "司隶 · 洛阳故城",
+      "region": "司隶·洛阳故城",
+      "unlockSeason": "T6",
+      "desc": "昔日长街已成焦土，飞灰飘过苍黑的坊墙。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T6": "fire"
+      }
+    },
+    "hangu": {
+      "id": "hangu",
+      "scene": "res://world/regions/Hangu.tscn",
+      "name": "弘农 · 函谷关",
+      "region": "弘农·函谷关",
+      "unlockSeason": "T6",
+      "desc": "峭壁夹道，深谷积雾，隐隐有鼓声传来。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T6": "mist"
+      }
+    },
+    "changan": {
+      "id": "changan",
+      "scene": "res://world/regions/Changan.tscn",
+      "name": "司隶 · 长安",
+      "region": "司隶·长安",
+      "unlockSeason": "T7",
+      "desc": "朱雀坊人声鼎沸，茶肆里低语声忽起忽落。",
+      "notices": [
+        {"flag":"FLAG_CHANGAN_SAVED","desc":"夕照如血，朱雀门前的车辙里落满了灰。城头那盏灯还亮着。"},
+        {"flag":"FLAG_T7_GATE_ALERT","desc":"南城响起急促的铜鼓，扶老携幼的人群正往城门涌去。"},
+        {"flag":"FLAG_T7_DONG_DEAD","desc":"城内传遍了北掖门的消息。沿街仍有兵卒挨户叩门。"},
+        {"flag":"FLAG_T7_FAREWELL_WINE_SETTLED","desc":"夜色渐深，坊门将闭，长街上只余几声更鼓。"}
+      ],
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T7": "spring"
+      }
+    },
+    "meiwu": {
+      "id": "meiwu",
+      "scene": "res://world/regions/Meiwu.tscn",
+      "name": "扶风 · 郿坞",
+      "region": "扶风·郿坞",
+      "unlockSeason": "T7",
+      "desc": "高垣后灯影森森，石阶尽处传来机括的细响。",
+      "spawn": {
+        "x": 47,
+        "y": 62
+      },
+      "npcs": [],
+      "themes": {
+        "T7": "vault"
+      }
+    },
+    "yantai_academy": {
+      "id": "yantai_academy",
+      "scene": "res://world/regions/YantaiAcademy.tscn",
+      "name": "涿郡 · 燕台学舍",
+      "region": "燕台学舍",
+      "unlockSeason": "T0",
+      "parentMap": "zhuojun_inn",
+      "exit": {
+        "x": 47,
+        "y": 53
+      },
+      "enclosure": [
+        27,
+        17,
+        42,
+        37
+      ],
+      "desc": "绕过墨池，穿堂便是先生讲学的地方。",
+      "spawn": {
+        "x": 47,
+        "y": 51
+      },
+      "npcs": [],
+      "themes": {
+        "T0": "winter",
+        "T1": "spring_inn"
+      }
+    },
+    "jisheng_hall": {
+      "id": "jisheng_hall",
+      "scene": "res://world/regions/JishengHall.tscn",
+      "name": "涿郡 · 济生堂",
+      "region": "济生堂",
+      "unlockSeason": "T0",
+      "parentMap": "zhuojun_inn",
+      "exit": {
+        "x": 47,
+        "y": 45
+      },
+      "enclosure": [
+        35,
+        23,
+        26,
+        23
+      ],
+      "desc": "问诊席外是晒药的院子，廊后几畦新草。",
+      "spawn": {
+        "x": 47,
+        "y": 43
+      },
+      "npcs": [],
+      "themes": {
+        "T0": "winter",
+        "T1": "spring_inn"
+      }
+    },
+    "zhuo_office": {
+      "id": "zhuo_office",
+      "scene": "res://world/regions/ZhuoOffice.tscn",
+      "name": "涿郡 · 涿县县寺",
+      "region": "涿县县寺",
+      "unlockSeason": "T0",
+      "parentMap": "zhuojun_inn",
+      "exit": {
+        "x": 47,
+        "y": 50
+      },
+      "enclosure": [
+        29,
+        17,
+        38,
+        34
+      ],
+      "desc": "前堂、两署与榜前的小院。",
+      "spawn": {
+        "x": 47,
+        "y": 48
+      },
+      "npcs": [],
+      "themes": {
+        "T0": "winter",
+        "T1": "spring_inn"
+      }
+    }
+  }
+}

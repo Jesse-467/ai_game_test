@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[node name="Meal" type="VBoxContainer"]
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Main" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 26
+
+[node name="StillLife" type="PanelContainer" parent="Main"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(278, 242)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Landscape" type="TextureRect" parent="Main/StillLife"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+modulate = Color(0.62, 0.67, 0.67, 0.56)
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="Main/StillLife"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IconPlate" type="PanelContainer" parent="Main/StillLife/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Dish" type="TextureRect" parent="Main/StillLife/Center/IconPlate"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reading" type="VBoxContainer" parent="Main"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Terms" type="Label" parent="Main/Reading"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Encounter" type="VBoxContainer" parent="Main/Reading"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="SceneText" type="Label" parent="Main/Reading/Encounter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+autowrap_mode = 3
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 5
+
+[node name="Rule" type="HSeparator" parent="Main/Reading/Encounter"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Remark" type="Label" parent="Main/Reading/Encounter"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 19
+
+[node name="Verdict" type="PanelContainer" parent="Main/Reading"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 3
+
+[node name="Inset" type="MarginContainer" parent="Main/Reading/Verdict"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Notes" type="VBoxContainer" parent="Main/Reading/Verdict/Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Headline" type="HBoxContainer" parent="Main/Reading/Verdict/Inset/Notes"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Mark" type="PanelContainer" parent="Main/Reading/Verdict/Inset/Notes/Headline"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Stamp" type="Label" parent="Main/Reading/Verdict/Inset/Notes/Headline/Mark"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Finding" type="Label" parent="Main/Reading/Verdict/Inset/Notes/Headline"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Gain" type="Label" parent="Main/Reading/Verdict/Inset/Notes/Headline"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Main/Reading/Verdict/Inset/Notes"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 3
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Advice" type="Label" parent="Main/Reading/Verdict/Inset/Notes"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Stats" type="HBoxContainer" parent="Main/Reading"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Power" type="Label" parent="Main/Reading/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="Training" type="Label" parent="Main/Reading/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Commands" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="One" type="Button" parent="Commands"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(44, 62)
+focus_mode = 0
+
+[node name="Two" type="Button" parent="Commands"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(44, 62)
+focus_mode = 0
+
+[node name="Three" type="Button" parent="Commands"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(44, 62)
+focus_mode = 0

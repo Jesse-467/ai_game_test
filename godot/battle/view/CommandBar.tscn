@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://battle/view/action_bar.gd" id="1"]
+[ext_resource type="PackedScene" path="res://battle/view/ActiveProfile.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://battle/view/SkillCard.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://battle/view/CommandNote.tscn" id="4"]
+
+[node name="ActionBar" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 192)
+mouse_filter = 2
+texture_filter = 1
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+script = ExtResource("1")
+
+[node name="Commands" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Profile" parent="Commands" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Cards" type="HBoxContainer" parent="Commands"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Skill1" parent="Commands/Cards" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Skill2" parent="Commands/Cards" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Skill3" parent="Commands/Cards" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Skill4" parent="Commands/Cards" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spare" parent="Commands/Cards" instance=ExtResource("4")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3

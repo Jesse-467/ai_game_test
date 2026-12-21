@@ -1,0 +1,13 @@
+Art production, identity-preserving directional movement sprite sheet for a Han period tactical action RPG. USE ONLY THE FIRST SIX characters of the reference, in strict reading order, first row left to right four, plus the first TWO of row two. Each becomes ONE WHOLE ROW. Produce a tall transparent PNG, 2:3 portrait canvas. Exactly FOUR columns by SIX rows (24 independent complete sprites) on a mathematically even grid of invisible equal squares, no extra figures, generous gaps between rows and columns, all hair and boots inside their own square, line up soles. Dark crisp outlines, original detailed 16-bit chunky pixel style, proportions and clothing identical to reference, slight top-down view. Empty alpha background, no shadows, outlines around frames, floor, text or UI. Characters in order from top to bottom:
+Row 1 GREEN HAN ROBE scholarly young man with topknot.
+Row 2 injured young man in BLUE, with white head bandage and white arm sling.
+Row 3 BEIGE robed male student clutching yellow bamboo books.
+Row 4 adult woman with PURPLE HOODED cloak.
+Row 5 elderly GREY-BEARDED man in PLUM robe, tall black hat, holding a rolled bamboo manuscript.
+Row 6 modestly dressed young girl with two hair buns, pale PEACH dress, purple silk bundle tied to her back. Fully clothed.
+Each of these SIX rows features exactly FOUR poses of the same character:
+Column 1: FRONT SOUTH view walking directly toward the viewer, left foot stepping towards us.
+Column 2: FRONT SOUTH view of same character walking directly toward the viewer, right foot stepping towards us.
+Column 3: BACK NORTH view walking away, show back of head and robe back, left foot stepping, NO FACE.
+Column 4: BACK NORTH view walking away, show back of head and robe back, right foot stepping, NO FACE.
+Keep exact front views in ALL FIRST TWO columns and back views in ALL LAST TWO columns, no sideways views. Visible alternating feet in each pair. Six rows in total.

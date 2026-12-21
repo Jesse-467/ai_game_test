@@ -1,0 +1,295 @@
+{
+  "ITEMS": {
+    "poison_sleep_powder": {
+      "id": "poison_sleep_powder",
+      "type": "item",
+      "name": "蒙汗迷神散",
+      "tier": "low",
+      "price": 35,
+      "desc": "昏沉两轮，轻功下降，起手少 1 气，受击加重。",
+      "concealment": 14,
+      "effect": {
+        "name": "昏沉",
+        "status": "sleepy",
+        "target": "enemy",
+        "durationTurns": 2,
+        "startQiDelta": -1
+      },
+      "scales": {
+        "speedDelta": {"base": -8, "limit": 16, "integer": true},
+        "dmgTakenPct": {"base": 0.15, "limit": 0.3}
+      }
+    },
+    "poison_weak_qi": {
+      "id": "poison_weak_qi",
+      "type": "item",
+      "name": "软筋散气粉",
+      "tier": "mid",
+      "price": 60,
+      "desc": "散气两轮，起手真气归零，回气少 1 点，外功威力下降。",
+      "concealment": 24,
+      "effect": {
+        "name": "散气",
+        "status": "qi_loss",
+        "target": "enemy",
+        "durationTurns": 2,
+        "startQiSet": 0,
+        "qiGainDelta": -1
+      },
+      "scales": {
+        "dmgDealPct": {"base": -0.18, "limit": 0.32}
+      }
+    },
+    "poison_five_venom": {
+      "id": "poison_five_venom", "name": "五毒蚀骨露", "type": "item", "tier": "epic",
+      "knownFlag":"FLAG_T2_HERB_WON", "limitedNote":"仅能缴获，商铺无售。",
+      "desc": "开战时折损气血，随后三轮陷入剧毒，持续伤害无视外防。",
+      "concealment": 36,
+      "effect": {"name": "剧毒", "status": "severe_poison", "target": "enemy", "durationTurns": 3},
+      "scales": {
+        "hpLossPct": {"base": 0.12, "limit": 0.24},
+        "tickDamage": {"base": 16, "integer": true}
+      }
+    },
+    "poison_ice_toad": {
+      "id": "poison_ice_toad", "name": "无色冰蟾绝命散", "type": "item", "tier": "high",
+      "desc": "三轮冰毒入脉，开局真气归零，外防降低三成，受疗减半，持续损失气血。",
+      "concealment": 50,
+      "effect": {
+        "name": "冰毒入脉", "status": "ice_toad", "target": "enemy", "durationTurns": 3,
+        "startQiSet": 0, "defenseMultiplier": 0.7, "healMultiplier": 0.5
+      },
+      "scales": {"tickDamage": {"base": 22, "integer": true}}
+    },
+    "chenliu_wine": {
+      "id": "chenliu_wine", "name": "陈留烈酒", "type": "item", "tier": "low", "kind": "drink",
+      "desc": "颍川酒肆的两坛陈酿，带往己吾山涧，可与投缘的朋友共饮。", "price": 20
+    },
+    "army_ration": {
+      "id": "army_ration", "name": "北军干粮", "type": "item", "kind": "food", "tier": "low",
+      "dining": "t2_army_ration", "desc": "油纸裹着的麦饼。与同伴分享，下次交锋全队气血上限提高一成。"
+    },
+    "taixue_powder": {
+      "id": "taixue_powder", "name": "太学养气散", "type": "item", "kind": "food", "tier": "mid",
+      "dining": "t2_taixue_powder", "desc": "石桌残局所赠。下次交锋全队起手真气加 1。"
+    }
+  },
+  "RECIPES": {
+    "poison_ice_toad": {
+      "member":"xiao_qi", "amount":1,
+      "flags":{
+        "T4":"FLAG_T4_XIAOQI_PREPARED", "T5":"FLAG_T5_XIAOQI_PREPARED",
+        "T6":"FLAG_T6_XIAOQI_PREPARED", "T7":"FLAG_T7_XIAOQI_PREPARED"
+      }
+    }
+  },
+  "ELIXIRS": [
+    {"id":"xuanyang_elixir","flag":"FLAG_T2_SHRINE_SECRET_ELIXIR","name":"玄阳壮骨丹","source":"宗祠秘窟","season":"T2","scope":"服下后当季的交锋，燕赵演武除外。","desc":"全队臂力 +5、体质 +5、气血上限 +35。"},
+    {"id":"bingxin_elixir","flag":"FLAG_T2_SHRINE_SECRET_ELIXIR","name":"冰心通神丸","source":"宗祠秘窟","season":"T2","scope":"服下后当季的交锋，燕赵演武除外。","desc":"全队身法 +5、悟性 +5、医术 +6、起手真气 +1。"},
+    {"id":"longhu_elixir","flag":"FLAG_T4_LONGHU_ELIXIR","name":"龙虎丹","source":"颍川法场","season":"T4","scope":"服下后当季的交锋，燕赵演武除外。","desc":"全队臂力 +4、体质 +4、气血上限 +35。"},
+    {"id":"jiuqiao_elixir","flag":"FLAG_T4_HQ_SECRET_VAULT","name":"九窍金丹","source":"洛阳暗司密库","season":"T4","until":"FLAG_T4_PEIWUJIU_MET","scope":"仅在暗司总坛一战生效。","desc":"全队五项根基各 +4、气血上限 +45、起手真气 +1。"},
+    {"id":"hugu_elixir","flag":"FLAG_T5_BRIDGE_ELIXIR","name":"虎骨续命丹","source":"陈留废驿","season":"T5","until":"FLAG_T5_LUBU_HELD","scope":"仅在陈留坚守桥头时生效。","desc":"全队体质 +6、气血上限 +50、减伤 +10%。"},
+    {"id":"xiliang_elixir","flag":"FLAG_T6_YANGREN_ELIXIR","name":"西凉血参丸","source":"阳人暗仓","season":"T6","until":"FLAG_T6_HUAXIONG_DOWN","scope":"仅在阳人破阵一战生效。","desc":"全队臂力 +6、体质 +6、气血上限 +50。"},
+    {"id":"taiqing_elixir","flag":"FLAG_T7_MEIWU_SECRET_ELIXIR","name":"太清还阳丹","source":"郿坞私库","season":"T7","until":"FLAG_T7_PEI_DEFEATED","scope":"仅在郿坞地宫一战生效。","desc":"全队五项根基各 +6、气血上限 +70、起手真气 +1。"}
+  ],
+  "DINING": {
+    "checks": {
+      "medicalPct": 35, "suspicion": 8, "poisonPct": 85, "insightPct": 15,
+      "strengthDivisor": 60, "recognitionGain": 2,
+      "innateTools": {"su_qingyi": {"name": "普通银针", "bonus": 4}}
+    },
+    "gifts": {
+      "FLAG_DINING_WARM": {"target": "player", "name": "暖身", "durationTurns": 0, "maxHpPct": 0.1},
+      "FLAG_DINING_ENERGY": {"target": "player", "name": "振气", "durationTurns": 0, "startQiDelta": 1}
+    },
+    "alert": {"name": "识破伏击", "target": "enemy", "durationTurns": 0, "firstStrike": true, "dmgDealPct": 0.15},
+    "dishes": {
+      "t0_hot_tea": {
+        "name": "驱寒热茶", "source": "醉雪客栈 · 柜台", "verb": "饮用",
+        "scene": "老赵掌柜把一盏热茶推到案边。盏口升起薄雾，窗外的车辙声也跟着轻了。",
+        "gift": "FLAG_DINING_WARM",
+        "settled": "FLAG_T0_TEA_SETTLED",
+        "after": "一盏茶落肚，寒意尽去。气血充盈，下次交锋全队气血上限提高一成。"
+      },
+      "t0_poison_wine": {
+        "name": "雪夜烧刀子", "source": "醉雪客栈 · 西桌", "verb": "饮用",
+        "scene": "布商笑着举起手里的酒盏。暖炉里炭火一响，屋外传来一声马嘶。",
+        "challenge": {"name": "迷神药粉", "stateName": "迷神散气", "concealment": 34, "known": "FLAG_T0_WINE_KNOWN"},
+        "settled": "FLAG_T0_WINE_SETTLED",
+        "encounters": {"t0_ambush": []}
+      },
+      "exp_wine": {
+        "name": "燕赵烧刀子", "source": "燕赵货郎 · 悟剑佳酿", "verb": "饮用",
+        "scene": "货郎拍去酒瓮上的浮尘，替你斟了一碗。酒面映着一弯灯影。",
+        "vendor": "inn_shop", "icon": "exp_wine"
+      },
+      "t1_millet": {
+        "name": "热粟米粥", "source": "常山真定 · 乡祠", "verb": "食用",
+        "scene": "乡亲们端来一碗粟米粥。柴火还旺着，锅里又添了几勺清水。",
+        "gift": "FLAG_DINING_WARM",
+        "after": "热粥暖胃，气血充盈。乡亲们与你更亲近了，下次交锋全队气血上限提高一成。"
+      },
+      "t1_pot": {
+        "name": "野菜麦麸粥", "source": "广宗北军 · 伙房", "verb": "食用",
+        "scene": "炊烟散去，只见几片野菜、些许麦麸。辕门那边的酒肉香还在风里。",
+        "gift": "FLAG_DINING_ENERGY",
+        "after": "与将士们分过这一锅粥，下次交锋全队起手真气加 1。"
+      },
+      "t1_campfire": {
+        "name": "咸肉萝卜汤", "source": "广宗北军 · 围炉夜话", "verb": "食用",
+        "scene": "松柴噼啪，墨衡把最后几块萝卜拨进你的碗里。火光把众人的影子映在帐上。",
+        "gift": "FLAG_DINING_ENERGY",
+        "after": "与知己以汤代酒，下次交锋全队起手真气加 1。"
+      },
+      "t1_water_vat": {
+        "name": "前哨清水", "source": "广宗东营 · 巡兵水缸", "verb": "饮用",
+        "scene": "夜风掠过帐角，缸中映着巡兵往来的火光。",
+        "settled": "FLAG_T1_VAT_SETTLED",
+        "opposition": 22,
+        "encounters": {"t1_night_scout": [], "t1_boss_zhangliang": ["zl_mid_front", "zl_bot_back"]},
+        "after": "掬一捧清水，略解舟车劳顿。"
+      },
+      "t2_army_ration": {
+        "name":"北军干粮", "source":"随行干粮", "icon":"army_ration", "verb":"食用",
+        "scene":"拆开纸包，几张烤得焦黄的麦饼叠在一起。", "stock":"army_ration",
+        "gift":"FLAG_DINING_WARM", "after":"众人分食麦饼，下次交锋全队气血上限提高一成。"
+      },
+      "t2_taixue_powder": {
+        "name":"太学养气散", "source":"随身药囊", "icon":"taixue_powder", "verb":"食用",
+        "scene":"纸包一角，仍有书院石桌上留下的半枚棋子印。", "stock":"taixue_powder",
+        "gift":"FLAG_DINING_ENERGY", "after":"众人调匀气息，下次交锋全队起手真气加 1。"
+      },
+      "t2_grass_vat": {
+        "name":"巡兵水缸", "source":"草营 · 马厩", "icon":"t1_water_vat", "verb":"饮用",
+        "scene":"草棚外支着一口水缸，缸边的木瓢还在往下滴水。隔着木栅，能听见马蹄踩过干草的沙沙声。",
+        "settled":"FLAG_T2_GRASS_VAT_SETTLED", "counterFlag":"FLAG_T2_GRASS_VAT_POISONED",
+        "encounters":{"t2_grass_patrol":[]}, "after":"凉水入口，暑气略退。"
+      },
+      "t2_dianwei_wine": {
+        "name":"烈酒大碗", "source":"己吾 · 溪亭酒棚", "icon":"exp_wine", "verb":"饮用",
+        "scene":"典韦把一只大碗推到你面前，提起坛子将酒满上，自己先饮了一大口。",
+        "inspectionLine":"典韦大笑道，俺若要下毒，还拎八十斤铁戟干吗！",
+        "settled":"FLAG_T2_DIANWEI_WINE_SETTLED", "consumeFlag":"FLAG_T2_DIANWEI_TOAST",
+        "share":"chenliu_wine", "after":"碗底相碰，典韦笑得连棚顶的茅草都簌簌直落。"
+      },
+      "t2_herb_soup": {
+        "name":"热汤砂锅", "source":"万盛药行 · 后院", "icon":"t1_campfire", "verb":"食用",
+        "scene":"檐下小火未熄，砂锅正冒着热气。监工的空碗和几双筷子摆在木案一角。",
+        "settled":"FLAG_T2_HERB_SOUP_SETTLED", "counterFlag":"FLAG_T2_HERB_SOUP_POISONED",
+        "opposition":32, "encounters":{"t2_herb_hoarder":[]}, "after":"你尝了一口热汤，轻轻放下碗。"
+      },
+      "t2_shrine_tea": {
+        "name":"待客香茶", "source":"旧祠堂 · 前厅", "icon":"t0_hot_tea", "verb":"饮用",
+        "scene":"木案上搁着一壶热茶，两只杯盏相对。屏风后头寂静无声。",
+        "challenge":{
+          "name":"五毒蚀骨露", "stateName":"剧毒", "concealment":44, "known":"FLAG_T2_SHRINE_TEA_KNOWN",
+          "warning":"若饮下这盏茶，祠中交手时会先折损气血，剧毒还会持续三轮。",
+          "advice":"可佯装饮下或婉拒，亦可反制。", "feign":"佯装饮下",
+          "exposure":"poison_five_venom"
+        },
+        "settled":"FLAG_T2_SHRINE_TEA_SETTLED", "consumeFlag":"FLAG_T2_SHRINE_TEA_DRUNK",
+        "counterFlag":"FLAG_T2_SHRINE_TEA_POISONED", "encounters":{"t2_boss_yingchuan":["t2_judge"]},
+        "after":"茶盏放下，众人胸口一阵发闷。"
+      },
+      "t3_convoy_wine": {
+        "name":"驿站温酒", "source":"风雨驿道 · 马厩", "icon":"exp_wine", "verb":"饮用",
+        "scene":"马厩西角堆着行囊，温酒坛搁在干草上。押车的军士都去前院换班了。",
+        "settled":"FLAG_T3_CONVOY_WINE_SETTLED", "counterFlag":"FLAG_T3_CONVOY_POISONED",
+        "accepts":["poison_weak_qi","poison_five_venom"],
+        "encounters":{"t3_zuofeng_convoy":[]}, "after":"一碗温酒下肚，手心稍稍暖了。"
+      },
+      "t3_porridge": {
+        "name":"降卒麦粥", "source":"广宗城西 · 粥棚", "icon":"t1_pot", "verb":"食用",
+        "scene":"锅沿泛着细沫，木勺倚在灶边。领粥的人默默排起长队。",
+        "challenge":{
+          "name":"软筋散气粉", "stateName":"散气", "concealment":38, "known":"FLAG_T3_PORRIDGE_KNOWN",
+          "warning":"若让众人喝下这锅粥，周仓和护民的同伴都将散气三轮。",
+          "advice":"可当即掀翻毒锅，拦住前来领粥的乡亲。", "overturnFlag":"FLAG_T3_SAVED_PORRIDGE"
+        },
+        "settled":"FLAG_T3_PORRIDGE_SETTLED", "after":"你放下碗，忽觉四肢发沉。"
+      },
+      "t3_comrades_wine": {
+        "name":"南阳烈酒", "source":"宛城 · 汉军南营", "icon":"exp_wine", "verb":"饮用",
+        "scene":"两坛烈酒往石桌上一放，典韦捋起袖子，周仓已把碍事的木凳挪开。",
+        "settled":"FLAG_T3_COMRADES_WINE_SETTLED", "after":"两碗碰得震天响，旁边的军士也围了过来。"
+      },
+      "t4_guihua_wine": {
+        "name":"御酿桂花酒", "source":"洛阳 · 太学酒肆", "icon":"exp_wine", "verb":"饮用",
+        "scene":"几粒桂花浮在杯里，窗外传来学子争论的声音。",
+        "settled":"FLAG_T4_GUIHUA_WINE_SETTLED", "consumeFlag":"FLAG_T4_CLEAR_MIND",
+        "after":"神清气爽。下次胜战获得修为时，额外获得 15%。"
+      },
+      "t4_court_tea": {
+        "name":"茶寮大桶茶", "source":"颍川 · 法场茶寮", "icon":"t0_hot_tea", "verb":"饮用",
+        "scene":"茶寮里摆着一桶刚沏的茶，监斩官的铜盏已经搁上木案。",
+        "settled":"FLAG_T4_COURT_TEA_SETTLED", "counterFlag":"FLAG_T4_XUSHU_POISONED",
+        "accepts":["poison_five_venom"], "encounters":{"t4_xushu_rescue":["t4_executioner"]},
+        "after":"放下茶盏，外头更鼓又响了一遍。"
+      },
+      "t5_kitchen": {
+        "name":"厨下酒壶", "source":"洛阳 · 相国府偏院", "icon":"exp_wine", "verb":"饮用",
+        "scene":"值守的护卫在廊下打盹。厨房门边留着一壶酒和几只粗陶碗。",
+        "settled":"FLAG_T5_KITCHEN_SETTLED", "counterFlag":"FLAG_T5_KITCHEN_POISONED",
+        "counterPreview":"设法避开偏院的巡卒。", "counterRisk":"若被识破，只能退回墙外。",
+        "alertNotice":"巡卒已被惊动，先退回墙外。",
+        "counterNotice":"护卫已醉倒，院中静了下来。", "after":"隔墙传来细碎的脚步声。"
+      },
+      "t5_stream": {
+        "name":"饮马溪水", "source":"陈留 · 官道石桥", "icon":"t1_water_vat", "verb":"饮用",
+        "scene":"桥西雪地上留着密密的蹄印，在溪边凑成了一片。溪水仍在冰下流动。",
+        "settled":"FLAG_T5_STREAM_SETTLED", "counterFlag":"FLAG_T5_STREAM_POISONED",
+        "alertBeforeFlag":"FLAG_T5_ZHANGLIAO_DOWN", "alertBeforeBattle":"t5_zhangliao_duel",
+        "accepts":["poison_ice_toad","poison_weak_qi"],
+        "encounters":{"t5_boss_lubu_hold":["t5_rider_1","t5_rider_2"]}, "after":"冰凉的水掠过唇边，你抬头望向桥头。"
+      },
+      "t5_banquet_wine": {
+        "name":"陈留雪宴", "source":"陈留 · 义军大营", "icon":"exp_wine", "verb":"饮用",
+        "scene":"帐外雪落无声，曹操亲自斟满一碗温酒，双手递来。",
+        "settled":"FLAG_T5_BANQUET_WINE_SETTLED", "after":"你举碗相谢。雪夜炉边，杯中映出一片赤红。"
+      },
+      "t6_feast_wine": {
+        "name":"诸侯席上酒", "source":"酸枣 · 会盟大帐", "icon":"exp_wine", "verb":"饮用",
+        "scene":"酒盏沿长案依次传来，帐里的管弦暂时歇了。",
+        "settled":"FLAG_T6_FEAST_WINE_SETTLED", "after":"饮过一盏，你把酒器轻轻搁回长案。"
+      },
+      "t6_oath_wine": {
+        "name":"长夜对饮", "source":"洛阳 · 西郊营火", "icon":"exp_wine", "verb":"饮用",
+        "scene":"赵云握着枪布的手停了停，腾出一片地方，等你在火边坐下。",
+        "settled":"FLAG_T6_OATH_WINE_SETTLED", "after":"两只粗陶碗轻轻一碰。营火明灭，映着那杆熟悉的银枪。"
+      },
+      "t6_well": {
+        "name":"营井清水", "source":"阳人 · 西凉先锋营", "icon":"t1_water_vat", "verb":"饮用",
+        "scene":"辘轳还在轻响，井边堆着骑兵刚卸下的水囊。",
+        "settled":"FLAG_T6_WELL_SETTLED", "counterFlag":"FLAG_T6_YANGREN_POISON",
+        "encounters":{"t6_yangren_huaxiong":["t6_lancer_1","t6_lancer_2"]}, "after":"你饮了一口井水，放下了木瓢。"
+      },
+      "t7_jiaxu_tea": {
+        "name":"贾诩的清茶", "source":"长安 · 市中茶楼", "icon":"t0_hot_tea", "verb":"饮用",
+        "scene":"贾诩把茶盏推过案来，只含笑望着你。两盏茶色泽一般，俱是新沏。",
+        "inspectionLine":"贾诩微微一笑，少侠走南闯北，倒是片刻也不肯松懈。",
+        "inspectFlag":"FLAG_T7_JIAXU_TEA_INSPECTED",
+        "settled":"FLAG_T7_JIAXU_TEA_SETTLED", "after":"茶味清淡，贾诩隔着袅袅水汽向你颔首。"
+      },
+      "t7_farewell_wine": {
+        "name":"同袍饯行酒", "source":"长安 · 客栈长桌", "icon":"exp_wine", "verb":"饮用",
+        "scene":"一桌人围炉坐定，碗沿映着火光。谁也没提明日，就等你先举杯。",
+        "settled":"FLAG_T7_FAREWELL_WINE_SETTLED", "after":"杯盏轻碰，九年江湖尽在这一碗酒中。"
+      },
+      "t7_meiwu_wine": {
+        "name":"亲卫御酒", "source":"郿坞 · 西侧酒库", "icon":"exp_wine", "verb":"饮用",
+        "scene":"酒库里一排陶坛系着红绳，值守亲卫的四只酒盏并排摆在案上。",
+        "settled":"FLAG_T7_MEIWU_WINE_SETTLED", "counterFlag":"FLAG_T7_MEIWU_POISONED",
+        "accepts":["poison_ice_toad"],
+        "encounters":{"t7_boss_peiwujiu_final":["t7_golem_1","t7_golem_2","t7_alchemist","t7_shadow"]},
+        "after":"一口御酒咽下，外头传来换班的铃声。"
+      },
+      "t7_jail_wine": {
+        "name":"值夜酒菜", "source":"廷尉狱 · 狱卒房", "icon":"t1_campfire", "verb":"食用",
+        "scene":"狱卒房的夜宵刚送到，木案上摆着酒菜，门边挂着几件旧号衣。",
+        "settled":"FLAG_T7_JAIL_WINE_SETTLED", "counterFlag":"FLAG_T7_JAIL_POISONED",
+        "accepts":["poison_sleep_powder"], "encounters":{"t7_tingwei_jailbreak":[]},
+        "after":"你放下碗筷，屋外的更鼓已过三声。"
+      }
+    }
+  }
+}

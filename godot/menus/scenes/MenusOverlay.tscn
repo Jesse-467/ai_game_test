@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[node name="MenusOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+color = Color(0.018, 0.042, 0.066, 0.74)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="Cover" type="PanelContainer" parent="SafeArea"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Inset" type="MarginContainer" parent="SafeArea/Cover"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="Page" type="VBoxContainer" parent="SafeArea/Cover/Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="SafeArea/Cover/Inset/Page"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Seal" type="PanelContainer" parent="SafeArea/Cover/Inset/Page/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 4
+
+[node name="SealText" type="Label" parent="SafeArea/Cover/Inset/Page/Header/Seal"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "行"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="SafeArea/Cover/Inset/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+text = "武学行囊"
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeArea/Cover/Inset/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Resources" type="HBoxContainer" parent="SafeArea/Cover/Inset/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Close" type="Button" parent="SafeArea/Cover/Inset/Page/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(126, 46)
+layout_mode = 2
+focus_mode = 0
+text = "合卷  Esc"
+
+[node name="Tabs" type="TabBar" parent="SafeArea/Cover/Inset/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(44, 46)
+theme_override_font_sizes/font_size = 19
+tab_alignment = 0
+tab_count = 3
+tab_0/title = "武学行囊"
+tab_1/title = "山河志"
+tab_2/title = "行脚图"
+
+[node name="Split" type="HBoxContainer" parent="SafeArea/Cover/Inset/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Aside" type="PanelContainer" parent="SafeArea/Cover/Inset/Page/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(314, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SideInset" type="MarginContainer" parent="SafeArea/Cover/Inset/Page/Split/Aside"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_bottom = 14
+theme_override_constants/margin_right = 14
+
+[node name="Side" type="VBoxContainer" parent="SafeArea/Cover/Inset/Page/Split/Aside/SideInset"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Cover/Inset/Page/Split"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Tools" type="VBoxContainer" parent="SafeArea/Cover/Inset/Page/Split/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Scroll" type="ScrollContainer" parent="SafeArea/Cover/Inset/Page/Split/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+mouse_force_pass_scroll_events = false
+
+[node name="List" type="VBoxContainer" parent="SafeArea/Cover/Inset/Page/Split/Content/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Tray" type="HBoxContainer" parent="SafeArea/Cover/Inset/Page/Split/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Foot" type="Label" parent="SafeArea/Cover/Inset/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

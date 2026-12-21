@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://world/props/treasure_chest.gd" id="1_chest"]
+[ext_resource type="Texture2D" path="res://art/trunk.png" id="2_cases"]
+
+[node name="TreasureChest" type="Node2D"]
+texture_filter = 4
+script = ExtResource("1_chest")
+
+[node name="Contact" type="Polygon2D" parent="."]
+color = Color(0.095, 0.044, 0.025, 0.63)
+polygon = PackedVector2Array(-32, -5, -4, -14, 34, -5, 29, 3, 14, 11, -16, 3)
+
+[node name="Case" type="Sprite2D" parent="."]
+position = Vector2(0, -22)
+scale = Vector2(0.096, 0.096)
+texture = ExtResource("2_cases")
+hframes = 2

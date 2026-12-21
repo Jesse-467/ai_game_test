@@ -1,0 +1,472 @@
+{
+  "TRAVEL_ART": {
+    "road": [
+      [0.231, 0.33],
+      [0.246, 0.352],
+      [0.247, 0.373],
+      [0.222, 0.41],
+      [0.214, 0.435],
+      [0.227, 0.459],
+      [0.252, 0.476],
+      [0.286, 0.493],
+      [0.306, 0.518],
+      [0.304, 0.551],
+      [0.315, 0.573],
+      [0.345, 0.589],
+      [0.374, 0.6],
+      [0.409, 0.605],
+      [0.43, 0.615],
+      [0.439, 0.636],
+      [0.45, 0.645],
+      [0.474, 0.666],
+      [0.486, 0.695],
+      [0.506, 0.71],
+      [0.541, 0.706],
+      [0.579, 0.681],
+      [0.599, 0.673],
+      [0.635, 0.673],
+      [0.667, 0.656],
+      [0.68, 0.626],
+      [0.675, 0.597],
+      [0.688, 0.573],
+      [0.712, 0.552],
+      [0.742, 0.533],
+      [0.76, 0.512]
+    ],
+    "locations": {
+      "gate": {
+        "sign": [0.212, 0.073],
+        "link": 0
+      },
+      "hamlet": {
+        "sign": [0.391, 0.873],
+        "link": 13
+      },
+      "camp": {
+        "sign": [0.802, 0.235],
+        "link": 30
+      },
+      "bridge": {
+        "sign": [0.646, 0.785],
+        "link": 22
+      },
+      "waterfall": {
+        "sign": [0.51, 0.114],
+        "link": 25,
+        "spur": [
+          [0.556, 0.285],
+          [0.579, 0.347],
+          [0.615, 0.382],
+          [0.622, 0.456],
+          [0.657, 0.494],
+          [0.654, 0.537]
+        ]
+      },
+      "hills": {
+        "sign": [0.824, 0.894],
+        "link": 25,
+        "spur": [
+          [0.803, 0.727],
+          [0.782, 0.691],
+          [0.744, 0.692],
+          [0.731, 0.67],
+          [0.718, 0.625]
+        ]
+      },
+      "grove": {
+        "sign": [0.147, 0.599],
+        "link": 11,
+        "spur": [
+          [0.193, 0.722],
+          [0.24, 0.69],
+          [0.249, 0.649],
+          [0.282, 0.617],
+          [0.316, 0.6]
+        ]
+      }
+    },
+    "stations": {
+      "zhuojun_inn": "gate",
+      "changshan_village": "hamlet",
+      "guangzong_camp": "camp",
+      "changshe_outskirts": "camp",
+      "yingchuan_academy": "gate",
+      "changshe_market": "hamlet",
+      "jiwu_valley": "hills",
+      "herb_valley": "waterfall",
+      "yingchuan_shrine": "grove",
+      "guangzong_front": "camp",
+      "wancheng": "gate",
+      "luoyang": "gate",
+      "yingchuan_court": "hamlet",
+      "beihai": "camp",
+      "chenliu_bridge": "bridge",
+      "suanzao": "camp",
+      "yangren": "hamlet",
+      "luoyang_ruins": "gate",
+      "hangu": "waterfall",
+      "changan": "gate",
+      "meiwu": "camp"
+    }
+  },
+  "ARCHIVE_ART": {
+    "T0": [
+      {"map":"zhuojun_inn","scene":"inn_winter","proof":["bronze_token","wine_cup","bridle"]},
+      {"scene":"field_snow","proof":["ash","black_feather","blood_scroll"]}
+    ],
+    "T1": [
+      {"map":"changshan_village","scene":"village","proof":["proclamation","herbs","patrol_token","spear_page","perilla","trauma_herb","broken_arrow","ev_cs_poison_arrow","iron_wedge","wheat","black_cloak"]},
+      {"map":"zhuojun_inn","scene":"inn_spring"},
+      {"map":"guangzong_camp","scene":"garrison","proof":["manual","iron_parts","old_manual","craft","ev_gz_wax_pot","ev_gz_cook_testimony","wax_boot","ev_gz_backgate_note","ev_gz_zuofeng_letter","ev_gz_zhoucang_intel","iron_token","lu_letter"]}
+    ],
+    "T2": [
+      {"map":"changshe_outskirts","scene":"field_spring","proof":["ev_t2_canvas","ev_t2_oil","ev_t2_map"]},
+      {"map":"yingchuan_academy","scene":"field_academy","proof":["ev_t2_window","ev_t2_musk","t2_fabric","t2_short_cord","ev_t2_cloth","ev_t2_hand","ev_t2_book","ev_t2_note","ev_t2_plea","ev_t2_pass","ev_t2_guojia_bag"]},
+      {"map":"changshe_market","scene":"field_market","proof":["ev_t2_ledger"]},
+      {"map":"jiwu_valley","scene":"field_gorge","proof":["ev_t2_money"]},
+      {"map":"herb_valley","scene":"field_jade","proof":["t2_violet","t2_blue","t2_sweet","ev_t2_mortar"]},
+      {"map":"yingchuan_shrine","scene":"field_rain","proof":["ev_t2_decoded"]},
+      {"scene":"field_archive","proof":["ev_t2_roster","ev_t2_red","ev_t2_bronze_dispatch"]},
+      {"scene":"oil_lamp","proof":["ev_t2_letter"]}
+    ],
+    "T3": [
+      {"map":"guangzong_front","scene":"field_rain","proof":["ev_t3_lu_plan","ev_t3_grain","ev_t3_dong","ev_t3_fake","ev_t3_accounts","ev_t3_bribe","ev_t3_edict","ev_t3_bag_open","ev_t3_forgery"]},
+      {"map":"wancheng","scene":"field_fort","proof":["ev_t3_fragment"]},
+      {"scene":"field_gorge","proof":["ev_t3_pledge"]}
+    ],
+    "T4": [
+      {"map":"luoyang","scene":"field_market","proof":["ev_t4_urgent","ev_t4_memorial","ev_t4_clinic"]},
+      {"map":"yingchuan_court","scene":"field_fort","proof":["ev_t4_revision","ev_t4_longhu"]},
+      {"map":"beihai","scene":"field_rain","proof":["ev_t4_beihai"]},
+      {"scene":"field_academy","proof":["ev_t4_seal","ev_t4_music","ev_t4_ballad"]},
+      {"scene":"field_alley","proof":["ev_t4_trace","ev_t4_traitor"]},
+      {"scene":"field_archive","proof":["ev_t4_tome"]}
+    ],
+    "T5": [
+      {"map":"luoyang","scene":"field_alley","proof":["ev_t5_message","ev_t5_talk"]},
+      {"map":"chenliu_bridge","scene":"field_bridge","proof":["ev_t5_snow"]},
+      {"scene":"firelight","proof":["ev_t5_proclamation"]}
+    ],
+    "T6": [
+      {"map":"suanzao","scene":"garrison","proof":["ev_t6_freight","ev_t6_ledger","ev_t6_relief"]},
+      {"map":"yangren","scene":"field_fort"},
+      {"map":"luoyang_ruins","scene":"field_ruins","proof":["ev_t6_books","ev_t6_passage","ev_t6_yuan","ev_t6_map","ev_t6_arrow","ev_t6_blade"]},
+      {"map":"hangu","scene":"field_gorge","proof":["ev_t6_bell"]},
+      {"scene":"field_archive","proof":["ev_t6_brass"]}
+    ],
+    "T7": [
+      {"map":"changan","scene":"field_market"},
+      {"map":"meiwu","scene":"field_archive","proof":["ev_t7_old_map","ev_t7_vault","ev_t7_last"]},
+      {"scene":"field_alley","proof":["t7_clothes","ev_t7_manuscript"]}
+    ]
+  },
+  "TIMELINE": [
+    {"id":"T0","year":"183年·冬","era":"光和六年·冬","title":"序章·剑鸣燕赵","regions":["幽州·涿郡醉雪客栈"],"summary":"光和六年冬，林昭与苏清漪奉师命北上涿郡。醉雪客栈炉火正旺，披着积雪的客人陆续推门进来。"},
+    {"id":"T1","year":"184年·春","era":"中平元年·春","title":"第一幕·黄巾初起","regions":["涿郡醉雪客栈","冀州·常山真定村","冀州·广宗前线大营"],"summary":"甲子春雷，黄巾四起。常山春水初涨，官道上尽是扶老携幼的乡人。"},
+    {"id":"T2","year":"184年·夏","era":"中平元年·夏","title":"第二幕·颍川风云","regions":["长社郊野","颍川书院","长社集","己吾山","药谷","宗祠"],"summary":"风压麦浪，长社城下旌旗蔽日。卢植的荐书仍在怀中，前头已有求援的马蹄声。"},
+    {"id":"T3","year":"184年·秋","era":"中平元年·秋","title":"第三幕·广宗与宛城","openingTitle":"第三幕·广宗秋雨","titleFlag":"FLAG_T3_GUANGZONG_DONE","regions":["广宗前线","南阳宛城"],"summary":"秋雨中，驿道上留着两行深深的车辙。自颍川北来，正要查清一桩旧案。"},
+    {"id":"T4","year":"189年·夏","era":"中平六年·夏","title":"第四幕·风云际会洛阳城","regions":["洛阳","颍川法场","北海"],"summary":"五年风雪，一纸急函召人重聚洛阳。武馆阶前，有人抱剑而立。"},
+    {"id":"T5","year":"189年·秋","era":"中平六年·秋","title":"第五幕·虎狼入京","regions":["戒严洛阳","陈留官道石桥"],"summary":"西凉铁骑踏进帝都。暮鼓才响，朱雀街上家家闭门。"},
+    {"id":"T6","year":"190年·春","era":"初平元年·春","title":"第六幕·酸枣会盟与洛阳劫火","openingTitle":"第六幕·酸枣会盟","titleFlag":"FLAG_T6_YANGREN_DONE","regions":["酸枣","阳人","洛阳故城","函谷关"],"summary":"春回酸枣，各路旌旗如林。营外避乱的人还在苦等一车救命的粮。"},
+    {"id":"T7","year":"192年·春","era":"初平三年·春","title":"终章·长安连环计","openingTitle":"终章·长安","titleFlag":"CLUE_T7_SCHEME","regions":["长安","郿坞"],"summary":"九年奔波，一行人终于来到长安。城门下春风正暖，巷口却有车骑连夜出行。"}
+  ],
+  "CHAPTER_MEMORIES": {
+    "T0":{"flag":"FLAG_T0_HELPED_SHIA","text":"雪林里，史阿与林昭并肩迎敌。染血的黄帛上，举事的日子提前了一个月。"},
+    "T1":{"flag":"FLAG_T1_ZHANGLIANG_DEFEATED","text":"从清溪桥头到广宗北军，同行者多了一杆银枪、一面玄盾。卢植在晨光里交来一封荐书。"},
+    "T2":{"flag":"FLAG_T2_YINGCHUAN_CLEARED","text":"长社疫情平息，宗祠旧案初明。颍川北门前，荀彧递来联名奏书，郭嘉将一个锦囊塞进林昭手中。"},
+    "T3":{"flag":"FLAG_T3_COMPLETED","text":"槛车前的湿简、城头的焦黑残信，一路留到宛城黄昏。故人临别相约，五年后再聚。"},
+    "T4":{"flag":"FLAG_T4_COMPLETED","text":"武馆旧友重逢，往日疑案渐有眉目。宫变之夜，林昭终于见到那柄断汉剑的主人。"},
+    "T5":{"flag":"FLAG_T5_COMPLETED","text":"破庙里与青衫故人相认，雪夜一同奔往陈留。席间檄文写就，驿骑连夜动身。"},
+    "T6":{"flag":"FLAG_T6_COMPLETED","text":"从盟营赶到阳人，再见洛阳已是断壁残垣。西郊营火旁，一席夜话说到常山。再往西，便是函谷关。"},
+    "T7":{"flag":"FLAG_CHANGAN_SAVED","text":"郿坞重逢，九年的牵挂终于落下。夕阳如血，朱雀门前最后一队乡亲出了城，城头那盏孤灯还亮着。"}
+  },
+  "WORLD_FLAGS_META": [
+    {"key":"FLAG_T0_VOWED_TO_FIND_MASTER","season":"T0","label":"雪夜立誓","desc":"捧起热茶，向师姐许下寻回顾沉舟的诺言。"},
+    {"key":"FLAG_T0_ASKED_LAST_WORDS","season":"T0","label":"追问临别嘱托","desc":"师姐指尖微微一滞。师父离山前，似乎还交代过别的事。"},
+    {"key":"FLAG_T0_HIDDEN_NOTE","season":"T0","springFlag":"FLAG_T1_FOUND_NOTE","label":"燕尾藏书","desc":"机簧箱底飘出半张纸，苏清漪抢先收进了怀中。"},
+    {"key":"FLAG_T0_SPOTTED_POISON","season":"T0","label":"炉边一盏","desc":"从布商手里接过那杯热酒时，已然看穿对方的心思。"},
+    {"key":"FLAG_T0_REFUSED_WINE","season":"T0","label":"辞却热酒","desc":"西桌布商捧来一盏烧刀子，终究未曾沾唇。"},
+    {"key":"FLAG_T0_COUNTER_POISONED","season":"T0","label":"将计就计","desc":"酒壶转过一圈，西桌布商反倒中了自己的算计。"},
+    {"key":"FLAG_T0_HORSE_RETURNED","season":"T0","label":"雪夜寻马","desc":"循着西墙外的蹄印找回青骢马，牵回醉雪客栈。"},
+    {"key":"FLAG_T0_WON_DAOIST_DUEL","season":"T0","springFlag":"FLAG_T1_DAOIST_DUEL","label":"青衣试剑","desc":"拆开游方道人的三才守阵，获赠《惊鸿震退掌》与阵图。"},
+    {"key":"FLAG_T0_SPARED_PEASANT","season":"T0","label":"雪中赠粮","desc":"放王二牛回广宗探望老母。茫茫风雪里，他还记得这份情。"},
+    {"key":"FLAG_T0_PEASANT_DETAINED","season":"T0","label":"雪夜交官","desc":"依律将王二牛送交县衙。官府发下了赏银。"},
+    {"key":"FLAG_T0_HELPED_SHIA","season":"T0","label":"洛阳之约","desc":"同史阿在雪林击退玄符道人。临别相约，来日洛阳把酒。"},
+    {"key":"FLAG_T1_ROAD_CLEAR","season":"T1","label":"荒道救童","desc":"从斥候手里救下小豆子，得了一块真定巡夜木牌。"},
+    {"key":"FLAG_T1_TOKEN_SHOWN","season":"T1","label":"木牌开栅","desc":"铁柱认出小豆子的巡夜木牌，赶忙让开西栅。"},
+    {"key":"FLAG_T1_GATE_OBSERVED","season":"T1","label":"西栅绳结","desc":"指出木栅的松绳，打消了守门乡勇的疑虑。"},
+    {"key":"FLAG_T1_BRIDGE_SAVED","season":"T1","label":"银枪守桥","desc":"与赵云并肩守住清溪木桥，保全常山乡里。"},
+    {"key":"FLAG_T1_ZHAO_DEFEND","season":"T1","label":"灯下论志 · 护民","desc":"同赵云谈及乱世，立志先护住眼前人。"},
+    {"key":"FLAG_T1_ZHAO_LEADER","season":"T1","label":"灯下论志 · 王师","desc":"邀赵云赴广宗，看卢植治下的北军气象。"},
+    {"key":"FLAG_T1_ZHAO_TRUTH","season":"T1","label":"灯下论志 · 追凶","desc":"告诉赵云，官府与太平道背后都有人搅局。"},
+    {"key":"FLAG_T1_HEALED_ELDER","season":"T1","label":"青囊救人","desc":"查清毒箭来历，苏清漪施针救下周伯，获赠百草青囊。"},
+    {"key":"FLAG_T1_ARROW_PERFECT","season":"T1","label":"明察秋毫","desc":"从箭尾残迹看出羽箭的来历，又认出毒源。两问皆中。"},
+    {"key":"CLUE_CS_BLACK_CLOAK","season":"T1","label":"荒庙追赃","desc":"追回两袋春麦种，问出指使地痞砸坏水车之人的行迹。"},
+    {"key":"FLAG_T1_SPEAR_STUDIED","season":"T1","label":"槐下遗篇","desc":"从老槐树后寻回旧枪诀，交赵云参研。"},
+    {"key":"FLAG_T1_ZHAOYUN_JOINED","season":"T1","label":"白袍辞乡","desc":"赵云在村口辞别乡亲，携亮银长枪同行。"},
+    {"key":"FLAG_T1_LIUBEI_MEETING","season":"T1","label":"草棚初会","desc":"刘玄德亲手替义勇系鞋分饼，与赵子龙约定来日并肩。"},
+    {"key":"FLAG_T1_LIUBEI_SPAR","season":"T1","label":"涿郡论武","desc":"回访故地，与关羽、张飞切磋，领悟《春秋青龙斩》。"},
+    {"key":"FLAG_T1_DRILL_WON","season":"T1","label":"校场破阵","desc":"在北军校场与教头过招，获赠破甲心得。"},
+    {"key":"CLUE_MOHENG_CRAFT_KNOWN","season":"T1","label":"工坊递扳手","desc":"亲眼看过墨家北宗的机括，记住了墨衡指尖的诀窍。"},
+    {"key":"FLAG_T1_LUZHI_WARNING","season":"T1","label":"忠直不折","desc":"提醒卢植防备左丰。卢公命书佐密留账册，以防日后蒙冤。"},
+    {"key":"FLAG_T1_DONG_EXPOSED","season":"T1","label":"火场辨奸","desc":"将物证与人证逐一比对，当众指出西仓起火的真相。"},
+    {"key":"FLAG_T1_GRANARY_PERFECT","season":"T1","label":"舌战完胜","desc":"当着北军将士的面，三次举证皆中要害，董明再无可辩。"},
+    {"key":"FLAG_T1_MOHENG_JOINED","season":"T1","label":"火海守粮","desc":"助墨衡洗清冤名，守住北军粮草。墨家巧匠自此同行。"},
+    {"key":"FLAG_T1_FREE_CLINIC","season":"T1","label":"南营义诊","desc":"拆穿卖符水的骗局，将两把止血草交给师姐煎药。"},
+    {"key":"FLAG_T1_QUACK_DETAINED","season":"T1","label":"军法惩奸","desc":"将骗取伤兵钱财的张半仙扭送军法处。"},
+    {"key":"FLAG_T1_SIBLINGS_HOME","season":"T1","label":"灶前焚衣","desc":"赠送盘缠与伤药，阿铁、阿青兄妹在常山安家。"},
+    {"key":"FLAG_T1_SIBLINGS_SENT_AWAY","season":"T1","label":"荒坡送别","desc":"投旧号衣入灶膛，嘱咐阿青、阿铁兄妹远离军营。"},
+    {"key":"CLUE_GZ_SECRET_LETTER","season":"T1","label":"火下隐字","desc":"截下左丰送往京师的诬告密信，见到纸背暗藏的第二重字迹。"},
+    {"key":"FLAG_T1_ZHOUCANG_TRUST","season":"T1","label":"荒林结义","desc":"周仓认你作知己，约定百姓有难时再度相会。"},
+    {"key":"FLAG_T1_CAMPFIRE","season":"T1","label":"四人同心","desc":"西营篝火暖，四人以汤代酒，敬这乱世里的一点侠义。"},
+    {"key":"FLAG_T1_CAMP_WATER_POISONED","season":"T1","label":"夜探前哨","desc":"巡兵尚未察觉之时，已在雾中为正面交锋埋下一着。"},
+    {"key":"FLAG_T1_SABOTAGE_LAMP","season":"T1","label":"西坡熄灯","desc":"墨衡摸至青铜灯台，扯断铜芯，雷声一时沉寂。"},
+    {"key":"FLAG_T1_SABOTAGE_INCENSE","season":"T1","label":"风口散烟","desc":"苏清漪破去炉中毒雾，山风终于带来清气。"},
+    {"key":"FLAG_T1_SABOTAGE_FLAG","season":"T1","label":"东崖断旗","desc":"赵云挥枪挑落帅旗，山下黄巾军心大乱。"},
+    {"key":"FLAG_T1_FOG_MASTERY","season":"T1","label":"夜雾奇兵","desc":"自闇夜浓雾中穿行，破去敌军布下的三处机关。"},
+    {"key":"FLAG_T1_BOSS_WON","season":"T1","label":"广宗夜破奇门阵","desc":"四人合力冲散奇门阵，张梁负伤退回广宗。"},
+    {"key":"FLAG_T1_PRIEST_EXPOSED","season":"T1","label":"三证合拢","desc":"取出沿途搜集的三件铁证，揭开大祭酒的另一重身份。"},
+    {"key":"FLAG_T1_PRIEST_PERFECT","season":"T1","label":"辨伪无失","desc":"三问大祭酒，每次都从证物袋里取出了足以驳倒他的证据。"},
+    {"key":"FLAG_T1_ASKED_CLOAK","season":"T1","label":"铁楔问踪","desc":"取出常山水车里的铁楔，向大祭酒追问黑斗篷的来历。"},
+    {"key":"FLAG_T1_TOKEN_JOINED","season":"T1","label":"残符重合","desc":"玄铁腰牌与师父留下的半枚剑符合在一处。"},
+    {"key":"FLAG_T1_ZHANGLIANG_DEFEATED","season":"T1","label":"晨曦复命","desc":"天色初明，向卢植复命，收下写给颍川书院的亲笔荐书。"},
+    {"key":"FLAG_T2_GRASS_VAT_POISONED","season":"T2","label":"马厩水缸","desc":"草棚前留下的布置，扰了巡兵的脚步。"},
+    {"key":"FLAG_T2_FIRE_WEST","season":"T2","label":"西营粮草","desc":"木栅后的干草燃起，火舌随风蹿上半空。"},
+    {"key":"FLAG_T2_FIRE_MIDDLE","season":"T2","label":"草棚惊马","desc":"赵云挑开油布，马厩两边的战马受惊奔散。"},
+    {"key":"FLAG_T2_FIRE_EAST","season":"T2","label":"帐后火光","desc":"草帘后的油桶轰然炸开，蜡封上的云纹与广宗旧案相连。"},
+    {"key":"FLAG_T2_BOCAI_DEFEATED","season":"T2","label":"长社烽烟","desc":"风过营门，与骑都尉曹操并肩击退波才亲卫。"},
+    {"key":"FLAG_T2_CAOCAO_BOND","season":"T2","label":"枯井还图","desc":"取回颍川布防图。曹操将一卷亲笔行军注交到手中。"},
+    {"key":"FLAG_T2_CHESS_SOLVED","season":"T2","label":"竹下残局","desc":"松针落在枰边。末了一子，盘上困局豁然解开。"},
+    {"key":"FLAG_T2_ACADEMY_SOLVED","season":"T2","label":"墨香里的疑案","desc":"书院里几处细微痕迹，终于串成了窃书的来龙去脉。"},
+    {"key":"FLAG_T2_XUSHU_AWAKENED","season":"T2","label":"一剑与苍生","desc":"与白衣徐福回访农舍。剑能平一时不平，此后又该如何？"},
+    {"key":"FLAG_T2_DIANWEI_TOAST","season":"T2","label":"溪亭共饮","desc":"典韦一碗饮尽，拍着石桌认下了这群新朋友。"},
+    {"key":"FLAG_T2_DIANWEI_JOINED","season":"T2","label":"双戟归心","desc":"己吾涧口，白额虎患已平。典韦背起双戟，与你同行。"},
+    {"key":"FLAG_T2_HERB_SOUP_POISONED","season":"T2","label":"药行夜探","desc":"在院中设下布置，守药的打手还没察觉。"},
+    {"key":"FLAG_T2_MEDICINE_LOADED","season":"T2","label":"万盛开库","desc":"赵云、典韦抬起一袋袋药材，装满了南库的木车。"},
+    {"key":"FLAG_T2_MEDICINE_RETURN","season":"T2","label":"开仓还药","desc":"木车到了长社疫棚。华佗接过药材，棚里的药锅又升起了热气。"},
+    {"key":"FLAG_T2_SWORD_LESSON","season":"T2","label":"水帘剑鸣","desc":"瀑声中接下独臂剑客的重剑，领悟先破气机、再递剑招的道理。"},
+    {"key":"FLAG_T2_PLAGUE_CURED","season":"T2","label":"五禽传心","desc":"长社疫势平息，华佗传授导引之法，吴普携药囊同行。"},
+    {"key":"FLAG_T2_QINGYI_TRUTH","season":"T2","label":"雨夜旧纸","desc":"一灯如豆，师姐说出了那张残纸上没能写完的话。"},
+    {"key":"FLAG_T2_SHRINE_DARTS_OFF","season":"T2","label":"前廊息机","desc":"铜栓松脱，前廊石板下不再传来机簧转动声。"},
+    {"key":"FLAG_T2_SHRINE_FURNACE_BROKEN","season":"T2","label":"冷炉残铁","desc":"西偏厅炉火熄灭，铁傀不再坚不可摧。"},
+    {"key":"FLAG_T2_SHRINE_SECRET_ELIXIR","season":"T2","label":"灯后别室","desc":"一盏偏斜的壁灯，藏着一间多年未见日光的丹房。"},
+    {"key":"FLAG_T2_SHRINE_TEA_POISONED","season":"T2","label":"茶案回敬","desc":"前厅里两盏茶仍相对摆着。主人设下的局，已叫客人反将一军。"},
+    {"key":"FLAG_T2_DECODED","season":"T2","label":"密尺解令","desc":"九宫密尺合上急令，广宗又有了消息。"},
+    {"key":"FLAG_T2_YINGCHUAN_CLEARED","season":"T2","label":"北门辞行","desc":"夏夜里，荀彧递上保奏书与通行符节，郭嘉又将一只青色锦囊相赠。"},
+    {"key":"FLAG_T3_CONVOY_POISONED","season":"T3","label":"雨夜驿酒","desc":"趁押车军士去前院换班，在西厩的温酒旁做了布置。"},
+    {"key":"FLAG_T3_PRISONER_HANDED","season":"T3","label":"雨中押解","desc":"沿驿道押着左丰的亲信进了北军行辕，人证和账册一并交到皇甫嵩手中。"},
+    {"key":"FLAG_LUZHI_CLEARED","season":"T3","label":"卢植免冤","desc":"在皇甫嵩帐前以密账、证词和旧案还卢公清白。","major":true},
+    {"key":"FLAG_T3_BAG_OPEN","season":"T3","label":"雨中拆囊","desc":"解开颍川系下的绳结，郭奉孝的手书映在雨夜灯前。"},
+    {"key":"FLAG_T3_SAVED_PORRIDGE","season":"T3","label":"掀锅救人","desc":"麦粥倒入泥地，周仓与乡亲们都躲过一劫。"},
+    {"key":"FLAG_T3_EXPOSED_FAKE_ORDER","season":"T3","label":"假令现形","desc":"私令落到手中，官军才知有人假传主帅军令。"},
+    {"key":"FLAG_T3_CLEARED_ESCAPE_PATH","season":"T3","label":"山路再通","desc":"清开太行山道的巨石，给避祸的百姓多留了一条活路。"},
+    {"key":"FLAG_YELLOW_TURBAN_MERCY","season":"T3","label":"太行护民","desc":"护送降卒家眷与老弱，山中晨雾里传来一声声道谢。","major":true},
+    {"key":"FLAG_T3_ZHOUCANG_JOINED","season":"T3","label":"捧刀同行","desc":"太行道上，周仓捧刀长笑，愿与众人一道护送乡亲。"},
+    {"key":"FLAG_T3_ZHOU_STAYED","season":"T3","label":"太行守望","desc":"周仓留在太行山中，替新安下家的乡亲守着山路。"},
+    {"key":"FLAG_T3_TAISHAN_GIFT","season":"T3","label":"山岳为壁","desc":"太行北麓，岳磐点拨不动泰山壁的守势。"},
+    {"key":"FLAG_T3_LIMITED_RESCUE","season":"T3","label":"西谷余声","desc":"趁夜带走百余同乡，周仓留在了冀州。"},
+    {"key":"FLAG_T3_COMRADES_TOAST","season":"T3","label":"酒坛与木凳","desc":"两名壮士掰起手腕，掀翻了营中一张木凳。"},
+    {"key":"FLAG_T3_SUNJIAN_BOND","season":"T3","label":"古锭试锋","desc":"宛城营前，与江东猛虎孙坚切磋刀法。"},
+    {"key":"FLAG_T3_WANCHENG_OIL_OFF","season":"T3","label":"暗沟铜管","desc":"截断了城头的滚油机关。"},
+    {"key":"FLAG_T3_WANCHENG_ARROWS_BURNED","season":"T3","label":"箭垛余烬","desc":"城楼的毒箭垛只剩下一地焦木。"},
+    {"key":"FLAG_T3_COMPLETED","season":"T3","label":"五年之约","desc":"黄巾烽烟渐息，众人约定踏遍山川，待洛阳来信。"},
+    {"key":"FLAG_T4_WANGYUE_TAUGHT","season":"T4","label":"武馆点拨","desc":"王越亲自指点，奇经又开一重。"},
+    {"key":"FLAG_T4_SHIA_PROMISE","season":"T4","label":"试剑重逢","desc":"涿郡雪夜的旧约在洛阳武馆兑现。史阿收剑，愿与故友再走一程。"},
+    {"key":"FLAG_T4_XIAOQI_JOINED","season":"T4","label":"暗巷同行","desc":"负伤的女子收起双匕，青囊包住伤口。萧七携玄铁试毒簪同行。"},
+    {"key":"FLAG_T4_DOME_LEARNED","season":"T4","label":"墨者非攻","desc":"墨衡取下南宗铜轴，化伤人的机括为护人的非攻天罗盾。"},
+    {"key":"FLAG_T4_CLINIC_SOLVED","season":"T4","label":"药坊失卷","desc":"从暗司手中夺回针谱，查明太医署失窃的缘由。"},
+    {"key":"FLAG_T4_BALLAD","season":"T4","label":"故剑悲歌","desc":"城北琴声歇，同行诸人领会了燕赵悲歌阵。"},
+    {"key":"FLAG_T4_GUIHUA_WINE_SETTLED","season":"T4","label":"太学桂酒","desc":"经过太学酒肆，热闹声里飘着桂花香。"},
+    {"key":"FLAG_T4_CAI_MET","season":"T4","label":"鸿都琴声","desc":"在车马间护住蔡邕父女，陪他们走到石经长廊，收下一卷焦尾琴谱。"},
+    {"key":"FLAG_T4_XUSHU_POLITICAL","season":"T4","label":"文书借势","desc":"有了名士与朝中清议的分量，郡兵不再听从监斩官随意差遣。"},
+    {"key":"FLAG_T4_XUSHU_POISONED","season":"T4","label":"茶寮伏笔","desc":"茶寮里的大桶茶已做过手脚，监斩官的铜盏还放在案上。"},
+    {"key":"FLAG_T4_XUSHU_TRAPS_OFF","season":"T4","label":"高台撤弩","desc":"最后一架弩的弓弦松了，高台下再无机簧声。"},
+    {"key":"FLAG_T4_LONGHU_ELIXIR","season":"T4","label":"班房暗格","desc":"捕快房暗格里收着一领玄铁软甲和一枚龙虎丹。"},
+    {"key":"FLAG_XUSHU_FREE","season":"T4","label":"法场救友","desc":"救下昔日白衣剑客。徐庶长揖入队，愿以剑与兵略护人。","major":true},
+    {"key":"FLAG_T4_COURT_DECLINED","season":"T4","label":"法场收剑","desc":"顾念同行诸人，收剑离开了颍川法场。"},
+    {"key":"FLAG_T4_SUBSTITUTED","season":"T4","label":"公车门换章","desc":"萧七换上传书人衣裳，把北海的章表留在案头。"},
+    {"key":"FLAG_T4_TAISHICI_JOINED","season":"T4","label":"北海一诺","desc":"松林间与太史慈背靠背迎敌。突围后，他提起铁弓，前来践约。"},
+    {"key":"FLAG_T4_HQ_TRAPS_OFF","season":"T4","label":"铜闸停转","desc":"总坛东翼的飞刀阵已停。"},
+    {"key":"FLAG_T4_HQ_POISON_BURNED","season":"T4","label":"西翼散烟","desc":"暗司炼毒池毁去，地宫中的刺鼻气味渐渐散了。"},
+    {"key":"FLAG_T4_HQ_SECRET_VAULT","season":"T4","label":"暗砖藏珍","desc":"旧砖移开，九窍金丹和兵阵残录一同露出。"},
+    {"key":"FLAG_T4_PEIWUJIU_MET","season":"T4","label":"沙盘会旧人","desc":"洛阳总坛一战，终于看清了执断汉剑的人。"},
+    {"key":"FLAG_T5_GAOSHUN_MET","season":"T5","label":"铁面军纪","desc":"从废宅接出三名太学生。高顺惩处劫掠百姓的骄兵，交手后为众人让开大道。"},
+    {"key":"FLAG_T5_KITCHEN_POISONED","season":"T5","label":"厨下静夜","desc":"绕开了相国府偏院的护卫。"},
+    {"key":"FLAG_T5_ESCORT_CAO","season":"T5","label":"故人再会","desc":"城南破庙风雪灌门，昔日长社故人只着一身单衣。"},
+    {"key":"FLAG_T5_BRIDGE_STAKES","season":"T5","label":"雪桥阻骑","desc":"墨衡赶在追兵抵达前立起拒马。"},
+    {"key":"FLAG_T5_STREAM_POISONED","season":"T5","label":"冰溪迟骑","desc":"饮马溪畔布置妥当，一层细雪又盖住了脚印。"},
+    {"key":"FLAG_T5_BRIDGE_ELIXIR","season":"T5","label":"废驿旧窖","desc":"废驿积雪下的地窖里，藏着虎骨续命丹。"},
+    {"key":"FLAG_T5_CAO_CROSSED","season":"T5","label":"风雪送行","desc":"陈留官道上，曹操挥手作别。风雪中传来一阵马蹄声，渐渐远了。"},
+    {"key":"FLAG_T5_HEROIC","season":"T5","label":"敢撼温侯","desc":"陈留大雪，众人合力逼退了吕奉先。"},
+    {"key":"FLAG_T5_BRIDGE_BROKEN","season":"T5","label":"雪夜断桥","desc":"桥拱断裂，溅起一片冰雪。身后的马蹄声终于远去。"},
+    {"key":"FLAG_T5_COMPLETED","season":"T5","label":"陈留檄文","desc":"雪夜宴席间，曹操挥毫发檄，邀天下诸侯共讨董卓。"},
+    {"key":"FLAG_T6_GRAIN_RESTORED","season":"T6","label":"营外赈粮","desc":"酸枣营中觥筹交错，失踪的赈粮终于有了下落。"},
+    {"key":"FLAG_T6_ALLIANCE_DONE","season":"T6","label":"孤军待援","desc":"辞别诸侯，从酸枣营前出发，驰援阳人。"},
+    {"key":"FLAG_T6_GRAIN_DELIVERED","season":"T6","label":"阳人交粮","desc":"酸枣追回的赈粮送到长沙军前，营中火头又能架锅了。"},
+    {"key":"FLAG_T6_DECOY_BURNED","season":"T6","label":"前营焚旗","desc":"认出西凉各营号令不一，趁夜烧掉了疑兵旗。"},
+    {"key":"FLAG_T6_YANGREN_STAKES","season":"T6","label":"拒马尽毁","desc":"阳人夜色中，前锋营的鹿角失了用处。"},
+    {"key":"FLAG_T6_YANGREN_POISON","season":"T6","label":"井畔奇谋","desc":"西凉先锋骑兵的气势被削去几分。"},
+    {"key":"FLAG_T6_YANGREN_ELIXIR","season":"T6","label":"残垒药藏","desc":"西凉暗仓中寻得血参丸。"},
+    {"key":"FLAG_T6_GAOSHUN_MERCY","season":"T6","label":"阳人重诺","desc":"放过伤卒，为他们裹伤。高顺在阵前郑重一揖。"},
+    {"key":"FLAG_T6_DENIED_AID","season":"T6","label":"阵前辞行","desc":"阳人交锋过后，众人未留下照看伤卒。"},
+    {"key":"FLAG_T6_FAMILY_AID","season":"T6","label":"烟里相扶","desc":"护着母女穿过太学废墟，把孩子交给了医棚里的师姐。"},
+    {"key":"FLAG_T6_ELDER_AID","season":"T6","label":"棚前递水","desc":"一路搀扶石经旁的老人，吴普端着水迎了上来。"},
+    {"key":"FLAG_T6_FIRE_SAVED","season":"T6","label":"劫火护书","desc":"废都残垣间，医棚立起，孤本也从火场中抢了出来。"},
+    {"key":"CLUE_T6_PASSAGE","season":"T6","label":"石板旧痕","desc":"北宫西侧，脚镣的拖痕在石板下消失。师父当日从这里被带出洛阳。"},
+    {"key":"FLAG_T6_SWORD_SOUL","season":"T6","label":"断剑齐鸣","desc":"故都地下，蒙尘的剑冢响起久违的剑鸣。"},
+    {"key":"FLAG_SUNJIAN_WARNED","season":"T6","label":"岘山示警","desc":"太庙废墟三证相合，孙坚得知了荆州的埋伏。","major":true},
+    {"key":"FLAG_T6_SILENT","season":"T6","label":"太庙送行","desc":"目送孙坚率军南归，没再挽留。"},
+    {"key":"FLAG_ZHAOYUN_OATH","season":"T6","label":"常山之誓","desc":"与赵子龙约定，先了长安旧怨，再赴天下疆场。"},
+    {"key":"FLAG_T6_ZHAOYUN_LEFT","season":"T6","label":"银枪北归","desc":"举酒相送。赵子龙留下枪法心得，回到常山乡亲身边。"},
+    {"key":"FLAG_T6_GANNING_BOND","season":"T6","label":"锦帆铃响","desc":"函谷道上，与甘兴霸切磋铃刀，收下他赠的蜀锦银铃坠。"},
+    {"key":"FLAG_T6_TAIJI","season":"T6","label":"曲水问道","desc":"竹溪深处，老道人与两名道童演了一场乾坤借力的功夫。"},
+    {"key":"FLAG_T6_HAN_VAULT_WON","season":"T6","label":"旧堡兵阵","desc":"沙盘旁，五具漆甲兵傀收戟躬身。"},
+    {"key":"FLAG_T6_COMPLETED","season":"T6","label":"函谷整装","desc":"函谷关前，众人收好行装。翻过前方重山，便是关中了。"},
+    {"key":"FLAG_T7_JIAXU_HEARD","season":"T7","label":"茶楼论势","desc":"听贾诩谈及凉州旧部去留，记住了朱雀门这个地名。"},
+    {"key":"FLAG_T7_BANQUET_DONE","season":"T7","label":"一席九年","desc":"长安客栈，故友同席，杯中尽是来路。"},
+    {"key":"FLAG_T7_GUEST_LEFT","season":"T7","label":"西门过客","desc":"护送一位披斗篷的女子出城，直到她消失在行人中。"},
+    {"key":"FLAG_T7_MEIWU_TRAPS_OFF","season":"T7","label":"郿坞止弩","desc":"东廊机括停转，地宫的连弩不再发响。"},
+    {"key":"FLAG_T7_MEIWU_POISONED","season":"T7","label":"酒库设局","desc":"酒库里四只酒盏依旧排在案上，值守亲卫还没起疑。"},
+    {"key":"FLAG_T7_MEIWU_SECRET_ELIXIR","season":"T7","label":"麒麟灯后","desc":"在郿坞私库中寻得太清还阳丹。"},
+    {"key":"FLAG_T7_WORKERS_FREE","season":"T7","label":"巧手归家","desc":"解开枷锁，十余名修筑暗牢的工匠得以离开郿坞。"},
+    {"key":"FLAG_T7_MASTER_RESCUED","season":"T7","label":"孤鸿重归","desc":"郿坞石门内，师父终于与弟子重逢。"},
+    {"key":"FLAG_T7_JAIL_POISONED","season":"T7","label":"夜闯廷尉","desc":"狱卒房里，守夜人的酒菜已悄悄做过手脚。"},
+    {"key":"FLAG_CAIYONG_SAVED","season":"T7","label":"长安救蔡氏","desc":"护送蔡邕父女脱身，保下蔡家典籍。","major":true},
+    {"key":"FLAG_T7_CAI_DECLINED","season":"T7","label":"琴声渐远","desc":"留下守城，未能应下蔡家所托。"},
+    {"key":"FLAG_GAOSHUN_BOND","season":"T7","label":"陷阵结义","desc":"高顺率旧部逆行而来，兑现当年的承诺。","major":true},
+    {"key":"FLAG_CHANGAN_SAVED","season":"T7","label":"长安孤灯","desc":"朱雀门下，最后一队百姓踏入通往秦岭的山道。"}
+  ],
+  "MOMENT_HINTS": [
+    {"season":"T2","key":"FLAG_T2_CAOCAO_BOND","flags":["FLAG_T2_BOCAI_DEFEATED"],"title":"营中故人","text":"长社既定，骑都尉案上那摞军报却还没放下。",
+     "updates":[
+       {"flag":"FLAG_T2_MAP_REQUEST","text":"曹操所托的布防图仍未寻回。再回长社郊野，看看西南荒村。"},
+       {"flag":"CLUE_T2_MAP","text":"布防图已经夺回。动身前，还能回长社汉营交还曹操。"}
+     ]},
+    {"season":"T3","key":"FLAG_LUZHI_CLEARED","flags":["FLAG_T3_CAGE_MET"],"closed":"FLAG_T3_GUANGZONG_DONE","title":"旧账新案","text":"若要洗去污名，旧账与眼下的证词，或许能相互印证。"},
+    {"season":"T3","key":"FLAG_T3_BAG_OPEN","flags":["FLAG_T3_CITY_FALL"],"closed":"FLAG_T3_GUANGZONG_DONE","title":"锦囊未冷","text":"临别时，郭嘉说过，待事情实在难办了再拆开看。"},
+    {"season":"T4","key":"FLAG_XUSHU_FREE","flags":["FLAG_T4_COURT_NEWS"],"closed":"FLAG_T4_COURT_DONE","title":"故人遇险","text":"五年前的白衣剑客身陷囹圄。哪怕多争一刻，总还有转机。"},
+    {"season":"T4","key":"FLAG_T4_TAISHICI_JOINED","flags":["FLAG_XUSHU_FREE"],"closed":"FLAG_T4_COUP","title":"北海来信","text":"自颍川归来时，有人捎来北海的消息。",
+     "updates":[
+       {"flag":"FLAG_T4_ARCHER_MET","text":"弓手自称东莱太史慈。若有余暇，还能回北海州驿再谈。"},
+       {"flag":"FLAG_T4_BEIHAI_ACCEPTED","text":"北海郡署有一纸章表，太史慈为此奔波至今。"},
+       {"flag":"FLAG_T4_BEIHAI_DEPART","text":"使者已经先走一步，须赶在宫门落锁之前办妥所托。"},
+       {"flag":"FLAG_T4_SUBSTITUTED","text":"公车门的事已经办妥。太史慈还在洛阳北郊相候。"}
+     ]},
+    {"season":"T6","key":"FLAG_SUNJIAN_WARNED","flags":["FLAG_T6_IMPERIAL_SEAL"],"closed":"FLAG_T6_DECIDED","title":"江东归路","text":"孙将军打算南归。太庙残垣里的遗物，或许值得与他谈一谈。"},
+    {"season":"T6","key":"FLAG_T6_GANNING_BOND","flags":["FLAG_T6_GANNING_MET"],"title":"酒肆铃声","text":"函谷关酒肆的甘兴霸曾邀人过招。出关前还可再会。"},
+    {"season":"T7","key":"FLAG_T7_GUEST_LEFT","flags":["FLAG_T7_ESCORT_GUEST"],"closed":"FLAG_T7_GATE_ALERT","title":"西坊之托","text":"已答应护送一位披斗篷的女子。西门路远，莫让她独自上路。"},
+    {"season":"T7","key":"FLAG_CAIYONG_SAVED","flags":["FLAG_T7_DONG_DEAD"],"closed":"FLAG_T7_JAIL_DONE","title":"旧曲","text":"昔日石经旁的琴声，今日在长安还能听到吗？",
+     "updates":[
+       {"flag":"FLAG_T7_AID_CAI","text":"已应下蔡文姬的请求。天亮之前，得设法救出蔡公。"},
+       {"flag":"FLAG_T7_CAI_ESCORT","text":"蔡公紧握着残稿。牢门未出，仍需小心接应。"},
+       {"flag":"FLAG_T7_JAIL_BROKEN","text":"父女已在狱外相见，先护送二人到长安西门。"}
+     ]}
+  ],
+  "ROSTER_ARCHIVE": [
+    {"actor":"protagonist","name":"林昭","type":"游侠","window":"光和六年冬，涿郡","role":"燕赵剑术 · 同门护持","note":"顾沉舟座下弟子。带着半枚青铜孤鸿符和未解的家书，踏入乱世。"},
+    {"actor":"su_qingyi","name":"苏清漪","type":"同门师姐","window":"光和六年冬，同出师门","role":"医家灵剑 · 青囊回春","note":"顾沉舟的弟子，行囊里常备银针。旅途上若有伤者，她总要先停下脚步。",
+     "memories":[
+       {"flag":"FLAG_T2_SHARED_OATH","note":"长社雨夜，师弟反手握住她的手。二人约定生死与共，一道寻师。"},
+       {"flag":"FLAG_T2_SHARED_HEALING","note":"长社雨夜，二人想起为乡亲打开的那扇门，约定继续用剑和银针救人。"}
+     ]},
+    {"actor":"shi_a","name":"史阿","type":"同门剑友","window":"涿郡雪夜","role":"王越剑脉 · 孤鸿裂空","note":"燕赵剑圣王越的弟子，寡言而剑快。涿郡风雪夜，曾拔剑相助。",
+     "flags":["FLAG_T0_HELPED_SHIA"],"supersededBy":"shi_a_perm",
+     "memories":[
+       {"flag":"FLAG_T0_HELPED_SHIA","note":"雪林一别，约定日后在洛阳重逢。随身装备已放回行囊。"},
+       {"flag":"FLAG_T4_WANGYUE_TAUGHT","window":"洛阳武馆","note":"相隔五年，师兄抱剑立在试剑台前。涿郡那一夜，他也没有忘记。"}
+     ]},
+    {"actor":"zhao_yun","name":"赵云（子龙）","type":"常山义士","window":"中平元年春，清溪桥头","role":"常山枪客 · 龙胆反击","note":"白袍银枪，曾独拦木桥护住身后乡亲。他一直在找一位能真正安民的明主。",
+     "flags":["FLAG_T1_BRIDGE_SAVED"],
+     "memories":[
+       {"flag":"FLAG_ZHAOYUN_OATH","note":"西郊营火边，子龙答应同赴长安，先了旧怨，再赴天下疆场。"},
+       {"flag":"FLAG_T6_ZHAOYUN_LEFT","type":"已北归","note":"子龙应召北归，临别留下七探蛇盘神枪。随身装备已放回同行众人的行囊。"}
+     ]},
+    {"actor":"mo_heng","name":"墨衡","type":"北宗巧匠","window":"中平元年春，广宗北军大营","role":"重装铁壁 · 机关阵法","note":"墨家遗脉巧匠，嘴硬心热。冲锋时总把同伴往自己的盾后赶。",
+     "memories":[{"flag":"FLAG_T4_DOME_LEARNED","note":"面对公输戾时，他举起了玄盾。造械为护民，那两个字他一辈子也舍不下。"}]},
+    {"actor":"t1_luzhi","name":"卢植（子干）","type":"北中郎将","window":"广宗中军","role":"经学名儒 · 带兵平乱","note":"不肯屈从监军索贿，治军严明。军帐里仍摊着经书与手绘的阵图。",
+     "flags":["FLAG_T1_LUZHI_WARNING","FLAG_T3_CAGE_MET"],
+     "memories":[
+       {"flag":"FLAG_T3_CAGE_MET","type":"北军旧帅","note":"秋雨里隔着槛车递出一卷湿简，仍惦念着前线与百姓。"},
+       {"flag":"FLAG_LUZHI_CLEARED","type":"冤情昭雪","note":"广宗旧账重现，卢公的冤情终得昭雪。"},
+       {"flag":"CLUE_T5_LU","type":"退隐上谷","note":"朝堂上据理力争后，卢公退隐上谷。手书仍托人送到旧友手中。"}
+     ]},
+    {"actor":"t1_liubei","name":"刘备（玄德）","type":"涿郡义勇","window":"涿郡客栈","role":"乡里结义 · 相携护民","note":"涿郡出身，与关羽、张飞一同结识了远道而来的游侠。","flags":["FLAG_T1_LIUBEI_MEETING"]},
+    {"actor":"gy_1","name":"关羽（云长）","type":"河东义士","window":"涿郡客栈","role":"春秋刀意","note":"闲时手不释卷。听说有人愿意过招，才从《春秋》上挪开目光。","flags":["FLAG_T1_LIUBEI_MEETING"]},
+    {"actor":"zf_1","name":"张飞（翼德）","type":"涿郡豪杰","window":"涿郡客栈","role":"丈八长矛 · 铁壁守势","note":"切磋时声如洪钟，收起长矛便招呼众人喝酒。","flags":["FLAG_T1_LIUBEI_MEETING"]},
+    {"actor":"zhou_cang","name":"周仓（元福）","type":"广宗乡人","window":"广宗","role":"横刀护民","note":"常把一柄鬼头刀扛在肩上。兵荒马乱中，最放不下的还是家乡父老。",
+     "flags":["FLAG_T1_ZHOU_RESCUED_CIVILIANS","FLAG_T1_ZHOUCANG_TRUST","FLAG_T3_CITY_FALL","FLAG_T3_GUANGZONG_DONE"],
+     "memories":[
+       {"flag":"FLAG_T1_ZHOUCANG_TRUST","type":"广宗旧友","role":"护阵 · 裂山重刀","note":"月下林中试过一番刀剑，周仓认下这位朋友。若乡亲们有难，他愿再来相见。"},
+       {"flag":"FLAG_T3_LIMITED_RESCUE","type":"留守冀州","note":"回首西谷仍有火把未熄。周仓选择留下，护着活下来的乡亲。"},
+       {"flag":"FLAG_T3_ZHOU_STAYED","type":"留守太行","note":"山道重归宁静。周仓留在太行，照应进山的乡亲。"},
+       {"flag":"FLAG_T3_ZHOUCANG_JOINED","note":"太行道上，周仓捧刀拜服。前排挡刀、路上挑担，他都肯扛在自己肩上。"}
+     ]},
+    {"actor":"cao_cao_t2","name":"曹操（孟德）","type":"骑都尉","window":"中平元年夏，长社城下","role":"率骑驰援 · 临阵指挥","note":"长社风起，率骑兵赶到城下。言笑间看破敌势，也对那位白袍枪手颇为欣赏。",
+     "flags":["FLAG_T2_ROAD_CLEAR","FLAG_T2_BOCAI_DEFEATED"],
+     "memories":[
+       {"flag":"FLAG_T2_MAP_REQUEST","note":"汉营案头少了一卷布防图。他将此事托付给长社城下一同破敌的旧识。"},
+       {"flag":"FLAG_T2_CAOCAO_BOND","note":"长社并肩破敌。布防图失而复得，曹操将亲笔行军注赠给同行众人。"},
+       {"flag":"FLAG_T5_ESCORT_CAO","face":"cao_exile","window":"洛阳城南破庙","type":"故人同行","note":"一袭青衫，满身泥尘。旧友重逢在洛阳城南，约定结伴东行。"},
+       {"flag":"FLAG_T5_CAO_CROSSED","window":"陈留官道","type":"策马先行","note":"挥手作别时，约定在陈留营中备酒相候。"},
+       {"flag":"FLAG_T5_COMPLETED","window":"陈留义军营","type":"陈留故人","note":"风雪中再度并肩。陈留席上，曹操挥毫写下讨董檄文。"},
+       {"flag":"FLAG_T6_CAO_RETURNED","face":"cao_cao_t2","window":"酸枣盟营","type":"汴水归来","note":"一个人满身征尘地回到宴席前，拍案质问迟迟不肯出兵的诸侯。"}
+     ]},
+    {"actor":"t2_xun_yu","name":"荀彧（文若）","type":"颍川名士","window":"颍川书院","role":"辨案 · 经世","note":"展开卢公荐书，端详铁牌上的云纹，忆起多年前颍川士林的旧事。","flags":["FLAG_T2_ACADEMY_ALERT"]},
+    {"actor":"t2_guo_jia","name":"郭嘉（奉孝）","type":"颍川名士","window":"颍川书院","role":"洞察 · 奇谋","note":"斜倚廊柱，一眼看出纷乱间的破绽。书院失窃那日，他邀人同来查案。","flags":["FLAG_T2_ACADEMY_ALERT"]},
+    {"actor":"xu_fu_t2","name":"徐福","type":"白衣游侠","window":"长社集","role":"轻剑疾攻","note":"拔剑替人鸣不平的白衣青年。","flags":["FLAG_T2_PAVILION","FLAG_T2_XUSHU_AWAKENED"],"supersededBy":"xu_shu",
+     "memories":[{"flag":"FLAG_T2_XUSHU_AWAKENED","note":"城西农舍的灯火，令他开始思量剑外之事。"}]},
+    {"actor":"dian_wei","name":"典韦","type":"陈留豪侠","window":"陈留己吾山林","role":"猛士双戟 · 力破敌阵","note":"为友报仇后隐在山中。初见时，他瞧见来人就抄起双戟，以为又有人要领赏钱。","flags":["FLAG_T2_WINE_OFFER","FLAG_T2_DIANWEI_JOINED"],
+     "memories":[{"flag":"FLAG_T2_DIANWEI_JOINED","note":"为友报仇后隐在山中。履行与猎户的约定，除去虎患，便提起双戟相随。"}]},
+    {"actor":"t2_hua_tuo","name":"华佗（元化）","type":"医家","window":"长社疫棚","role":"五禽导引 · 金针开脉","note":"接连几夜守在棚中。最看重的，既有城下挥剑的胆量，也有弯腰救人的心。","flags":["FLAG_T2_HUA_MET","FLAG_T2_PLAGUE_CURED"]},
+    {"actor":"wu_pu","name":"吴普","type":"华佗门人","window":"长社疫棚","role":"随师行医","note":"将药碗递到病患手里，又回头清点棚外等着医治的人家。","flags":["FLAG_T2_HUA_MET","FLAG_T2_PLAGUE_CURED"],
+     "memories":[
+       {"flag":"FLAG_T2_HERB_REQUEST","note":"背起药篓，愿领众人去谷中寻药。他说，形似的草药得细细分辨。"},
+       {"flag":"FLAG_T2_PLAGUE_CURED","role":"五禽医道 · 青囊正气","note":"随师救治疫民。辨得谷中百草，也能在交锋时护住同伴。"}
+     ]},
+    {"actor":"sun_jian_t3","name":"孙坚（文台）","type":"江东猛虎","window":"宛城汉军营","role":"古锭刀 · 猛虎烈焰","note":"军中见他最多的时候，是清晨在旗下一遍遍磨刀。攻城之际总是冲在最前。",
+     "flags":["FLAG_T3_SUN_MET","FLAG_T3_SUNJIAN_BOND","FLAG_T3_COMPLETED"],
+     "memories":[
+       {"flag":"FLAG_SUNJIAN_WARNED","note":"太庙残墙下，孙坚听完三番陈证，收下示警，郑重抱拳。"},
+       {"flag":"FLAG_T6_SILENT","note":"太庙一别，江东人马就此南归。"}
+     ]},
+    {"actor":"t4_wang_yue","name":"王越","type":"燕赵剑师","window":"洛阳武馆","role":"剑法通神 · 点拨经脉","note":"顾沉舟的师兄。重逢洛阳，亲自点拨奇经。","flags":["FLAG_T4_WANGYUE_TAUGHT"]},
+    {"actor":"shi_a_perm","name":"史阿","type":"同门剑友","window":"涿郡雪夜　/　中平六年夏，王越武馆","role":"剑圣残影 · 孤鸿裂空","note":"涿郡旧友。五年后试剑台再会，师兄收剑入鞘，终于肯与你并肩探访洛阳。"},
+    {"actor":"xiao_qi","name":"萧七","type":"暗巷来客","window":"洛阳西市背巷","role":"玄铁簪 · 冰蟾无影","note":"脱离暗司后身处险境。携玄铁试毒簪同行，嘴上却仍说各取所需。"},
+    {"actor":"t7_cai_yong","name":"蔡邕（伯喈）","type":"当世大儒","window":"洛阳鸿都门","role":"校书 · 抚琴","note":"鸿都门前结识的老先生，爱惜手中藏书与琴谱。","flags":["FLAG_T4_CAI_MET"],
+     "memories":[
+       {"flag":"FLAG_T7_CAI_ESCORT","window":"长安廷尉狱","note":"狱灯下，蔡公还在抢写最后一行。经人搀起，他把残稿紧紧收进了怀里。"},
+       {"flag":"FLAG_CAIYONG_SAVED","window":"长安西门","note":"在长安西门护住手稿，和女儿一同辞行。"},
+       {"flag":"FLAG_T7_CAI_TO_JIANGNAN","value":false,"window":"长安西门","note":"长安西门前护住残稿，携女儿与琴谱前往陈留隐居。"},
+       {"flag":"FLAG_T7_CAI_TO_JIANGNAN","window":"长安西门","note":"长安西门前护住残稿，携女儿与琴谱南下江南避乱。"}
+     ]},
+    {"actor":"xu_shu","name":"徐庶（元直）","type":"颍川故人","window":"长社集、颍川","role":"昔日白衣游侠","note":"郭嘉的急信中提到的徐元直，正是当年在长社结识的白衣徐福。","flags":["FLAG_T4_COURT_NEWS","FLAG_XUSHU_FREE"],
+     "memories":[
+       {"flag":"FLAG_T4_COURT_DECLINED","note":"法场一别，往后未能同行。城西农舍的长谈仍记得清楚。"},
+       {"flag":"FLAG_XUSHU_FREE","role":"剑阵双修 · 元直奇谋","note":"昔日白衣徐福折节求学，五年后脱困重逢。他如今愿用兵略与剑术，多护一方百姓。"}
+     ]},
+    {"actor":"taishi_ci","name":"太史慈（子义）","type":"东莱豪杰","window":"青州北海","role":"东莱弓手","note":"受北海相所托，有一份章表须送入洛阳。","flags":["FLAG_T4_ARCHER_MET","FLAG_T4_BEIHAI_ACCEPTED","FLAG_T4_TAISHICI_JOINED"],
+     "memories":[
+       {"flag":"FLAG_T4_COUP","note":"洛阳宫变，城门紧闭。与太史慈没能再一同启程。"},
+       {"flag":"FLAG_T4_TAISHICI_JOINED","window":"洛阳北郊","role":"后阵神射 · 百步穿杨","note":"敢携一纸文书奔赴洛阳，也敢背靠同伴，一箭穿破重围。"}
+     ]},
+    {"actor":"gao_shun_ally","name":"高顺","type":"并州宿将","window":"洛阳西凉营","role":"陷阵统领 · 铁甲步卒","note":"治军严明，劫掠百姓的骄兵被他当场斩落马下。","flags":["FLAG_T5_GAOSHUN_MET"],
+     "memories":[
+       {"flag":"FLAG_T6_GAOSHUN_MERCY","note":"阳人再会，高顺拄刀护着伤卒，受援后郑重立诺。"},
+       {"flag":"FLAG_GAOSHUN_BOND","note":"朱雀门前，昔日对手率部回身，与游侠并肩护城。"}
+     ]},
+    {"actor":"t6_ganning","name":"甘宁（兴霸）","type":"锦帆少年","window":"函谷关","role":"银铃 · 双刀","note":"酒肆里先闻铃声，才瞧见一个腰悬双刀的少年。自言从巴蜀来，爱找高手过招。","flags":["FLAG_T6_GANNING_MET","FLAG_T6_GANNING_BOND"],
+     "memories":[{"flag":"FLAG_T6_GANNING_BOND","note":"试过一番刀剑，他把蜀锦银铃坠和巴蜀信物留给众人。"}]},
+    {"actor":"t7_jiaxu_tea","name":"贾诩（文和）","type":"西凉谋士","window":"长安茶楼","role":"洞见人心 · 审时度势","note":"一盏清茶，几句闲话。他却将目光投向了那些不知何去何从的凉州军士。","flags":["FLAG_T7_JIAXU_HEARD"]},
+    {"actor":"gu_chenzhou","name":"顾沉舟","type":"授业恩师","window":"郿坞重逢","role":"孤鸿一脉 · 燕赵剑宗","note":"多年音讯断绝，终在郿坞师徒重逢。","flags":["FLAG_T7_MASTER_RESCUED"],
+     "memories":[
+       {"flag":"FLAG_T7_MASTER_AID","type":"应约助阵","note":"应允在朱雀门下与弟子同阵，暂代出阵末席。"},
+       {"flag":"FLAG_CHANGAN_SAVED","type":"授业恩师","note":"朱雀门前，师徒护下城中百姓。"}
+     ]},
+    {"actor":"t7_wenji","name":"蔡文姬","type":"蔡氏之女","window":"洛阳鸿都门","role":"焦尾琴 · 护亲","note":"车马疾驰时，抱琴的小姑娘先伸手护住了父亲。","flags":["FLAG_T4_CAI_MET","FLAG_T7_AID_CAI","FLAG_T7_CAI_DECLINED"],
+     "memories":[
+       {"flag":"FLAG_T7_AID_CAI","window":"长安朱雀坊","note":"当年抱琴的小姑娘来到长安客栈。这一次，父亲的安危又系在她心上。"},
+       {"flag":"FLAG_T7_CAI_DECLINED","window":"长安朱雀坊","note":"匆匆重逢，未能应下她的托付。三年前鸿都门的琴声还在耳边。"},
+       {"flag":"FLAG_CAIYONG_SAVED","window":"长安西门","note":"出城那天，她扶着父亲上路，手中的琴始终没有放下。"}
+     ]}
+  ]
+}

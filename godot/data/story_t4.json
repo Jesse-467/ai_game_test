@@ -1,0 +1,52 @@
+{
+  "STORY_POINTS": {
+    "luoyang": [
+      {"id":"t4_supplier","name":"西市货郎","title":"洛阳街市","x":28,"y":51,"badge":"补给","skin":"inn_merchant"},
+      {"id":"t4_wang_yue","name":"王越","title":"燕赵剑师","x":42,"y":45,"badge":"拜师","skin":"daoist_wanderer"},
+      {"id":"t4_shi_a","name":"史阿","title":"王越亲传弟子","x":49,"y":44,"badge":"论剑","skin":"shi_a_perm"},
+      {"id":"t4_blood_cloud","name":"墙角血痕","title":"朱雀市西巷","x":30,"y":38,"badge":"查看","skin":"t1_rag","isProp":true},
+      {"id":"t4_charm","name":"残破符纸","title":"暗巷岔口","x":22,"y":33,"badge":"查验","skin":"t0_ash","isProp":true},
+      {"id":"t4_xiao_qi","name":"负伤的女子","title":"暗巷尽头","x":14,"y":26,"badge":"相救","skin":"xiao_qi"},
+      {"id":"t4_cai_yong","name":"蔡邕","title":"校订石经的大儒","x":47,"y":37,"badge":"相护","skin":"t1_injured_elder"},
+      {"id":"t4_stela_gallery","name":"石经长廊","title":"鸿都门学","x":56,"y":36,"badge":"护送","skin":"t1_spear_page","isProp":true},
+      {"id":"t4_guihua_wine","name":"御酿桂花酒","title":"太学酒肆","x":60,"y":42,"badge":"饮食","skin":"t0_hot_tea","isProp":true},
+      {"id":"t4_hejin_guest","name":"何府门客","title":"太学酒肆","x":58,"y":43,"badge":"打听","skin":"s_1"},
+      {"id":"t4_gongshu","name":"公输戾","title":"黑市机巧摊","x":18,"y":48,"badge":"机巧","skin":"innkeeper"},
+      {"id":"t4_letter","name":"急脚使者","title":"书院来信","x":48,"y":39,"badge":"急信","skin":"report_scout"},
+      {"id":"t4_clinic_door","name":"虚掩的后门","title":"太医署旧药坊","x":73,"y":43,"badge":"察看","skin":"t1_wax_note","isProp":true,"hidden":true},
+      {"id":"t4_physician","name":"老医官","title":"鸿都门后巷","x":68,"y":46,"badge":"","skin":"innkeeper","hidden":true},
+      {"id":"t4_clinic_thief","name":"蒙面影首","title":"药坊后院","x":80,"y":45,"badge":"","skin":"escort_guard_1","hidden":true},
+      {"id":"t4_blind","name":"盲眼琴师","title":"易水故剑亭","x":17,"y":10,"badge":"","skin":"t1_injured_elder","hidden":true},
+      {"id":"t4_post","name":"公车门文书","title":"城外驿司","x":30,"y":20,"badge":"截取","skin":"t0_blood_scroll","isProp":true},
+      {"id":"t4_mask","name":"萧七","title":"传舍后廊","x":25,"y":17,"badge":"易容","skin":"xiao_qi"},
+      {"id":"t4_wood","name":"刺史护卫","title":"北郊松林","x":39,"y":12,"badge":"突围","skin":"escort_guard_2"},
+      {"id":"t4_palace","name":"宫城守卒","title":"嘉德殿外","x":49,"y":27,"badge":"问讯","skin":"eunuch_guard"},
+      {"id":"t4_hq","name":"暗纹石门","title":"朱雀门旧井","x":61,"y":30,"badge":"查看","skin":"t1_wax_note","isProp":true},
+      {"id":"t4_gear","name":"连动齿轮","title":"东翼铜闸室","x":84,"y":21,"badge":"查看","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t4_pool","name":"炼药池","title":"西翼石室","x":63,"y":15,"badge":"查验","skin":"t1_fire_pot","isProp":true,"hidden":true},
+      {"id":"t4_brick","name":"残砖","title":"南壁影阁","x":73,"y":29,"badge":"细察","skin":"t1_atie","isProp":true,"hidden":true},
+      {"id":"t4_vault","name":"铜锁暗匣","title":"影阁密库","x":82,"y":31,"badge":"翻查","skin":"t1_spear_page","isProp":true,"hidden":true},
+      {"id":"t4_bronze_gate","name":"青铜大门","title":"墨玉大殿","x":74,"y":17,"badge":"推门","skin":"t1_wax_note","isProp":true},
+      {"id":"t4_pei","name":"裴无咎","title":"玄衣暗司总阁主","x":74,"y":10,"badge":"迎战","skin":"t1_priest"},
+      {"id":"t4_egress","name":"石阶尽头","title":"朱雀门外","x":59,"y":32,"badge":"离开","skin":"t1_lamp","isProp":true}
+    ],
+    "yingchuan_court": [
+      {"id":"t4_court_watch","name":"郭嘉","title":"书院故友","x":47,"y":54,"badge":"商议","skin":"daoist_wanderer"},
+      {"id":"t4_prison_view","name":"铁枷囚笼","title":"法场后侧","x":52,"y":27,"badge":"探望","skin":"t1_wax_note","isProp":true,"hidden":true},
+      {"id":"t4_intercede","name":"郡府长史","title":"郡守府前","x":30,"y":42,"badge":"拜访","skin":"t1_liubei","hidden":true},
+      {"id":"t4_court_tea","name":"茶桶","title":"监斩官茶寮","x":64,"y":42,"badge":"饮食","skin":"t1_water_vat","isProp":true,"hidden":true},
+      {"id":"t4_bolt_w","name":"西台铜扣","title":"高台下","x":37,"y":31,"badge":"观察","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t4_bolt_e","name":"东台铜扣","title":"高台下","x":57,"y":31,"badge":"观察","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t4_bolt_n","name":"后台铜扣","title":"高台下","x":47,"y":24,"badge":"观察","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t4_bolt_s","name":"台前铜扣","title":"高台下","x":47,"y":37,"badge":"观察","skin":"t1_wrench","isProp":true,"hidden":true},
+      {"id":"t4_armor","name":"旧暗格","title":"捕快房内","x":72,"y":24,"badge":"翻查","skin":"t1_hidden_bag","isProp":true,"hidden":true},
+      {"id":"t4_execution","name":"监斩官","title":"菜市口高台","x":47,"y":30,"badge":"法场","skin":"t4_executioner"},
+      {"id":"t4_chain","name":"徐庶","title":"青衫故友 · 字元直","x":50,"y":28,"badge":"解缚","skin":"xu_shu"}
+    ],
+    "beihai": [
+      {"id":"t4_taishi","name":"太史慈","title":"东莱游侠 · 字子义","x":48,"y":44,"badge":"会面","skin":"taishi_ci"},
+      {"id":"t4_petition","name":"北海章表","title":"郡署案前","x":59,"y":26,"badge":"查看","skin":"t0_blood_scroll","isProp":true},
+      {"id":"t4_desk","name":"北海书吏","title":"驿道口","x":38,"y":33,"badge":"接洽","skin":"t1_liubei"}
+    ]
+  }
+}
