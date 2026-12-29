@@ -8,6 +8,7 @@ const ESCORT := "FLAG_T4_CAI_ESCORT"
 const GALLERY := "FLAG_T4_CAI_GALLERY"
 const CAI := "FLAG_T4_CAI_MET"
 const RIVAL := "FLAG_T4_MOHENG_AWAKENED"
+const RIVAL_MET := "t4_rival_seen"
 const URGENT := "FLAG_T4_COURT_NEWS"
 
 
@@ -47,7 +48,7 @@ func _school() -> void:
 func _trained() -> void:
 	if not has("FLAG_T4_FIVE_YEARS"):
 		training("long_training")
-	complete("FLAG_T4_FIVE_YEARS", "五年磨剑，重入帝都。")
+	complete("FLAG_T4_FIVE_YEARS", "五年磨剑，同伴们的根基、兵器与奇艺皆有精进。")
 
 
 func _introduction() -> Dictionary:
@@ -60,7 +61,7 @@ func _introduction() -> Dictionary:
 func _taught() -> void:
 	if has("FLAG_LUZHI_CLEARED"):
 		mark("CLUE_T4_SECRET_SEAL")
-	complete(MASTER, "王越点拨，奇经第三重已通。")
+	complete(MASTER, "得王越点拨，可在经脉中修习第三重。")
 
 
 func _meet_wang() -> void:
@@ -96,7 +97,7 @@ func _alley() -> void:
 	point("t4_charm", "CLUE_T4_MARK_ONE", "CLUE_T4_MARK_TWO", discover.bind("CLUE_T4_MARK_TWO", "苏清漪　符角染过毒，血迹往石巷深处去了。"))
 	sites.notice("t4_blood_cloud", "史阿　慢着，看墙角。")
 	sites.notice("t4_charm", "苏清漪　地上有张符纸，别用手碰。")
-	point("t4_xiao_qi", "CLUE_T4_MARK_TWO", XIAO, "t4_alley", 4.0)
+	point("t4_xiao_qi", "CLUE_T4_MARK_TWO", XIAO, _reach_alley, 4.0)
 	say("t4_alley", "T4_S01", [
 		["xiao_qi", "肩头渗血·双匕横拦", "阁主好大的排场，我叛出暗司不过半月，就派了四个金印影杀来送我上路？"],
 		["t4_hunter", "森然拔刃", "[SHAKE:L]知道顾沉舟关押地点的叛徒，必须死！"],
@@ -115,6 +116,11 @@ func _alley() -> void:
 		["su_qingyi", "掩嘴轻笑", "史阿师兄，你刚才明明为了替师弟挡箭，自己袖口都被划破了呢。"],
 		["shi_a_perm", "背过身去", "……闭嘴，那是风吹的。"],
 	], _join)
+
+
+func _reach_alley() -> void:
+	# 散敌与结伴分开落笔。若胜后尚未敷药，只接回伤者这一段。
+	go("t4_bandage" if has("FLAG_T4_SHADOWS_DOWN") else "t4_alley")
 
 
 func _join() -> void:
@@ -158,11 +164,14 @@ func _score() -> void:
 
 func _rival() -> void:
 	point("t4_gongshu", SHI, RIVAL, "t4_rival", 3.5)
+	var met := remember.bind(RIVAL_MET, 1)
 	say("t4_rival", "T4_S02", [
 		["mo_heng", "一把攥住摊前的机括", "[EMOTE:💢]逆棘轮、黄蜜蜡……公输戾！北宗长老死在你手里，{accusation}"],
 		["t4_gongshu", "翻掌扣动机簧", "机关能杀人，谁肯出价便替谁做。师弟，这么多年，你还是舍不下那两个字？"],
 		["mo_heng", "玄盾一振", "[SHAKE:H][FLASH:GOLD]墨者非攻，造械为护民！这两个字，老子一辈子也舍不下！", "SFX_HEAVY_STOMP"],
-	], fight("t4_mojia_rival", RIVAL, "t4_feigong", {"retry": "t4_gongshu"}), {"encounter": "t4_mojia_rival"}, _accusation)
+	], fight("t4_mojia_rival", RIVAL, "t4_feigong", {
+		"retry": "t4_gongshu", "on_loss": met, "on_withdraw": met,
+	}), {"encounter": "t4_mojia_rival"}, _accusation)
 	say("t4_feigong", "T4_S02", [
 		["mo_heng", "拆下南宗铜轴·抚过盾面", "这副机括也能改成护人的东西。往后有老子站在这儿，谁也别想越过这面盾！"],
 	], _dome)
@@ -189,6 +198,8 @@ func guide() -> Array:
 	if not has("CLUE_T4_MARK_TWO"):
 		return ["t4_charm", "循墙角血痕深入暗巷"]
 	if not has(XIAO):
+		if has("FLAG_T4_SHADOWS_DOWN"):
+			return ["t4_xiao_qi", "回暗巷尽头，替负伤的女子敷药"]
 		return ["t4_xiao_qi", "循着血迹，赶往西市背巷尽头"]
 	if not has(CAI):
 		if has(ESCORT):
@@ -200,5 +211,6 @@ func guide() -> Array:
 
 
 func pending_matters(list: PackedStringArray) -> void:
-	if not has(RIVAL):
-		list.append("洛阳西市见闻")
+	# 机巧摊是走近遭遇，不在舆图的手动交互名册里。
+	if not has(RIVAL) and number(RIVAL_MET) > 0:
+		list.append("洛阳西市机巧摊")

@@ -3,6 +3,7 @@ extends RefCounted
 
 const Flow = preload("res://story/story_flow.gd")
 const Siege = preload("res://story/siege.gd")
+const Inn = preload("res://story/inn.gd")
 const Thresholds = preload("res://core/thresholds.gd")
 const COURTYARDS := {
 	"yantai_academy": ["academy_tutor", "academy_books"],
@@ -162,8 +163,13 @@ func badge(id: String, fallback: String) -> String:
 				return "启程"
 			return "读信" if _flow.state.t0Stage == 0 else "同行"
 		"innkeeper":
-			if _flow.state.currentSeason == "T0" and _has("FLAG_T0_HORSE_SEARCH") and not _has("FLAG_T0_HORSE_RETURNED"):
+			if _flow.state.currentSeason == "T0" and _flow.state.t0Stage >= 3 and not _has("FLAG_T0_HORSE_RETURNED"):
+				if not _has("FLAG_T0_HORSE_SEARCH"):
+					return "委托"
 				return "交还" if _has("FLAG_T0_HORSE_FOUND") else "寻马"
+		"chest_sword":
+			if Inn.latch_step(_flow.state) > 0:
+				return "续解"
 		"daoist_wanderer":
 			return "高人" if _has("FLAG_T0_WON_DAOIST_DUEL") else "奇遇"
 		"t1_injured_elder":

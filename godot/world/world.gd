@@ -35,6 +35,8 @@ var exploration := Exploration.new()
 var actions := Interactions.new()
 var doors := Doorways.new()
 var hero := Traveler.new()
+## 宿主可补充一个已处理死区的模拟方向。地区不持有手柄设备或用户偏好。
+var movement_input: Callable
 var _stage3d := WorldStage3D.new()
 var camera: CameraRig3D
 var labels := Labels.new()
@@ -48,6 +50,8 @@ var paused := true:
 		labels.visible = not value
 		if value:
 			hero.stop()
+			actions.hovered = {}
+			mouse_default_cursor_shape = CURSOR_ARROW
 
 var _ground: Location
 var _viewport: SubViewport
@@ -200,6 +204,7 @@ func refresh() -> void:
 	labels.invalidate()
 	exploration.observe(hero.position, actions.points)
 	watch.refresh(_state, district)
+	actions.scan(hero.position, _life.town.people)
 	_stage3d.sync(actions.points, _time, watch.wind)
 	_weather.gust = watch.wind
 	_weather.changshe_fires = 0
@@ -217,6 +222,7 @@ func relocate(tile: Vector2i) -> void:
 	hero.arrive(_state.playerPos, navigation)
 	camera.snap(hero.position, size)
 	_last_cell = Vector2i(-1, -1)
+	actions.scan(hero.position, _life.town.people)
 	_update_surroundings()
 
 
@@ -233,10 +239,14 @@ func _process(delta: float) -> void:
 func _explore(delta: float) -> void:
 	_life.tick(delta, hero.position, camera.area())
 	var axes := Traveler.input_axes()
+	if axes.is_zero_approx() and movement_input.is_valid():
+		axes = movement_input.call()
 	hero.tick(delta, axes, _story.allows_step)
 	if hero.contained and _time - _denied >= 7.5:
-		labels.say(_story.deny_reason())
-		_denied = _time
+		var reason: String = _story.deny_reason()
+		if not reason.is_empty():
+			labels.say(reason)
+			_denied = _time
 	var cell := Grid.cell(hero.position)
 	if cell != _last_cell:
 		_stage3d.actors.search_area = _story.search_area()
@@ -257,18 +267,31 @@ func _explore(delta: float) -> void:
 	if not threshold.is_empty():
 		_dispatch(threshold)
 		return
-	var pointer := get_local_mouse_position()
-	actions.update(hero.position, pointer, _life.town.people, labels.hit(pointer))
-	var over := not actions.hovered.is_empty()
-	mouse_default_cursor_shape = CURSOR_POINTING_HAND if over else CURSOR_ARROW
+	actions.scan(hero.position, _life.town.people)
 
 
 func _present(delta: float) -> void:
 	camera.track(hero.position, delta)
 	_stage3d.actors.direction_hidden = direction_hidden
-	_stage3d.advance(delta, _time, hero, actions.points, _life, watch)
+	_stage3d.advance(delta, _time, hero, actions.points, _life, watch, {} if paused else actions.nearest)
 	_weather.cover(district.rooms, camera)
+	if not paused:
+		_update_pointer()
 	labels.advance(0.0 if paused else delta)
+
+
+## 使用已完成本帧跟随与缩放的镜头。悬停在 HUD 上时不点亮它背后的物件。
+func _update_pointer() -> void:
+	if get_viewport().gui_get_hovered_control() != self:
+		actions.hovered = {}
+	else:
+		actions.hovered = _pick(get_local_mouse_position())
+	mouse_default_cursor_shape = CURSOR_ARROW if actions.hovered.is_empty() else CURSOR_POINTING_HAND
+
+
+func _pick(at: Vector2) -> Dictionary:
+	var label := labels.hit(at)
+	return actions.hit(_stage3d.pointer(at), _life.town.people) if label.is_empty() else label
 
 
 func _update_surroundings() -> void:
@@ -296,11 +319,19 @@ func _gui_input(event: InputEvent) -> void:
 		MOUSE_BUTTON_WHEEL_UP: camera.scroll(1)
 		MOUSE_BUTTON_WHEEL_DOWN: camera.scroll(-1)
 		MOUSE_BUTTON_LEFT:
-			var actor := labels.hit(event.position)
-			if actor.is_empty():
-				actor = actions.hit(event.position, _life.town.people)
+			var actor := _pick(event.position)
 			if not actor.is_empty():
 				_dispatch(actor)
+
+
+func reset_zoom() -> void:
+	if not paused:
+		camera.user_zoom = CameraRig3D.DEFAULT_ZOOM
+
+
+func cycle_nearby() -> void:
+	if not paused:
+		actions.cycle()
 
 
 func interact_nearby() -> void:

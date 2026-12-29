@@ -4,6 +4,7 @@ extends RefCounted
 ## 原画按 3×3 打包，导入后以独立可重复材质采样，防止邻格串色。
 const BANKS := preload("res://world/view3d/shaders/ground_edges.gdshader")
 const CREEK := preload("res://world/view3d/shaders/creek.gdshader")
+const PATROL := preload("res://world/view3d/shaders/patrol.gdshader")
 const SWATCH := {
 	"grass": 0, "path": 1, "stone": 2, "earth": 3, "snow": 4, "board": 5,
 	"brick_wall": 6, "stone_wall": 6, "wood_dark": 7, "wood_warm": 5, "roof_tile": 8
@@ -115,14 +116,8 @@ func _build_material(key: String) -> Material:
 	if key == "water":
 		return _water_material()
 	if key == "patrol_cone":
-		var cone := StandardMaterial3D.new()
-		cone.albedo_color = Color(1.0, 0.78, 0.28, 0.34)
-		cone.emission_enabled = true
-		cone.emission = Color(1.0, 0.68, 0.18)
-		cone.emission_energy_multiplier = 0.55
-		cone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		cone.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		cone.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var cone := ShaderMaterial.new()
+		cone.shader = PATROL
 		return cone
 	if key in ["go_wood", "go_white", "go_black"]:
 		var go := StandardMaterial3D.new()
@@ -151,13 +146,13 @@ func _build_material(key: String) -> Material:
 		sd.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		sd.no_depth_test = false
 		return sd
-	if key == "hero_ring":
+	if key in ["hero_ring", "shelter_ring"]:
 		var ring := StandardMaterial3D.new()
-		ring.albedo_texture = texture("hero_ring")
+		ring.albedo_texture = texture(key)
 		ring.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		ring.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ring.emission_enabled = true
-		ring.emission = Color("99ffe8")
+		ring.emission = Color("84ca51") if key == "shelter_ring" else Color("99ffe8")
 		ring.emission_energy_multiplier = 0.9
 		return ring
 
@@ -244,7 +239,7 @@ func _water_material() -> ShaderMaterial:
 
 
 func _build_texture(key: String) -> ImageTexture:
-	var size := 32
+	var size := 64 if key == "shelter_ring" else 32
 	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("hd2d_tex_" + key)
@@ -267,6 +262,8 @@ func _build_texture(key: String) -> ImageTexture:
 					var band := 1.0 - absf(d - 0.78) / 0.12
 					var a := clampf(band * 0.75, 0.0, 0.85)
 					img.set_pixel(x, y, Color(0.65, 1.0, 0.91, a))
+		"shelter_ring":
+			_leaf_ring(img)
 		"bamboo":
 			_plank_fill(img, rng, Color("58764d"), Color("90a765"), Color("324936"))
 		"leaf":
@@ -302,6 +299,25 @@ func _build_texture(key: String) -> ImageTexture:
 
 	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
+
+
+## 六枚相扣的弧叶与日常整圈轮廓有别。即使不辨颜色，也能按缺口识别伏草。
+static func _leaf_ring(img: Image) -> void:
+	var center := img.get_width() * 0.5
+	var sector := TAU / 6.0
+	for y in img.get_height():
+		for x in img.get_width():
+			var point := (Vector2(x + 0.5, y + 0.5) / center) - Vector2.ONE
+			var along := fposmod(point.angle(), sector) * 2.0 / sector - 1.0
+			var width := 0.13 * (1.0 - along * along) - 0.018
+			var vein := point.length() - (0.81 + along * 0.075)
+			if absf(vein) >= width:
+				continue
+			var color := Color("e9ffb9") if absf(vein) < 0.022 else Color("49d990")
+			if vein < -0.035:
+				color = Color("269e74")
+			color.a = smoothstep(0.0, 0.03, width - absf(vein))
+			img.set_pixel(x, y, color)
 
 
 static func _noise_fill(img: Image, rng: RandomNumberGenerator, mid: Color, hi: Color, lo: Color) -> void:

@@ -2,45 +2,43 @@ extends MarginContainer
 ## 候选顺序由剧情传入。只展示卡名、出处和已取得的记录，不读答案与未发现的线索。
 ## 同一问需要补充举证时也会重新 present，不沿用上一次的选中项。
 const Ink = preload("res://ui/ink.gd")
-const Frame = preload("res://ui/ornament.gd")
+const Notes = preload("res://ui/evidence_notes.gd")
 const DEDUCTION_SCENE = preload("res://ui/scenes/DeductionPanel.tscn")
 const CARD_SCENE = preload("res://ui/scenes/EvidenceCard.tscn")
 const ROUNDS := {"CLAIM_1": "第一问", "CLAIM_2": "第二问", "CLAIM_3": "第三问"}
-const PREVIEW := "先择一件证物，核对来历与所见，再出示。"
-const SWITCH := "T4_SWITCH"
-const SELECT_PETITION := "先选一份章表，核对署名和内容，再换上。"
 
 signal submitted(index: int, revision: int)
 signal clicked
+signal history_requested
 
 var _art
 var _cards: Array = []
 var _selected := -1
+var _reference := -1
+var _hovered := -1
 var _buttons: Array[Button] = []
 var _view: PanelContainer
 var _scroll: ScrollContainer
 var _cards_row: GridContainer
-var _description: Label
-var _title: Label
-var _portrait: TextureRect
-var _submit: Button
+var _notes: Notes
 var _revision := -1
 var _submitting := false
 var _generation := 0
-var _switching := false
+var _gamepad := false
 
 
 func present(art, cards: Array, revision: int, part: String, step: Dictionary = {}) -> void:
 	close()
 	_revision = revision
-	_switching = part == SWITCH
 	_art = art
 	_cards = cards.duplicate()
 	_view = DEDUCTION_SCENE.instantiate()
 	mouse_filter = MOUSE_FILTER_STOP
 	add_child(_view)
-	_view.add_theme_stylebox_override("panel", Ink.box(Color("10232bf9"), Ink.GOLD, 1, 12))
-	Frame.attach(_view)
+	_view.add_theme_stylebox_override("panel", Ink.box(Color("0c1b23e5"), Ink.GOLD, 1, 18))
+	_notes = Notes.new(_view, part, _cards.size())
+	_notes.submit.pressed.connect(_send.bind(_revision, _generation))
+	_notes.compare.pressed.connect(_compare.bind(_generation))
 	_header(part)
 	_statement(step)
 	_scroll = _view.get_node("%CardsScroll")
@@ -48,30 +46,40 @@ func present(art, cards: Array, revision: int, part: String, step: Dictionary = 
 	_cards_row = _view.get_node("%CardsRow")
 	# 单行证物袋，候选变多时只增加卷宽，保留证言和确认键的高度。
 	_cards_row.columns = maxi(1, _cards.size())
-	_description = _view.get_node("%DescLabel")
-	_description.add_theme_color_override("font_color", Ink.TEXT)
-	_title = _view.get_node("%SelectedLabel")
-	_title.add_theme_color_override("font_color", Ink.JADE)
-	_portrait = _view.get_node("%DetailIcon")
-	_submit = _view.get_node("%SubmitButton")
-	if _switching:
-		_submit.text = "换上章表    回车"
-	Ink.style_button(_submit, true)
-	_submit.pressed.connect(_send.bind(_revision, _generation))
 	for i in _cards.size():
 		_add_card(i)
-	_clear_preview()
+	_refresh()
 	show()
 
 
 func key_hint() -> String:
-	if _switching:
-		return "方向键、Tab 或数字键选章    ·    E / 空格 / 回车换上    ·    Esc 取消选中"
-	return "方向键、Tab 或数字键选证    ·    E / 空格 / 回车出示    ·    Esc 取消选中"
+	var selection := "方向键 / LB / RB 选择" if _gamepad else "方向键 / Tab / 数字键选择"
+	var pin := ""
+	if _cards.size() > 1:
+		pin = "    ·    %s 比照" % ("X" if _gamepad else "F")
+	var accept := "A" if _gamepad else "E / 空格 / 回车"
+	var cancel := "B" if _gamepad else "Esc"
+	return "%s%s    ·    %s %s    ·    %s 撤选" % [selection, pin, accept, submission_title(), cancel]
+
+
+func set_gamepad(enabled: bool) -> void:
+	if enabled == _gamepad:
+		return
+	_gamepad = enabled
+	if _view == null:
+		return
+	_notes.set_gamepad(enabled)
+	_view.get_node("%KeyHint").text = key_hint()
+	for i in _buttons.size():
+		_card_tag(i)
 
 
 func _header(part: String) -> void:
+	var recall: Button = _view.get_node("%Recall")
+	recall.icon = _art.icon_for("records")
+	recall.pressed.connect(_request_history.bind(_generation))
 	var title: Label = _view.get_node("%TitleLabel")
+	title.text = _notes.words.title
 	title.add_theme_font_override("font", Ink.heading())
 	title.add_theme_color_override("font_color", Ink.GOLD)
 	var question: Label = _view.get_node("%RoundLabel")
@@ -80,14 +88,19 @@ func _header(part: String) -> void:
 	question.add_theme_color_override("font_color", Ink.JADE)
 	var help: Label = _view.get_node("%SubtitleLabel")
 	help.add_theme_color_override("font_color", Ink.MUTED)
-	if _switching:
-		title.text = "公车门 · 调包章表"
-		help.text = "左右翻阅章表，选定后再换上"
-	elif _cards.size() > 4:
-		help.text = "滚轮或方向键翻阅，选定后再出示"
+	help.text = _notes.words.help
 	var hint: Label = _view.get_node("%KeyHint")
 	hint.text = key_hint()
 	hint.add_theme_color_override("font_color", Ink.GOLD)
+
+
+func _request_history(generation: int) -> void:
+	if generation == _generation and _ready_for(_revision):
+		history_requested.emit()
+
+
+func submission_title() -> String:
+	return _notes.words.verb
 
 
 ## 只复述刚揭完的本拍。台前化名与官衔已由台本决定，无需查询角色原型。
@@ -101,7 +114,7 @@ func _statement(step: Dictionary) -> void:
 	portrait.texture = _art.icon_for("records") if narrative else _art.portrait(step)
 	portrait.visible = portrait.texture != null
 	var tag: Label = _view.get_node("%ClaimTag")
-	tag.text = "选章" if _switching else "证言"
+	tag.text = _notes.words.claim
 	tag.add_theme_color_override("font_color", Ink.JADE)
 	var speaker: Label = _view.get_node("%Claimant")
 	speaker.text = "江湖记事" if narrative else step.get("name", "")
@@ -148,25 +161,65 @@ func _add_card(index: int) -> void:
 	_buttons.append(button)
 	var title: Label = button.get_node("%CardName")
 	var source: Label = button.get_node("%Source")
-	title.text = "%d　%s" % [index + 1, card.label]
+	title.text = card.label
 	source.text = card.get("source", "")
 	source.visible = not source.text.is_empty()
-	button.tooltip_text = _caption(card)
 	button.get_node("%Symbol").texture = _picture(card)
-	_mark(index, false)
+	button.mouse_entered.connect(_peek.bind(index, true, _generation))
+	button.mouse_exited.connect(_peek.bind(index, false, _generation))
 	button.pressed.connect(_point.bind(index, _revision, _generation))
 
 
-static func _caption(card: Dictionary) -> String:
-	var source: String = card.get("source", "")
-	return card.label if source.is_empty() else "%s　·　%s" % [card.label, source]
+## 悬停只翻看未选中的物件。已有明确选择时，不让鼠标经过另一张卡就更换呈交对象。
+func _peek(index: int, entered: bool, generation: int) -> void:
+	if generation != _generation or not _ready_for(_revision) or _selected >= 0:
+		return
+	if not entered and index != _hovered:
+		return
+	_hovered = index if entered and index != _reference else -1
+	_read(_hovered)
 
 
-func _mark(index: int, chosen: bool) -> void:
+func _read(index: int) -> void:
+	if index < 0:
+		_notes.read({}, null, false)
+	else:
+		_notes.read(_cards[index], _buttons[index].get_node("%Symbol").texture, index == _selected)
+
+
+func _card_tag(index: int) -> void:
+	var tag: Label = _buttons[index].get_node("%NumberTag")
+	var number := str(index + 1)
+	if index == _reference:
+		tag.text = "比照" if _gamepad else number + "  比照"
+		tag.add_theme_color_override("font_color", Ink.BLUE)
+	elif index == _selected:
+		tag.text = "选中" if _gamepad else number + "  选中"
+		tag.add_theme_color_override("font_color", Ink.JADE)
+	else:
+		tag.text = number
+		tag.add_theme_color_override("font_color", Ink.MUTED)
+
+
+func _mark(index: int) -> void:
 	var button := _buttons[index]
+	var chosen := index == _selected
 	Ink.style_button(button, chosen)
-	button.get_node("%CardName").add_theme_color_override("font_color", Ink.TEXT if chosen else Ink.GOLD)
+	var tint := Ink.TEXT if chosen else Ink.GOLD
+	if index == _reference:
+		tint = Ink.BLUE
+		button.add_theme_stylebox_override("normal", Ink.box(Color("213f519c"), Ink.BLUE, 1, 14, 4))
+	button.get_node("%CardName").add_theme_color_override("font_color", tint)
 	button.get_node("%Source").add_theme_color_override("font_color", Ink.JADE if chosen else Ink.MUTED)
+	_card_tag(index)
+
+
+func _refresh() -> void:
+	_hovered = -1
+	for i in _buttons.size():
+		_mark(i)
+	_notes.show_reference(_cards[_reference] if _reference >= 0 else {}, _gamepad)
+	_read(_selected)
 
 
 func _point(index: int, revision: int, generation: int) -> void:
@@ -180,31 +233,57 @@ func _send(revision: int, generation: int) -> void:
 
 
 func _ready_for(revision: int) -> bool:
-	return is_visible_in_tree() and not _submitting and _view != null and revision == _revision
+	return is_visible_in_tree() and can_process() and not _submitting and _view != null and revision == _revision
 
 
 func move_focus(change: int) -> void:
 	if not _ready_for(_revision) or _cards.is_empty():
 		return
 	var start := 0 if change > 0 else _cards.size() - 1
-	select(start if _selected < 0 else posmod(_selected + change, _cards.size()), _revision)
+	var index := start if _selected < 0 else posmod(_selected + change, _cards.size())
+	if index == _reference:
+		index = posmod(index + change, _cards.size())
+	select(index, _revision)
 
 
-func _clear_preview() -> void:
-	_selected = -1
-	_submit.disabled = true
-	_submit.mouse_default_cursor_shape = CURSOR_ARROW
-	_title.hide()
-	_portrait.hide()
-	_portrait.texture = null
-	_description.text = SELECT_PETITION if _switching else PREVIEW
+func edge(last: bool) -> void:
+	var index := _cards.size() - 1 if last else 0
+	if index == _reference:
+		index += -1 if last else 1
+	select(index, _revision)
+
+
+func _compare(generation: int) -> void:
+	if generation == _generation:
+		toggle_compare()
+
+
+func toggle_compare() -> void:
+	if not _ready_for(_revision) or _cards.size() < 2:
+		return
+	if _reference >= 0:
+		_reference = -1
+	elif _selected >= 0:
+		_reference = _selected
+		_selected = -1
+	else:
+		_read(-1)
+		_notes.prompt()
+		return
+	_refresh()
+	clicked.emit()
 
 
 func unselect() -> void:
-	if not _ready_for(_revision) or _selected < 0:
+	if not _ready_for(_revision):
 		return
-	_mark(_selected, false)
-	_clear_preview()
+	if _selected >= 0:
+		_selected = -1
+	elif _reference >= 0:
+		_reference = -1
+	else:
+		return
+	_refresh()
 	clicked.emit()
 
 
@@ -213,18 +292,10 @@ func select(index: int, revision: int) -> void:
 		return
 	if index == _selected:
 		return
-	if _selected >= 0:
-		_mark(_selected, false)
+	if index == _reference:
+		_reference = -1
 	_selected = index
-	_mark(index, true)
-	var card: Dictionary = _cards[index]
-	_title.text = _caption(card)
-	_title.show()
-	_portrait.texture = _buttons[index].get_node("%Symbol").texture
-	_portrait.visible = _portrait.texture != null
-	_description.text = card.get("desc", "")
-	_submit.disabled = false
-	_submit.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	_refresh()
 	_reveal_choice.call_deferred(index, _generation)
 	clicked.emit()
 
@@ -238,28 +309,26 @@ func confirm(revision: int) -> void:
 	if not _ready_for(revision):
 		return
 	if _selected < 0:
-		var item := "一份章表" if _switching else "一件证物"
-		_description.text = "请先用方向键、数字键或鼠标选中%s。" % item
+		_read(-1)
+		_notes.prompt()
 		return
 	# 下一段可能在信号发出时同步调用 close 和 present，此后不能再修改旧窗口。
 	_submitting = true
-	_submit.disabled = true
+	_notes.submit.disabled = true
 	submitted.emit(_selected, _revision)
 
 
 func close() -> void:
 	_generation += 1
 	_revision = -1
-	_switching = false
 	_selected = -1
+	_reference = -1
+	_hovered = -1
 	_submitting = false
 	hide()
 	_cards = []
 	_buttons.clear()
-	_submit = null
-	_description = null
-	_title = null
-	_portrait = null
+	_notes = null
 	_cards_row = null
 	_scroll = null
 	_view = null

@@ -8,6 +8,7 @@ const Gear = preload("res://menus/views/gear.gd")
 const Roster = preload("res://menus/views/roster.gd")
 const Lineup = preload("res://menus/domain/lineup.gd")
 const Benefits = preload("res://core/benefits.gd")
+const CharacterNotes = preload("res://menus/views/character_notes.gd")
 const PROFILE = preload("res://menus/scenes/Companion.tscn")
 const TABS := {
 	"lineup": "同行编队", "skills": "外功精进", "neigong": "内功心法",
@@ -19,19 +20,20 @@ const PAGES := {
 
 var _section
 var _profile: VBoxContainer
+var _notes := CharacterNotes.new()
 
 
 func build() -> void:
 	var hero: Dictionary = host.member(ui.hero_id)
 	var stats: Dictionary = host.stats(hero)
 	var order := Lineup.ids(state)
-	var caption := "同行 %d 人　·　出阵 %d 人" % [state.party.size(), order.size()]
-	frame("武学行囊", "武", caption, true)
+	frame("武学行囊", "武", "", true)
 	var options := TABS.duplicate()
 	options.merge({"chronicle": "山河志", "map": "行脚图"})
 	tabs(options, ui.training_tab)
 	_profile = PROFILE.instantiate()
 	side.add_child(_profile)
+	_notes.setup(ui)
 	_identity(hero, stats)
 	_party(order)
 	_summary(stats)
@@ -39,6 +41,16 @@ func build() -> void:
 	_section.setup(ui, sheet)
 	_section.build(hero, stats)
 	seal_page()
+
+
+func set_gamepad(enabled: bool) -> void:
+	super.set_gamepad(enabled)
+	var caption := "同行 %d 人　·　出阵 %d 人" % [state.party.size(), Lineup.ids(state).size()]
+	if state.party.size() > 1:
+		caption += "　·　X / Y 换人" if enabled else "　·　Q / E 换人"
+	write(sheet, "Subtitle", caption, Ink.MUTED)
+	if _section and _section.has_method("set_gamepad"):
+		_section.set_gamepad(enabled)
 
 
 func _identity(hero: Dictionary, stats: Dictionary) -> void:
@@ -58,6 +70,9 @@ func _identity(hero: Dictionary, stats: Dictionary) -> void:
 	var progress := "已生效" if active else "还差 %d" % maxi(0, int(perk.get("threshold", 0)) - points)
 	write(_profile, "Affinity", "%s　·　羁绊 %d　%s" % [perk.get("name", "同行"), points, progress], tint)
 	write(_profile, "Perk", perk.get("desc", ""), Ink.MUTED)
+	var origins: Button = _profile.get_node("%Origins")
+	action_button(origins, ui.review_action(_notes.present.bind(hero.id)))
+	origins.tooltip_text = "查看主修心法、羁绊、经脉和装备带来的实际变化。"
 
 
 func _party(order: Array[String]) -> void:

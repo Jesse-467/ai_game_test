@@ -10,6 +10,7 @@ const Effects = preload("res://battle/view/effects.gd")
 const Guide = preload("res://battle/view/guide.gd")
 const Result = preload("res://battle/view/result.gd")
 const Record = preload("res://battle/view/record.gd")
+const RetreatPrompt = preload("res://battle/view/retreat_prompt.gd")
 const ChargeCues = preload("res://battle/view/charge_cues.gd")
 const Banter = preload("res://battle/view/banter.gd")
 const Inspector = preload("res://battle/view/unit_inspection.gd")
@@ -30,6 +31,7 @@ const HAZARDS := {
 @onready var guide: Guide = $FormationGuide
 @onready var result: Result = $BattleResult
 @onready var record: Record = $BattleRecord
+@onready var prompt: RetreatPrompt = $RetreatPrompt
 var _banter: Banter
 var _host
 var _rules: Rules
@@ -46,23 +48,48 @@ func setup(host, battle_rules: Rules) -> void:
 		count = atmosphere.read_fires(_host.db.ENCOUNTERS.t2_boss_bocai.recon.flags, _host.state.worldFlags)
 	$Backdrop.texture = _host.battle_backdrop(id, count)
 	atmosphere.configure(_host.battle_key(id, count), _rules.encounter, _host.state.worldFlags)
-	for widget in [header, center, guide, record]:
+	for widget in [header, center, guide, record, prompt]:
 		widget.setup(_host, _rules)
 	board.setup(_host, _rules, effects)
+	board.forecast_changed.connect(center.show_forecast)
 	effects.setup(board, _host.heading_font)
 	action_bar.setup(_host, _rules, inspector, $Main/Board/StrokeBounds/Explanation/Slot)
 	action_bar.preview.connect(board.preview_skill)
+	action_bar.inspection_changed.connect(_on_inspection)
 
 
 func covered() -> bool:
-	return guide.visible or record.visible
+	return guide.visible or record.visible or prompt.visible
+
+
+func set_gamepad(enabled: bool) -> void:
+	if enabled:
+		release_pointer()
+	for part in [board, header, center, action_bar, inspector, guide, result, record, prompt]:
+		part.set_gamepad(enabled)
+
+
+func release_pointer() -> void:
+	board.release_pointer()
+	action_bar.release_pointer()
+	center.release_pointer()
+	header.release_pointer()
+
+
+func _on_inspection(unit: Dictionary) -> void:
+	var reading := not unit.is_empty()
+	board.reading(unit)
+	center.set_reading(reading)
+	header.set_reading(reading)
 
 
 func refresh(inspect: Dictionary, selection: Dictionary, speed: int) -> void:
+	var opening: Array = _rules.tactics.opening_order() if _rules.phase == "prep" else []
+	header.opening = opening
 	header.refresh(speed)
 	center.refresh()
 	var subject := inspect if _rules.phase == "prep" else _rules.active
-	board.refresh(subject, selection)
+	board.refresh(subject, selection, opening)
 	effects.place_speakers(_rules.units)
 	action_bar.refresh(subject)
 	if _rules.phase == "result" and not result.visible:
@@ -86,6 +113,7 @@ func _play(event: Dictionary, speed: int) -> void:
 	var actor := _rules.active
 	match event.kind:
 		"opening":
+			record.begin()
 			if not _rules.tactics.banners.is_empty():
 				var first := _rules.tactics.banners[0]
 				effects.announce(first.text, "red" if first.warning else "gold")
@@ -115,6 +143,7 @@ func _play(event: Dictionary, speed: int) -> void:
 			if not key.is_empty():
 				effects.reaction(key, _rules.field.by_id(event.target))
 		"impact":
+			record.count_impact(event)
 			effects.confirm_impact(event)
 			if event.absorbed > 0 and event.loss == 0:
 				effects.reaction("ward", _rules.field.by_id(event.target))

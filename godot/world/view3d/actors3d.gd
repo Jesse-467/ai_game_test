@@ -8,6 +8,7 @@ const Waiting = preload("res://art/witness_pose.gd")
 const Cordon = preload("res://world/view3d/search_cordon.gd")
 const PatrolView = preload("res://world/view3d/patrol_view.gd")
 const Trace = preload("res://world/view3d/ground_traces.gd")
+const PointerRay = preload("res://world/view3d/pointer_ray.gd")
 const MedicineCart = preload("res://world/view3d/medicine_cart.gd")
 const Grid = preload("res://world/grid.gd")
 const District = preload("res://world/district.gd")
@@ -42,6 +43,7 @@ var _departures: Array[Dictionary] = []
 var _hero_sprite: Sprite3D
 var _hero_ring: MeshInstance3D
 var _hero_shadow: MeshInstance3D
+var _sheltered := false
 
 var _pool: Array[Dictionary] = []
 var _pool_used := 0
@@ -179,7 +181,7 @@ func advance(view_rect: Rect2, time: float, points: Array[Dictionary], life: Lif
 			var frame := _art.motion.villager(person.resident, person.facing, person.stride, person.walking, gesture)
 			var h := Objects.height(person)
 			var hop := 0.021 * maxf(0.0, sin(person.stride * TAU * 2.0)) if person.walking else 0.0
-			_place_billboard(person.pos, frame, h, person.facing == Grid.Facing.WEST, hop, Color.WHITE, 0.955)
+			_place_billboard(person.pos, frame, h, person.facing == Grid.Facing.WEST, hop, Color.WHITE, 0.955, 0.5, person.id)
 
 	var towing := false
 	if life and life.escort:
@@ -249,7 +251,7 @@ func _show_prisoner(cull: Rect2, time: float) -> void:
 	var frame := Library.Wardrobe.CAPTIVE + (1 if sin(time * 1.1) < -0.77 else 0)
 	var texture := _art.sheets.tile(Library.Wardrobe.SHEET, frame)
 	var pivot := Cast.pivot("gu_chenzhou", texture, false)
-	_place_billboard(foot, texture, 1.63, _hero.position.x < foot.x, 0.0, Color.WHITE, pivot.y, pivot.x)
+	_place_billboard(foot, texture, 1.63, _hero.position.x < foot.x, 0.0, Color.WHITE, pivot.y, pivot.x, "t7_master")
 
 
 func _on_stage(point: Vector2) -> bool:
@@ -269,6 +271,7 @@ func _build_hero_nodes() -> void:
 	add_child(_hero_sprite)
 
 	_hero_ring = MeshInstance3D.new()
+	_sheltered = false
 	_hero_ring.mesh = _quad_ring
 	_hero_ring.material_override = _mats.material("hero_ring")
 	_hero_ring.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
@@ -291,6 +294,10 @@ func _update_hero(_time: float) -> void:
 	_hero_shadow.visible = not hide_player
 	if hide_player:
 		return
+	var covered: bool = _watch != null and _watch.in_cover(_hero.position)
+	if covered != _sheltered:
+		_sheltered = covered
+		_hero_ring.material_override = _mats.material("shelter_ring" if covered else "hero_ring")
 	var gy := Space3D.ground_y(_district, _hero.position)
 	var pos3 := Space3D.to_3d(_hero.position, gy)
 	var tex := _art.motion.hero(_hero.facing, _hero.frame)
@@ -319,7 +326,7 @@ func _draw_site(actor: Dictionary, time: float) -> void:
 		var h: float = style.height
 		if toward.length_squared() >= 0.16 * Grid.TILE * Grid.TILE:
 			if style.has("walk_id") and toward.length_squared() <= (Grid.TILE * 3.6) ** 2:
-				style.facing = Grid.facing(toward, style.facing)
+				style.facing = Grid.steady_facing(toward, style.facing)
 			else:
 				style.facing = Grid.Facing.WEST if toward.x < -8.0 else Grid.Facing.EAST
 		if style.has("waiting"):
@@ -329,11 +336,11 @@ func _draw_site(actor: Dictionary, time: float) -> void:
 			frame = _art.motion.walking_figure(style.walk_id, style.facing, 0.50 if gesture else 0.0)
 			pivot = Motion.Walk.pivot(style.walk_id, style.facing, frame)
 		var seat := Cage.DECK + Cage.AXLE if carriage else 0.0
-		_place_billboard(actor_pos, frame, h, style.facing == Grid.Facing.WEST, seat, Color.WHITE, pivot.y, pivot.x)
+		_place_billboard(actor_pos, frame, h, style.facing == Grid.Facing.WEST, seat, Color.WHITE, pivot.y, pivot.x, actor.id)
 		if actor.id == "t6_family":
 			var girl := _art.sprite({"id": "t6_little_girl"}, gesture)
 			var offset := Vector2.LEFT * Grid.TILE * 0.87
-			_place_billboard(actor_pos + offset, girl, 1.12, false, 0.0)
+			_place_billboard(actor_pos + offset, girl, 1.12, false, 0.0, Color.WHITE, 0.96, 0.5, actor.id)
 		if actor.id == "t1_cook" or (actor.id == "t1_dongming" and actor.badge == "对质"):
 			_place_sparkle(actor.pos, h + 0.25, time)
 		return
@@ -348,10 +355,10 @@ func _draw_site(actor: Dictionary, time: float) -> void:
 	elif actor.id == "t1_seed_thief":
 		var pose := 2 if fposmod(time, 5.37) < 1.88 else 0
 		var donkey := _art.motion.animal("donkey", pose)
-		_place_billboard(actor.pos, donkey, tall, true, 0.0, Color.WHITE, Motion.animal_contact("donkey", pose))
+		_place_billboard(actor.pos, donkey, tall, true, 0.0, Color.WHITE, Motion.animal_contact("donkey", pose), 0.5, actor.id)
 	else:
 		var prop_contact: float = style.get("contact", Objects.CONTACT.get(Objects.prop_key(actor), 0.94))
-		_place_billboard(actor.pos, style.texture, tall, false, 0.0, Color.WHITE, prop_contact)
+		_place_billboard(actor.pos, style.texture, tall, false, 0.0, Color.WHITE, prop_contact, 0.5, actor.id)
 	if not actor.get("hidden", false):
 		_place_sparkle(actor.pos, tall + 0.28, time)
 
@@ -383,12 +390,21 @@ func _update_search_fence() -> void:
 	cordon.build(_district, search_area, _mats)
 
 
+func sample_figures(ray: PointerRay) -> void:
+	ray.limit = ray.sprite_depth(_hero_sprite)
+	for i in _pool_used:
+		var slot := _pool[i]
+		if not slot.site.is_empty():
+			ray.figure(slot.site, slot.sprite)
+
+
 func _place_billboard(logical_pos: Vector2, tex: Texture2D, height_m: float,
 		flip_h: bool, lift_m: float, tint: Color = Color.WHITE, contact: float = 0.96,
-		support: float = 0.5) -> void:
+		support: float = 0.5, site := "") -> void:
 	if not tex:
 		return
 	var slot := _acquire_slot()
+	slot.site = site
 	var gy := Space3D.ground_y(_district, logical_pos)
 	var pos3 := Space3D.to_3d(logical_pos, gy)
 	slot.root.visible = true

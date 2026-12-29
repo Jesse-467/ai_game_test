@@ -2,9 +2,11 @@ extends "res://story/acts/section.gd"
 ## 两场隐事不进任务表。近处的声响与旧门才是入口。
 const Inventory = preload("res://menus/domain/inventory.gd")
 const CLINIC := "FLAG_T4_CLINIC_SOLVED"
+const RECOVERED := "FLAG_T4_THIEF_WON"
 const NEEDLES := "imperial_needle_case"
 const TUNE := "FLAG_T4_BALLAD"
 const BEFORE := ["FLAG_T4_SHIA_JOINED", "!FLAG_T4_COUP"]
+const EARSHOT := 8
 ## 影首出手和师姐回针由镜头层发起。吴普是受袭者，碰撞时才亮光、震动和响金铁声。
 const NEEDLE_CLASH := [
 	{"op": "screen_flash", "color": "white", "atMs": 195},
@@ -15,16 +17,31 @@ const NEEDLE_CLASH := [
 
 func install() -> void:
 	point("t4_physician", BEFORE, CLINIC, _hear_physician)
+	sites.verbs("t4_physician", {RECOVERED: "合验"})
 	point("t4_clinic_door", BEFORE, "FLAG_T4_CLINIC_DOOR", _push)
-	point("t4_clinic_thief", ["FLAG_T4_CLINIC_DOOR", "!FLAG_T4_COUP"], "FLAG_T4_THIEF_WON", "t4_clinic", Rect2i(-4, -3, 8, 7))
+	point("t4_clinic_thief", ["FLAG_T4_CLINIC_DOOR", "!FLAG_T4_COUP"], RECOVERED, "t4_clinic", Rect2i(-4, -3, 8, 7))
 	point("t4_blind", BEFORE, TUNE, complete.bind("FLAG_T4_PAVILION_MET", "", "t4_strings"), Rect2i(-4, -4, 9, 9))
-	sites.notice("t4_clinic_door", "", "cabinet_search", 8.0)
-	sites.notice("t4_blind", "", "guqin_distant", 8.0)
+	sites.notice("t4_clinic_door", "", "cabinet_search", EARSHOT)
+	sites.notice("t4_blind", "", "guqin_distant", EARSHOT)
 	_clinic()
 	_strings()
 
 
+## 隐事只在闻声范围内给声景字幕。不会标注地点、人物或奖品。
+func status_line() -> String:
+	if place != "luoyang" or has("FLAG_T4_COUP") or not has("FLAG_T4_SHIA_JOINED"):
+		return ""
+	if not has("FLAG_T4_CLINIC_DOOR") and position.distance_squared_to(sites.cell_for("t4_clinic_door")) <= EARSHOT * EARSHOT:
+		return "门内 · 翻箱倒柜声"
+	if not has(TUNE) and position.distance_squared_to(sites.cell_for("t4_blind")) <= EARSHOT * EARSHOT:
+		return "风里 · 隐约有筑声"
+	return ""
+
+
 func _hear_physician() -> void:
+	if has(RECOVERED):
+		go("t4_needle_case")
+		return
 	if not has("FLAG_T4_CLINIC_HEARD"):
 		mark("FLAG_T4_CLINIC_HEARD")
 		flow.save()
@@ -41,21 +58,27 @@ func _clinic() -> void:
 		["t4_clinic_thief", "闻声跃上药柜", "[EMOTE:!]连太医署的破针灸谱也有游侠管闲事？这卷《分筋错骨破气针》专门用来克制你们正道大侠的护体玄甲，岂能留给太医老头！"],
 		["su_qingyi", "柳眉倒竖·跨步挡在吴普身前", "[EMOTE:💢][SHAKE:L]医家针灸本为救死扶伤，落进暗司手里便成了害人凶器！把典籍留下！"],
 		["wu_pu", "银芒扑面·苏清漪扬针相救", "小心暗器！", "", NEEDLE_CLASH],
-	], fight("t4_side_imperial_clinic", "FLAG_T4_THIEF_WON", "t4_needle_case", {"retry": "t4_clinic_thief"}),
+	], fight("t4_side_imperial_clinic", RECOVERED, "t4_needle_case", {"retry": "t4_clinic_thief"}),
 		{"encounter": "t4_side_imperial_clinic"})
 	ask("t4_needle_case", "T4_SIDE_03", [
 		["su_qingyi", "展平染有毒香的针谱", "这些旁注全对着护体玄甲的气机。宫变在即，他们所图为何？"],
 	], [["要破禁军重甲防线", "t4_doctor_thanks"], ["只为盗走古书变卖", "t4_clinic_hint"]])
-	say("t4_clinic_hint", "T4_SIDE_03", [["wu_pu", "一指旁注", "若只为卖钱，何必在每一处都写下破甲的法子？"]], "t4_needle_case")
+	ask("t4_clinic_hint", "T4_SIDE_03", [["wu_pu", "一指旁注", "若只为卖钱，何必在每一处都写下破甲的法子？"]],
+		[["再查旁注", "t4_needle_case"], ["暂时合卷，稍后再来", _pause_inquiry]])
 	say("t4_doctor_thanks", "T4_SIDE_03", [
 		["wu_pu", "与苏清漪对看一眼", "果然。暗司想借此在宫变前破掉禁军重甲！"],
 		["t4_physician", "捧起针匣", "苏姑娘，老夫将正本《分筋错骨银针》与祖传的太医银针匣托付给你。望你用它救人。"],
 	], _entrust)
 
 
+func _pause_inquiry() -> void:
+	flow.save()
+	flow.toast("针谱已夺回。宫门封闭前，可再找老医官合验旁注。")
+
+
 ## 先夺回针谱，再合验旁注。若战后续演时已持有针匣，不因穿在队友身上而再领一份。
 func _entrust() -> void:
-	if not has("FLAG_T4_THIEF_WON") or has(CLINIC):
+	if not has(RECOVERED) or has(CLINIC):
 		flow.save()
 		return
 	teach("dispel_needle_wind", "su_qingyi")

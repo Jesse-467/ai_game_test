@@ -18,6 +18,9 @@ const Dialogue = preload("res://ui/dialogue.gd")
 const Map = preload("res://ui/local_map.gd")
 const Chapter = preload("res://ui/chapter.gd")
 const Options = preload("res://ui/options.gd")
+const TravelLog = preload("res://app/travel_log.gd")
+const Reader = preload("res://ui/travel_reader.gd")
+const READER_SCENE := preload("res://ui/scenes/TravelReader.tscn")
 const InputRouter = preload("res://app/input_router.gd")
 const StoryPort = preload("res://app/ports/story.gd")
 const MenuPort = preload("res://app/ports/menus.gd")
@@ -38,8 +41,12 @@ var dialogue := Dialogue.new()
 var chart := Map.new()
 var options := Options.new()
 var hud := HUD.new()
+var reader: Reader = READER_SCENE.instantiate()
 
 var _input_router: InputRouter
+var _travel_log := TravelLog.new()
+var _returning_from_reader := false
+var _veiled: Control
 var _location: Dictionary
 var _place := ""
 var _description := ""
@@ -72,10 +79,12 @@ func _exit_tree() -> void:
 
 func _assemble() -> void:
 	story.setup(StoryPort.new(self))
-	for layer in [world, director, hud, menus, chart, options, battle, chapter, dialogue, dining]:
+	for layer in [world, director, hud, menus, chart, options, battle, chapter, dialogue, dining, reader]:
 		add_child(layer)
 		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	reader.z_index = 90
 	world.setup(services.art, story)
+	world.movement_input = services.handset.movement
 	director.setup(world, services.art, services.audio.play)
 	hud.setup(services.art, world)
 	var menu_port := MenuPort.new(self)
@@ -84,6 +93,7 @@ func _assemble() -> void:
 	battle.setup(BattlePort.new(self))
 	chapter.setup(services.art)
 	dialogue.setup(services.art, director)
+	set_gamepad(services.using_gamepad)
 	_sound_state()
 	_control_state()
 
@@ -107,9 +117,66 @@ func _wire() -> void:
 	dialogue.staging.connect(_stage)
 	dialogue.visibility_changed.connect(_dialogue_visibility)
 	dialogue.sound.connect(services.audio.play)
+	dialogue.recalled.connect(_remember_line)
+	dialogue.history_requested.connect(_read.bind(true))
+	reader.closed.connect(_resume_page)
+	reader.clicked.connect(services.audio.play.bind("click"))
+	services.notices.posted.connect(_remember_notice)
 	director.busy_changed.connect(_sync_mode)
-	for view in [menus, battle, chapter, chart, options, dialogue, dining]:
+	for view in [menus, battle, chapter, chart, options, dialogue, dining, reader]:
 		view.visibility_changed.connect(_sync_mode)
+
+
+func _origin() -> String:
+	return "%s　·　%s" % [Seasons.current_era(state), Regions.display_name(_location, state)]
+
+
+func _remember_line(speaker: String, message: String, reply: bool) -> void:
+	var kind := TravelLog.Kind.REPLY if reply else TravelLog.Kind.SPEECH
+	_travel_log.record(_origin(), speaker, message, kind)
+
+
+func _remember_notice(message: String) -> void:
+	if is_visible_in_tree() and not _location.is_empty():
+		_travel_log.record(_origin(), "提示", message, TravelLog.Kind.NOTICE)
+
+
+func _read(history: bool) -> void:
+	if reader.visible or director.busy or dining.visible or battle.visible or chapter.visible or menus.visible or chart.visible:
+		return
+	if dialogue.visible and (not history or not dialogue.can_recall()):
+		return
+	# 演出、选项和举证现场都保留。盖住的窗口不再接鼠标滚轮、快捷键或焦点更新。
+	for view in [dialogue, options]:
+		if view.visible:
+			view.process_mode = PROCESS_MODE_DISABLED
+			view.modulate.a = 0.0
+	reader.present(_travel_log, services.art, history)
+
+
+func _resume_page() -> void:
+	for view in [dialogue, options]:
+		if view.visible:
+			view.modulate.a = 1.0
+			view.process_mode = PROCESS_MODE_INHERIT
+	_returning_from_reader = true
+
+
+func set_sheet_open(open: bool) -> void:
+	if open:
+		for view in [reader, dining, dialogue, chapter, options, chart, menus, hud]:
+			if view.visible:
+				_veiled = view
+				_veiled.modulate.a = 0.0
+				break
+	elif is_instance_valid(_veiled):
+		_veiled.modulate.a = 1.0
+		_veiled = null
+
+
+func set_gamepad(enabled: bool) -> void:
+	for view in [hud, chart, reader, dialogue, dining, options, chapter, menus, battle]:
+		view.set_gamepad(enabled)
 
 
 func _dialogue_visibility() -> void:
@@ -170,6 +237,10 @@ func save_game(silent: bool = true) -> bool:
 		services.notices.send("行程未能记下，请稍后再试。")
 	elif not silent:
 		services.notices.send("行程已记入本地。")
+	if options.visible:
+		options.record_result(written)
+	if chapter.visible:
+		chapter.record_result(written)
 	return written
 
 
@@ -215,6 +286,10 @@ func _arrive(map_id: String, return_from := "", threshold := false) -> void:
 		services.notices.send("已抵达【%s】" % Regions.display_name(location, state))
 
 
+func control_context() -> String:
+	return _input_router.context()
+
+
 func on_key(event: InputEventKey) -> void:
 	if director.busy:
 		return
@@ -222,19 +297,23 @@ func on_key(event: InputEventKey) -> void:
 
 
 func command(key: String) -> void:
-	if director.busy or battle.visible or dialogue.visible or chapter.visible or dining.visible:
+	if reader.visible or director.busy or battle.visible or chapter.visible or dining.visible:
 		return
-	if key != "audio":
-		services.audio.play("click")
+	if key in ["history", "help"]:
+		_read(key == "history")
+		return
+	if dialogue.visible:
+		return
+	if services.adjust_option(key):
+		_sound_state()
+		_control_state()
+		return
+	services.audio.play("click")
 	match key:
+		"controls":
+			services.show_controls()
 		"map", "casebook", "chronicle", "cultivation":
 			menus.open(key)
-		"audio":
-			services.audio.toggle()
-			_sound_state()
-		"pace", "frames", "vsync", "impact", "quest":
-			services.preferences.change(key)
-			_control_state()
 		"local_map":
 			chart.open(world, Regions.display_name(_location, state), _description)
 		"save":
@@ -251,10 +330,15 @@ func command(key: String) -> void:
 
 
 func _control_state() -> void:
-	world.hero.speed = services.preferences.speed()
-	world.camera.impact_scale = services.preferences.shake()
-	hud.set_quest_open(services.preferences.quest_open)
-	options.set_controls(services.preferences)
+	var prefs = services.preferences
+	world.hero.speed = prefs.speed()
+	world.camera.impact_scale = prefs.shake()
+	director.set_flash_strength(prefs.flash_strength())
+	battle.set_effect_intensity(prefs.shake(), prefs.flash_strength())
+	dialogue.set_read_speed(prefs.read_speed())
+	chapter.set_read_speed(prefs.read_speed())
+	hud.set_quest_open(prefs.quest_open)
+	options.set_controls(prefs)
 
 
 func _sound_state() -> void:
@@ -266,7 +350,7 @@ func _sync_mode() -> void:
 	if not is_inside_tree() or not is_visible_in_tree():
 		return
 	var obscured := chapter.visible or battle.visible or dialogue.visible or director.busy
-	var overlays := menus.visible or chart.visible or options.visible or dining.visible
+	var overlays := menus.visible or chart.visible or options.visible or dining.visible or reader.visible
 	hud.visible = not obscured and not overlays
 	world.visible = not battle.visible
 	if world.paused and not (obscured or overlays):
@@ -278,7 +362,8 @@ func _sync_mode() -> void:
 
 ## 只拦刚离开面板的双击第二下。普通单击立即交还 HUD 或场景。
 func block_return_click(event: InputEventMouseButton) -> bool:
-	var suppress := _just_returned and not world.paused and event.double_click
+	var suppress := event.double_click and (_returning_from_reader or (_just_returned and not world.paused))
+	_returning_from_reader = false
 	_just_returned = false
 	return suppress
 

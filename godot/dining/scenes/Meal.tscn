@@ -11,32 +11,18 @@ size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 26
 
-[node name="StillLife" type="PanelContainer" parent="Main"]
+[node name="StillLife" type="CenterContainer" parent="Main"]
+custom_minimum_size = Vector2(248, 248)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IconPlate" type="PanelContainer" parent="Main/StillLife"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(278, 242)
+custom_minimum_size = Vector2(240, 240)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Landscape" type="TextureRect" parent="Main/StillLife"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-modulate = Color(0.62, 0.67, 0.67, 0.56)
-texture_filter = 1
-expand_mode = 1
-stretch_mode = 6
-
-[node name="Center" type="CenterContainer" parent="Main/StillLife"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="IconPlate" type="PanelContainer" parent="Main/StillLife/Center"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 160)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Dish" type="TextureRect" parent="Main/StillLife/Center/IconPlate"]
+[node name="Dish" type="TextureRect" parent="Main/StillLife/IconPlate"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -48,7 +34,7 @@ stretch_mode = 5
 layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="Terms" type="Label" parent="Main/Reading"]
 unique_name_in_owner = true
@@ -130,7 +116,7 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 28
 vertical_alignment = 1
 autowrap_mode = 3
 
@@ -159,6 +145,30 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
+[node name="Conversation" type="HBoxContainer" parent="Main/Reading"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Reason" type="Label" parent="Main/Reading/Conversation"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "不饮也可留下叙话。暂离后，随时可以再来。"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Talk" type="Button" parent="Main/Reading/Conversation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "搁盏叙话    F"
+
 [node name="Stats" type="HBoxContainer" parent="Main/Reading"]
 layout_mode = 2
 mouse_filter = 2
@@ -178,6 +188,16 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_font_sizes/font_size = 17
 horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Notice" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 

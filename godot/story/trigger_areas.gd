@@ -104,6 +104,10 @@ func _hold_retry(encounter_id: String, withdrew: bool) -> void:
 	# 两次暗察战败时会直接移走角色，撤回布阵则仍站在原地。
 	if id.is_empty() or (not withdrew and id in ["ambush_scout", "t1_zhangliang"]):
 		return
+	# 西桌反制失手可能在客栈里直接迎敌。人仍在店内，正门无需先退出再进入。
+	if id == "ambush_scout" and not _inside.has(id):
+		_flow.toast("先在店里整备，出正门时当心埋伏。")
+		return
 	var state := _flow.state
 	state.retryTrigger = id
 	_inside[id] = true

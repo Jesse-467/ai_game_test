@@ -4,12 +4,15 @@ const Rules = preload("res://battle/rules.gd")
 const Field = preload("res://battle/domain/field.gd")
 const Cell = preload("res://battle/view/cell.gd")
 const Cursor = preload("res://battle/view/board_cursor.gd")
+const Aim = preload("res://battle/view/target_aim.gd")
+const Forecast = preload("res://battle/view/target_forecast.gd")
 const Figure = preload("res://battle/view/battle_figure.gd")
 const Standard = preload("res://battle/view/army_standard.gd")
 
 signal chosen(side: String, row: int, col: int)
 signal inspected(unit: Dictionary)
 signal moved(from: Vector2i, to: Vector2i, id: String)
+signal forecast_changed(forecast: Forecast)
 
 var _host
 var _rules: Rules
@@ -21,10 +24,16 @@ var _hover_point := Vector2i(-1, -1)
 var _hover_id := ""
 var _inspected: Dictionary = {}
 var _selected: Dictionary = {}
+var _reading: Dictionary = {}
 var _preview_skill: Dictionary = {}
+var _aim: Aim
 var _cursor := Cursor.new()
 var _dragging := false
 var _phase := ""
+var _command_id := ""
+var _gamepad := false
+var _shake := 1.0
+var flash_scale := 1.0
 @onready var _grids := {"player": $Sides/Player/Grid, "enemy": $Sides/Enemy/Grid}
 @onready var _standards := {"player": $Sides/Player/Standard, "enemy": $Sides/Enemy/Standard}
 @onready var clashes: Control = %Clashes
@@ -39,8 +48,6 @@ func setup(host, battle_rules: Rules, overlay: Control) -> void:
 		var standard: Standard = _standards[side]
 		standard.setup(side, host.heading_font)
 		var grid: GridContainer = _grids[side]
-		for actor in _rules.units[side]:
-			_figures[side][actor.id] = Figure.new(_host, actor)
 		for seat: Cell in grid.get_children():
 			var index := seat.get_index()
 			var col := index % grid.columns
@@ -52,6 +59,20 @@ func setup(host, battle_rules: Rules, overlay: Control) -> void:
 			_cells[side][pt] = seat
 			_seats.append(seat)
 		grid.sort_children.connect(_on_layout.bind(side))
+
+
+## 命中白光和人物震动各自衰减。光效层保留兵器轨迹，血气、字影和选中提示另画。
+func set_effect_intensity(shake: float, flash: float) -> void:
+	_shake = shake
+	flash_scale = flash
+	clashes.self_modulate.a = lerpf(0.55, 1.0, flash)
+	for side in _figures:
+		for body: Figure in _figures[side].values():
+			body.shake_scale = shake
+			body.flash_scale = flash
+	for seat in _seats:
+		seat.queue_redraw()
+	clashes.queue_redraw()
 
 
 ## 技能、受击与对白统一从实际格子读取相对特效层的位置，窗口变化时不会沿用旧坐标。
@@ -107,7 +128,16 @@ func advance(delta: float) -> void:
 	_overlay.queue_redraw()
 
 
-func refresh(inspect: Dictionary, selected: Dictionary) -> void:
+## 布阵时仅移动视线，不重算站位、首轮顺序和两军的所有临时面板。
+func focus_person(unit: Dictionary) -> void:
+	if not _inspected.is_empty():
+		_cells[_inspected.side][Field.coord(_inspected)].focused = false
+	_inspected = unit
+	_cells[unit.side][Field.coord(unit)].focused = true
+	_overlay.queue_redraw()
+
+
+func refresh(inspect: Dictionary, selected: Dictionary, opening: Array) -> void:
 	_inspected = inspect
 	_selected = selected
 	if not _hover_side.is_empty():
@@ -116,10 +146,22 @@ func refresh(inspect: Dictionary, selected: Dictionary) -> void:
 		if occupant.get("id", "") != _hover_id:
 			_hover_side = ""
 			_hover_id = ""
-	if _phase != _rules.phase or _cursor.skill_id != _rules.selected:
+	var next_command := _rules.selected if _rules.aiming() else ""
+	if _phase != _rules.phase or _command_id != next_command:
 		_cursor.clear()
+		_command_id = next_command
+		if _rules.aiming():
+			# 前一招的鼠标落点不能默认为这次隔山指定技的确认目标。
+			_hover_side = ""
+			_hover_id = ""
 	_phase = _rules.phase
 	var prep := _phase == "prep"
+	var staged := {"player": {}, "enemy": {}}
+	for index in opening.size():
+		var sheet: Dictionary = opening[index]
+		# 名次只保存在首轮面板副本，不写入实际角色。
+		sheet.openingRank = index + 1
+		staged[sheet.side][Field.coord(sheet)] = sheet
 	for side in _cells:
 		var standard: Standard = _standards[side]
 		standard.refresh(_rules)
@@ -127,13 +169,13 @@ func refresh(inspect: Dictionary, selected: Dictionary) -> void:
 		if prep and side == "player":
 			form = _rules.field.preview_formation()
 		for point in _cells[side]:
-			_place(side, point, form, prep)
+			_place(side, point, form, prep, staged[side].get(point, {}))
 	_preview_skill = {}
 	_update_coverage()
 	queue_redraw()
 
 
-func _place(side: String, point: Vector2i, form: Dictionary, prep: bool) -> void:
+func _place(side: String, point: Vector2i, form: Dictionary, prep: bool, opening: Dictionary) -> void:
 	var cell: Cell = _cells[side][point]
 	var broken: bool = _rules.field.broken[side]
 	var suppressed: bool = side == "enemy" and (_rules.field.enemy_suppressed or (prep and _rules.tactics.suppresses_opening_formation()))
@@ -144,10 +186,13 @@ func _place(side: String, point: Vector2i, form: Dictionary, prep: bool) -> void
 		cell.occupy({}, null, prep, eye, false, false, "", _rules.wait_ms * 0.001)
 		return
 	if not _figures[side].has(unit.id):
-		_figures[side][unit.id] = Figure.new(_host, unit)
+		var figure := Figure.new(_host, unit)
+		figure.shake_scale = _shake
+		figure.flash_scale = flash_scale
+		_figures[side][unit.id] = figure
 	var actor: Figure = _figures[side][unit.id]
 	_position(actor, side, point, prep)
-	var sheet := _rules.tactics.preview(unit) if prep else unit
+	var sheet := opening if prep else unit
 	var focus := unit == (_inspected if prep else _rules.active)
 	cell.occupy(sheet, actor, prep, eye, focus, prep and unit == _selected, _identity(unit), 0.0)
 
@@ -185,13 +230,16 @@ func _notification(what: int) -> void:
 
 
 func _on_hover(side: String, point: Vector2i, entered: bool) -> void:
+	if _gamepad:
+		return
 	if entered:
-		_cursor.clear()
+		if _reading.is_empty():
+			_cursor.clear()
 		_hover_side = side
 		_hover_point = point
 		var unit := _rules.field.occupant(side, point)
 		_hover_id = unit.get("id", "")
-		if _rules.phase == "prep" and not _dragging:
+		if _rules.phase == "prep" and not _dragging and _reading.is_empty() and _selected.is_empty():
 			if not unit.is_empty() and unit != _inspected:
 				inspected.emit(unit)
 	elif side == _hover_side and point == _hover_point:
@@ -215,6 +263,29 @@ func _seed_cursor() -> void:
 
 func clear_cursor() -> void:
 	_cursor.clear()
+
+
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	if enabled and not _hover_side.is_empty():
+		_hover_side = ""
+		_hover_id = ""
+		_update_coverage()
+
+
+## 进入札记、战报或确认页时，先前按住的格子和拖影不能穿过浮层提交。
+func release_pointer() -> void:
+	cancel_drag()
+	for cell in _seats:
+		cell.release_pointer()
+
+
+func reading(unit: Dictionary) -> void:
+	release_pointer()
+	_reading = unit
+	for cell in _seats:
+		cell.reading = not unit.is_empty()
+	_update_coverage()
 
 
 func cancel_drag() -> bool:
@@ -253,14 +324,12 @@ func pointed_unit() -> Dictionary:
 func move_cursor(key: int, reverse := false) -> void:
 	if _rules.phase not in ["prep", "player"]:
 		return
-	if _rules.phase == "player" and not _rules.selected.is_empty():
-		var skill: Dictionary = _host.db.SKILLS[_rules.selected]
-		var side := Field.target_side(_rules.active, skill)
-		var valid := _ordered_targets(side, skill)
-		if _cursor.side.is_empty() and _hover_side == side and _hover_point in valid:
-			_cursor.point_at(side, _hover_point)
-		_cursor.skill_id = _rules.selected
-		_cursor.move_target(side, valid, key, reverse)
+	if _rules.aiming():
+		if not _aim:
+			return
+		if _cursor.side.is_empty() and _hover_side == _aim.side and _hover_point in _aim.legal:
+			_cursor.point_at(_aim.side, _hover_point)
+		_cursor.move_target(_aim.side, _aim.legal, key, reverse)
 	else:
 		_seed_cursor()
 		if _rules.phase == "prep" and not _selected.is_empty():
@@ -268,7 +337,7 @@ func move_cursor(key: int, reverse := false) -> void:
 		else:
 			_cursor.move_inspection(_rules.field, key, reverse)
 		var unit := _rules.field.occupant(_cursor.side, _cursor.point)
-		if _rules.phase == "prep" and not unit.is_empty() and unit != _inspected:
+		if _rules.phase == "prep" and _selected.is_empty() and not unit.is_empty() and unit != _inspected:
 			inspected.emit(unit)
 	_update_coverage()
 
@@ -276,7 +345,7 @@ func move_cursor(key: int, reverse := false) -> void:
 func confirm_cursor() -> void:
 	if _rules.phase not in ["prep", "player"]:
 		return
-	if _rules.phase == "player" and not _rules.selected.is_empty():
+	if _rules.aiming():
 		if not _confirm_target():
 			return
 	else:
@@ -286,66 +355,50 @@ func confirm_cursor() -> void:
 
 
 func _confirm_target() -> bool:
-	var skill: Dictionary = _host.db.SKILLS[_rules.selected]
-	var side := Field.target_side(_rules.active, skill)
-	var valid := _ordered_targets(side, skill)
-	if valid.is_empty():
+	if not _aim or _aim.legal.is_empty():
 		return false
-	if _cursor.side == side and _cursor.point in valid:
+	if _aim.ready():
+		_cursor.point_at(_aim.side, _aim.point)
 		return true
-	_cursor.skill_id = _rules.selected
-	if _hover_side == side and _hover_point in valid:
-		_cursor.point_at(side, _hover_point)
-		return true
-	_cursor.point_at(side, valid[0])
+	# 首次确认只把光标移至第一个有效目标。下一次确认才会实际出招。
+	_cursor.point_at(_aim.side, _aim.legal[0])
 	_update_coverage()
-	# 整队招式无需在等价的落点中反复确认。单点可择多人时，首次只亮起第一人。
-	return valid.size() == 1 or skill.shape in ["ally_all", "enemy_all"]
+	return false
 
 
-func _ordered_targets(side: String, skill: Dictionary) -> Array:
-	var valid := _rules.available_targets(_rules.active, skill)
-	valid.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		if a.y != b.y:
-			return a.y < b.y
-		return a.x > b.x if side == "player" else a.x < b.x)
-	return valid
+func _read_aim() -> Aim:
+	if _rules.aiming():
+		var skill: Dictionary = _rules.field.skills[_rules.selected]
+		if not _cursor.side.is_empty():
+			return Aim.new(_rules.field, _rules.active, skill, _cursor.side, _cursor.point)
+		return Aim.new(_rules.field, _rules.active, skill, _hover_side, _hover_point)
+	if _rules.phase == "prep" and not _preview_skill.is_empty() and not _inspected.is_empty():
+		return Aim.new(_rules.field, _inspected, _preview_skill, "", Aim.NONE, true)
+	return null
 
 
 func _update_coverage() -> void:
-	var targets := []
-	var spread := []
-	var target_side := ""
-	var ally := false
-	var dispel := false
-	var inspecting := _rules.phase not in ["prep", "result"] and _rules.selected.is_empty()
-	if _rules.phase == "player" and not _rules.selected.is_empty():
-		var skill: Dictionary = _host.db.SKILLS[_rules.selected]
-		target_side = Field.target_side(_rules.active, skill)
-		ally = skill.targetSide == "ally"
-		dispel = skill.has("dispel")
-		targets = _rules.available_targets(_rules.active, skill)
-		if _cursor.side == target_side and _cursor.point in targets:
-			spread = Field.affected(skill, _cursor.point)
-		elif _hover_side == target_side and _hover_point in targets:
-			spread = Field.affected(skill, _hover_point)
-		elif targets.size() == 1:
-			spread = Field.affected(skill, targets[0])
-	elif _rules.phase == "prep" and not _preview_skill.is_empty() and not _inspected.is_empty():
-		target_side = Field.target_side(_inspected, _preview_skill)
-		ally = _preview_skill.targetSide == "ally"
-		dispel = _preview_skill.has("dispel")
-		targets = _rules.available_targets(_inspected, _preview_skill)
-		if not targets.is_empty():
-			spread = Field.affected(_preview_skill, targets[0])
+	_aim = _read_aim()
+	var forecast: Forecast = Forecast.new(_rules, _aim) if _rules.aiming() else null
+	var ally: bool = _aim != null and _aim.skill.targetSide == "ally"
+	var dispel: bool = _aim != null and _aim.skill.has("dispel")
+	var inspecting := _rules.can_inspect()
 	for side in _cells:
-		var placing: bool = side == "player" and _rules.phase == "prep" and (_dragging or not _selected.is_empty())
+		var target_side: bool = _aim != null and side == _aim.side
+		var placing: bool = side == "player" and _rules.phase == "prep" and _reading.is_empty() \
+				and (_dragging or not _selected.is_empty())
 		for point in _cells[side]:
 			var cell: Cell = _cells[side][point]
 			var keyed: bool = side == _cursor.side and point == _cursor.point
+			if not _reading.is_empty():
+				keyed = side == _reading.side and point == Field.coord(_reading)
+			elif target_side and _rules.aiming() and _aim.ready() and not _aim.all:
+				keyed = point == _aim.point
 			cell.pointer_active(_cursor.side.is_empty() and side == _hover_side and point == _hover_point)
-			cell.set_preview(side == target_side and point in targets, side == target_side and point in spread,
+			cell.preview_hp(forecast.hp.get(point, Vector2i.ZERO) if forecast and target_side else Vector2i.ZERO)
+			cell.set_preview(target_side and point in _aim.legal, target_side and point in _aim.spread,
 				ally, keyed, placing, inspecting, dispel)
+	forecast_changed.emit(forecast)
 	_overlay.queue_redraw()
 
 

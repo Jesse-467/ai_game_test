@@ -30,8 +30,8 @@ static func fighters(state: Dictionary) -> Array[Dictionary]:
 	return result
 
 
-## 战前需要指定同伴或助战者时，保留其余选中的成员与次序。助战只使用模板副本。
-static func with_guests(state: Dictionary, guests: Array, templates: Dictionary) -> Array[Dictionary]:
+## 临阵让位先只排名字，供邀请对白、编队预览与正式出战共用。指定同伴不会挤走彼此。
+static func with_guest_ids(state: Dictionary, guests: Array, templates: Dictionary) -> Array[String]:
 	var selected := ids(state)
 	for id in guests:
 		if id in selected or not templates.has(id):
@@ -43,6 +43,12 @@ static func with_guests(state: Dictionary, guests: Array, templates: Dictionary)
 					break
 		if selected.size() < LIMIT:
 			selected.append(id)
+	return selected
+
+
+## 只有需要实际参战人物时才复制外援模板。
+static func with_guests(state: Dictionary, guests: Array, templates: Dictionary) -> Array[Dictionary]:
+	var selected := with_guest_ids(state, guests, templates)
 	var result: Array[Dictionary] = []
 	for id in selected:
 		var member := Party.find(state, id)
@@ -50,14 +56,36 @@ static func with_guests(state: Dictionary, guests: Array, templates: Dictionary)
 	return result
 
 
-## 只允许用当前后备换下仍在阵中的队员。重复提交旧按钮不会交换第二次。
-static func replace(state: Dictionary, incoming_id: String, outgoing_id: String) -> Outcome:
+## 两人都出阵时只交换顺序。队伍里的储备成员则只补指定名额，名册本身保持不动。
+static func proposed(state: Dictionary, incoming_id: String, outgoing_id: String) -> Array[String]:
 	var order := ids(state)
 	var slot := order.find(outgoing_id)
-	var incoming := Party.find(state, incoming_id)
-	if slot < 0 or incoming_id in order or incoming.is_empty():
-		return Outcome.new()
-	var outgoing := Party.find(state, outgoing_id)
+	if slot < 0 or incoming_id == outgoing_id or Party.find(state, incoming_id).is_empty():
+		return []
+	var previous := order.find(incoming_id)
+	if previous >= 0:
+		order[previous] = outgoing_id
 	order[slot] = incoming_id
-	state.lineup = order
+	return order
+
+
+## 对照页签发的顺序必须仍有效，防止换人后用旧指令反向对调。
+static func arrange(state: Dictionary, incoming_id: String, outgoing_id: String, expected: Array[String]) -> Outcome:
+	if ids(state) != expected:
+		return Outcome.new()
+	var next := proposed(state, incoming_id, outgoing_id)
+	if next.is_empty():
+		return Outcome.new()
+	var incoming := Party.find(state, incoming_id)
+	var outgoing := Party.find(state, outgoing_id)
+	state.lineup = next
+	if incoming_id in expected:
+		return Outcome.new(true, "%s与%s调换了出阵次序。" % [incoming.name, outgoing.name], "click")
 	return Outcome.new(true, "%s 上阵，%s 暂候。" % [incoming.name, outgoing.name], "arrayActivate")
+
+
+static func replace(state: Dictionary, incoming_id: String, outgoing_id: String) -> Outcome:
+	var order := ids(state)
+	if incoming_id in order:
+		return Outcome.new()
+	return arrange(state, incoming_id, outgoing_id, order)

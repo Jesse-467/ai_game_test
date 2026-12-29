@@ -124,8 +124,8 @@ func render(canvas: Control) -> void:
 		Shapes.contact(canvas, motif, p, _direction, progress, tone)
 		if _skill_id != "yuanzhi_stratagem":
 			Strokes.sparks(canvas, p, age, tone, _support)
-		if age < 0.125 and not _support and _skill_id != "yuanzhi_stratagem":
-			Strokes.spark(canvas, p, -0.35, 43 * (1 - age / 0.125), Color("fff9c6", opacity))
+		if age < 0.125 and not _support and _skill_id != "yuanzhi_stratagem" and _board.flash_scale > 0.0:
+			Strokes.spark(canvas, p, -0.35, 43 * (1 - age / 0.125), Color("fff9c6", opacity * _board.flash_scale))
 
 
 func _draw_windup(canvas: Control) -> void:

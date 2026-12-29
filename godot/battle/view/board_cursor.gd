@@ -10,13 +10,11 @@ const AXES := {
 const NONE := Vector2i(-1, -1)
 var side := ""
 var point := NONE
-var skill_id := ""
 
 
 func clear() -> void:
 	side = ""
 	point = NONE
-	skill_id = ""
 
 
 func point_at(team: String, cell: Vector2i) -> void:
@@ -39,14 +37,23 @@ func move_preparation(key: int) -> void:
 	_from_visual(Vector2i(posmod(to.x, 3), posmod(to.y, 3)))
 
 
-func move_inspection(field: Field, key: int, reverse: bool) -> void:
-	var spots := []
+## 光标与札记均按画面从上到下、从左到右跳过空位与已倒下的人。
+static func living_in_order(field: Field) -> Array[Dictionary]:
+	var units: Array[Dictionary] = []
 	for y in 3:
 		for x in 6:
 			var team := "player" if x < 3 else "enemy"
 			var cell := Vector2i(2 - x if x < 3 else x - 3, y)
-			if not field.occupant(team, cell).is_empty():
-				spots.append(Vector2i(x, y))
+			var unit := field.occupant(team, cell)
+			if not unit.is_empty():
+				units.append(unit)
+	return units
+
+
+func move_inspection(field: Field, key: int, reverse: bool) -> void:
+	var spots: Array[Vector2i] = []
+	for unit in living_in_order(field):
+		spots.append(_visual(unit.side, Field.coord(unit)))
 	if not spots.is_empty():
 		_from_visual(_next(_visual(side, point), spots, key, reverse, 6))
 

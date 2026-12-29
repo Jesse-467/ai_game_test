@@ -76,3 +76,12 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 18
 theme_override_constants/line_spacing = 2
 autowrap_mode = 3
+
+[node name="Now" type="Label" parent="Inset/Row/Text"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+theme_override_constants/line_spacing = 3
+autowrap_mode = 3

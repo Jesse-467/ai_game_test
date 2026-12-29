@@ -4,28 +4,77 @@ const DEAD := "FLAG_T7_DONG_DEAD"
 const AID := "FLAG_T7_AID_CAI"
 const CLOTHES := "CLUE_T7_CLOTHES"
 const MASK := "FLAG_T7_DISGUISED"
-const KEYS := ["FLAG_T7_JAIL_OUTER", "FLAG_T7_JAIL_MIDDLE", "FLAG_T7_JAIL_INNER"]
 const CAI := "FLAG_T7_CAI_ESCORT"
 const ESCAPE := "FLAG_T7_JAIL_BROKEN"
 const DONE := "FLAG_T7_JAIL_DONE"
+## 各关只共用原有开门旗标。墨衡会在误触前拦住玩家，不另设暗骰、耗材或失败次数。
+const LOCKS := [
+	{
+		"flag": "FLAG_T7_JAIL_OUTER", "name": "外牢锁",
+		"observe": "门扇歪了，靠墙的门角磨出一道白痕，锁舌叫门板压得死死的。",
+		"actions": ["抵着门框往下压", "托起门角，替墨衡分担重量"], "correct": 1,
+		"hint": "再压就卡死了。托住磨白的那头，往上抬一点。",
+		"opened": "外牢开了！往里走，脚步轻些。",
+	},
+	{
+		"flag": "FLAG_T7_JAIL_MIDDLE", "name": "中牢锁",
+		"observe": "两枚铜扣，左边的铜丝接着横闩，右边那根一直绕到梁上的小铃。帮我把闩管住。",
+		"actions": ["托稳左边的铜扣", "扯动右边的铜丝"], "correct": 0,
+		"hint": "别碰右边，铃一响，满牢都听见了。左边的铜扣才连着闩。",
+		"opened": "中牢也开了。再往里，还有一盏灯。",
+	},
+	{
+		"flag": "FLAG_T7_JAIL_INNER", "name": "内牢锁",
+		"observe": "我试过了，单按一边，另一边就会弹起。你握住那只铜环，听我数到三。",
+		"actions": ["等墨衡松开，再按另一环", "同墨衡一起按下两只铜环"], "correct": 1,
+		"hint": "两边的簧片相互顶着，得一齐按下去才行。来，再试。",
+		"opened": "最后一道铁锁开了！蔡公就在灯下。",
+	},
+]
 
 
 func install() -> void:
-	point("t7_palace", "FLAG_T7_MASTER_RESCUED", DEAD, "t7_revolution", Rect2i(-4, -4, 9, 9))
+	point("t7_palace", "FLAG_T7_MASTER_RESCUED", DEAD, _approach_palace, Rect2i(-4, -4, 9, 9))
 	point("t7_wenji", [DEAD, "!" + AID], DONE, "t7_plea", 3.5)
 	point("t7_jail_wine", [AID, "!" + ESCAPE], "FLAG_T7_JAIL_WINE_SETTLED", guarded_meal("t7_jail_wine", "t7_jailbreak"))
 	point("t7_disguise", [AID, "!" + MASK], CLOTHES, "t7_prison_clothes")
 	point("t7_substitute", CLOTHES, MASK, "t7_substitute")
-	for i in KEYS.size():
-		point("t7_lock_%d" % (i + 1), MASK if i == 0 else KEYS[i - 1], KEYS[i], _unlock.bind(i))
-	point("t7_cai_yong", KEYS[-1], CAI, "t7_manuscript")
+	_register_locks()
+	point("t7_cai_yong", LOCKS[-1].flag, CAI, "t7_manuscript")
 	point("t7_warden", CAI, ESCAPE, "t7_jailbreak", 4.5)
 	point("t7_west", [CAI, ESCAPE], DONE, "t7_send")
+	sites.notice("t7_jail_wine", "萧七　值夜的刚摆好酒菜。", "", 2.5)
 	_plea()
 	_cells()
 
 
+## 北掖门变故后，茶楼与西坊不再接新事。只提醒玩家已亲眼见过的来客。
+func _visits() -> PackedStringArray:
+	var visits := PackedStringArray()
+	if not has("FLAG_T7_JIAXU_HEARD") and flow.seen("changan", "t7_jiaxu_tea"):
+		visits.append("茶楼的客人")
+	if not has("FLAG_T7_ESCORT_GUEST") and flow.seen("changan", "t7_guest"):
+		visits.append("西坊的女子")
+	return visits
+
+
+func _approach_palace() -> void:
+	go("t7_revolution" if _visits().is_empty() else "t7_before_revolution")
+
+
+func _visit_note() -> Dictionary:
+	return {"visits": "和".join(_visits())}
+
+
+func _step_back() -> void:
+	sites.hold("t7_palace")
+	flow.save()
+
+
 func _plea() -> void:
+	ask("t7_before_revolution", "T7_S03", [
+		["protagonist", "望见北掖门前的人潮", "宫门前人越聚越多。若再迟些，只怕见不到{visits}了。"],
+	], [["继续往北掖门探听消息", "t7_revolution"], ["先退回坊间", _step_back]], {}, _visit_note)
 	say("t7_revolution", "T7_S03", [
 		["t7_announcer", "四月廿三·北掖门外", "[SHAKE:H]吕布奉诏诛董！董卓伏诛了！", "gong"],
 		["protagonist", "望着满街欢庆的人", "连环计竟成了。先回客栈，师姐还在等我们。"],
@@ -70,7 +119,9 @@ func _cells() -> void:
 		["t7_warden", "铁甲营合围拦截", "[SHAKE:M]有人劫狱！封住东门！"],
 		["shi_a_perm", "长剑出鞘", "[FX:slash_arc]{order}"],
 	], fight("t7_tingwei_jailbreak", ESCAPE, _escaped, {
-		"retry": "t7_warden", "fallback": Vector2i(71, 34),
+		"retry": "t7_warden", "fallback": sites.cell_for("t7_warden") + Vector2i(5, -1),
+		"hint": "史阿　校尉堵住了狱门。退到墙边，重整阵势。",
+		"waiting": "史阿　校尉已经起疑，想从牢门出去还得突围。",
 	}), {"encounter": "t7_tingwei_jailbreak"}, _order)
 	ask("t7_send", "T7_S04", [
 		["t7_wenji", "紧紧扶住父亲", "阿父，西门到了。"],
@@ -83,13 +134,35 @@ func _leave_cell() -> void:
 	complete(CAI, destination)
 
 
+func _register_locks() -> void:
+	var prerequisite := MASK
+	for i in LOCKS.size():
+		var lock: Dictionary = LOCKS[i]
+		var id := "t7_lock_%d" % (i + 1)
+		var help := id + "_hint"
+		point(id, prerequisite, lock.flag, id)
+		var open_lock := _unlock.bind(i)
+		var choices := []
+		for j in lock.actions.size():
+			if j == lock.correct:
+				choices.append([lock.actions[j], open_lock])
+			else:
+				choices.append([lock.actions[j], help])
+		choices.append(["先松手，听听外头的动静", ""])
+		ask(id, "T7_S04", [["mo_heng", lock.name, lock.observe]], choices)
+		ask(help, "T7_S04", [["mo_heng", "按住你的手，低声提醒", lock.hint]], [
+			[lock.actions[lock.correct], open_lock], ["先退开片刻", ""]
+		])
+		prerequisite = lock.flag
+
+
 func _unlock(index: int) -> void:
+	var lock: Dictionary = LOCKS[index]
+	if not sites.visible("t7_lock_%d" % (index + 1)):
+		flow.save()
+		return
 	flow.sound("gate_chain")
-	discover(KEYS[index], [
-		"墨衡　第一重开了！往里走。",
-		"墨衡　第二重的锁舌也松了，里面还有一盏灯。",
-		"墨衡　最后一道铁锁，开！",
-	][index])
+	discover(lock.flag, "墨衡　" + lock.opened)
 
 
 func _order() -> Dictionary:
@@ -117,10 +190,10 @@ func spotted() -> bool:
 	if sites.patrol_held():
 		return false
 	flow.sound("SFX_ALERT")
-	flow.relocate(Vector2i(65, 35))
+	flow.relocate(sites.cell_for("t7_warden") + Vector2i.LEFT)
 	sites.hold_patrol()
 	flow.save()
-	flow.bubble("萧七　狱卒换岗。先退到门外，等他们走过去。")
+	flow.bubble("萧七　狱衣还在。等狱卒走远，到外牢东侧找我。" if has(CLOTHES) else "萧七　狱卒换岗。先退到门外，等他们走过去。")
 	return true
 
 
@@ -129,10 +202,10 @@ func barred(cell: Vector2i) -> String:
 		return ""
 	if not has(AID):
 		return "廷尉狱戒备森严，守卫挡住了去路。"
-	for i in KEYS.size():
+	for i in LOCKS.size():
 		var door: Rect2i = grounds.jail_gates[i]
-		if door.has_point(cell) and not has(KEYS[i]):
-			return "铁门尚未开启。"
+		if door.has_point(cell) and not has(LOCKS[i].flag):
+			return "铁门还没开，先找萧七接应。" if not has(MASK) else "墨衡　来，帮我搭把手。"
 	return ""
 
 
@@ -146,10 +219,12 @@ func guide() -> Array:
 	if not has(MASK):
 		if has(CLOTHES):
 			return ["t7_substitute", "带旧狱衣到外牢东侧，与萧七会合"]
+		if has(ESCAPE):
+			return ["", "校尉已退，仍须去外牢接应萧七"]
 		return ["", "夜探廷尉大牢，与萧七设法掩护蔡公出狱"]
-	for i in KEYS.size():
-		if not has(KEYS[i]):
-			return ["t7_lock_%d" % (i + 1), "与墨衡连开三重牢锁　%d / 3" % i]
+	for i in LOCKS.size():
+		if not has(LOCKS[i].flag):
+			return ["t7_lock_%d" % (i + 1), "协助墨衡开%s · 已开 %d/%d" % [LOCKS[i].name, i, LOCKS.size()]]
 	if not has(CAI):
 		return ["t7_cai_yong", "到灯下扶出蔡邕"]
 	if not has(ESCAPE):

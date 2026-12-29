@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[node name="CasebookActions" type="HBoxContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Selection" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Open" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(142, 46)
+layout_mode = 2
+focus_mode = 0
+text = "拆阅"
+
+[node name="Pair" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(142, 46)
+layout_mode = 2
+focus_mode = 0
+text = "留案对读"

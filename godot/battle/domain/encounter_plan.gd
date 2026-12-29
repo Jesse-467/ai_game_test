@@ -2,6 +2,7 @@ extends RefCounted
 ## 进入布阵前，按本场旗标生成一份只属于本次交锋的计划。
 ## 分档处理累计进度，独立路线处理哪一处已完成。战后不改写遭遇模板。
 
+const ReconProgress = preload("res://core/recon_progress.gd")
 const OVERRIDES := ["subtitle", "enemyFormation", "enemySlots", "bonusOverride", "reinforcementRounds",
 	"holdRounds", "hazard", "reinforcement"]
 
@@ -23,20 +24,13 @@ static func prepare(source: Dictionary, flags: Dictionary, tuning: Dictionary) -
 	var recon: Dictionary = source.get("recon", {})
 	if recon.is_empty():
 		return result
-	var keys: Array = []
-	var needs: Dictionary = recon.get("requires", {})
-	var count := 0
-	for key in recon.get("flags", []):
-		# 未救徐庶时没有徐庶上城布阵这一条。计数、实际生效和败退提示用同一组可行方案。
-		if needs.has(key) and not flags.get(needs[key], false):
-			continue
-		keys.append(key)
-		if flags.get(key, false):
-			count += 1
+	var progress := ReconProgress.summarize(source, flags)
+	var keys: Array = progress.options
+	var count: int = progress.count
 	result.reconOptions = keys
 	result.reconCount = count
-	result.reconTotal = keys.size()
-	result.reconTitle = "%s %d/%d" % [recon.label, count, keys.size()]
+	result.reconTotal = progress.total
+	result.reconTitle = "%s %d/%d" % [recon.label, count, progress.total]
 	if source.tier == "RECON_CHECK":
 		if count == 0:
 			var pressure: Dictionary = tuning.unprepared.duplicate()

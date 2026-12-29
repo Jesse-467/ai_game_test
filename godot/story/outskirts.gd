@@ -16,8 +16,10 @@ const PATIENT := "quack_patient"
 const LETTER := "courier_letter"
 const HEAT := "courier_heat"
 const ZHOU := "zhou_aftermath"
+const TRAVEL_FARE := 30
 
 var _flow: Flow
+var _met_siblings := false
 
 
 func _init(flow: Flow) -> void:
@@ -41,9 +43,9 @@ func interact(id: String) -> void:
 		"t1_smoke":
 			_flow.discover("CLUE_GZ_SMOKE", "林昭　荒坡废砖窑里竟然有灶烟，进去瞧瞧！")
 		"t1_atie":
-			_flow.offer(Lines.ATIE, [_promise.bind(true), _promise.bind(false)])
+			_discuss_shelter(_met_siblings)
 		"t1_hearth":
-			_flow.offer(Lines.HEARTH, [_burn_uniform, _reconsider])
+			_confirm_fire()
 		"t1_postman":
 			_flow.mark("FLAG_T1_SEEK_COURIER")
 			_flow.discover("FLAG_T1_COURIER_RUMOR", "北军驿卒　三名穿京城锦衣的小厮避开驿站，抄东南树林小路南下了！")
@@ -119,32 +121,55 @@ func _punish() -> void:
 	_flow.toast("将张半仙押送军法处，得银钱 +60、修为 +35。")
 
 
+## 商议只定意向，烧衣才交钱。回头商量不抹去兄妹已经重逢的事实。
+func _discuss_shelter(again: bool) -> void:
+	_met_siblings = true
+	var options: Dictionary = Lines.ATIE.duplicate()
+	var choices: Array = Lines.ATIE.choices.duplicate()
+	choices[0] += "（现有 %d 文）" % _flow.state.silver
+	if _flow.has_flag("FLAG_T1_FOUND_ATIE"):
+		choices.append("仍照先前商量的办")
+	elif _flow.state.silver < TRAVEL_FARE:
+		choices.append("稍候，我先去筹措盘缠")
+	options.choices = choices
+	var actions := [_promise.bind(true), _promise.bind(false)]
+	if again:
+		_flow.reoffer(options, actions)
+	else:
+		_flow.offer(options, actions)
+
+
 func _promise(assist: bool) -> void:
-	if assist and _flow.state.silver < 30:
-		_flow.toast("盘缠不足三十文。可先去演武场筹措，或选择只焚毁号衣。")
+	if _flow.has_flag("FLAG_T1_SIBLINGS_DONE"):
+		return
+	if assist and _flow.state.silver < TRAVEL_FARE:
+		_flow.toast("盘缠还差 %d 文，可先去演武场筹措。" % (TRAVEL_FARE - _flow.state.silver))
+		_discuss_shelter(true)
 		return
 	var flags: Dictionary = _flow.state.worldFlags
 	flags.FLAG_T1_TRAVEL_MONEY = assist
 	_flow.discover("FLAG_T1_FOUND_ATIE", "阿青　窑里灶膛还热着，劳烦大侠替哥哥烧掉旧衣！")
 
 
-func _reconsider() -> void:
-	var flags: Dictionary = _flow.state.worldFlags
-	flags.erase("FLAG_T1_TRAVEL_MONEY")
-	flags.erase("FLAG_T1_FOUND_ATIE")
-	_flow.save()
+func _confirm_fire() -> void:
+	var scene: Dictionary = Lines.HEARTH.duplicate()
+	var choice := "将号衣投入灶膛，送兄妹离营"
+	if _flow.has_flag("FLAG_T1_TRAVEL_MONEY"):
+		choice = "烧去号衣，赠 %d 文送兄妹去常山（现有 %d 文）" % [TRAVEL_FARE, _flow.state.silver]
+	scene.choices = [choice, "再同阿铁商量", "暂缓焚衣"]
+	_flow.offer(scene, [_burn_uniform, _discuss_shelter.bind(true)])
 
 
 func _burn_uniform() -> void:
-	if _flow.has_flag("FLAG_T1_SIBLINGS_DONE"):
+	if not _flow.has_flag("FLAG_T1_FOUND_ATIE") or _flow.has_flag("FLAG_T1_SIBLINGS_DONE"):
 		return
 	var state := _flow.state
 	if _flow.has_flag("FLAG_T1_TRAVEL_MONEY"):
-		if state.silver < 30:
-			_reconsider()
-			_flow.toast("手头不足三十文，请和阿铁再作商议。")
+		if state.silver < TRAVEL_FARE:
+			_flow.toast("盘缠仍差 %d 文。号衣尚未入火，可另作打算。" % (TRAVEL_FARE - state.silver))
+			_discuss_shelter(true)
 			return
-		state.silver -= 30
+		state.silver -= TRAVEL_FARE
 		state.exp += 60
 		Rewards.bond_all(state, 5)
 		_flow.mark("FLAG_T1_SIBLINGS_HOME")

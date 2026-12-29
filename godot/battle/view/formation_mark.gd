@@ -6,7 +6,7 @@ const Paint = preload("res://battle/view/paint.gd")
 
 
 static func draw(canvas: Control, form: Dictionary, center: Vector2, stride: float,
-		bright := false) -> void:
+		bright := false, occupied: Array[bool] = []) -> void:
 	var points := PackedVector2Array()
 	var average := Vector2.ZERO
 	for slot in form.slots:
@@ -30,7 +30,14 @@ static func draw(canvas: Control, form: Dictionary, center: Vector2, stride: flo
 		if form.id in ["heyi", "fengshi"]:
 			path.append(path[0])
 		canvas.draw_polyline(path, Color(stroke, 0.78), 1.5)
-	for pt in points:
-		canvas.draw_circle(pt, 4.9, Color(stroke, 0.18))
-		Paint.diamond(canvas, pt, 3.4, stroke)
-		Paint.diamond(canvas, pt, 1.35, Color("fff0c6"))
+	for index in points.size():
+		var pt := points[index]
+		var tracked := index < occupied.size()
+		var filled := tracked and occupied[index]
+		var tone := Ink.JADE if filled else stroke
+		canvas.draw_circle(pt, 4.9, Color(tone, 0.18))
+		Paint.diamond(canvas, pt, 3.8, tone)
+		if tracked and not filled:
+			Paint.diamond(canvas, pt, 2.5, Color("142425"))
+		else:
+			Paint.diamond(canvas, pt, 1.35, Color("fff0c6"))

@@ -2,11 +2,12 @@ extends Control
 ## 一张不接收输入的山水画卷。驿路只读取画卷归一化标点，不接触地区中的位置、目标或路线。
 
 const Ink = preload("res://ui/ink.gd")
-const HOOF := [0, 1, 0, 3]
-const CONTACT := 0.91
+const Grid = preload("res://world/grid.gd")
+const Motion = preload("res://art/animation_library.gd")
+const HOOF := Motion.SIDESTEPS
 
 var _map: Texture2D
-var _horses: Array[Texture2D] = []
+var _horses: Dictionary = {}
 var _chart: Dictionary
 var _stops: Array[String] = []
 var _here := ""
@@ -16,16 +17,21 @@ var _elapsed := 0.0
 var _duration := 1.0
 var _progress := 0.0
 var _paths: Dictionary = {}
-var _left := false
+var _facing := Grid.Facing.EAST
+var _reachable: Array[String] = []
 
 
-func configure(host, current: String, places: Array[String]) -> void:
+func configure(host, current: String, places: Array[String], reachable: Array[String]) -> void:
 	_map = host.backdrop("map")
 	_chart = host.db.TRAVEL_ART
 	_here = current
 	_stops = places
-	for frame in HOOF:
-		_horses.append(host.horse_frame(frame))
+	_reachable = reachable
+	for facing in [Grid.Facing.SOUTH, Grid.Facing.EAST, Grid.Facing.NORTH]:
+		var frames: Array[Texture2D] = []
+		for step in HOOF:
+			frames.append(host.horse_frame(step, facing))
+		_horses[facing] = frames
 	resized.connect(_rebuild)
 	_rebuild()
 
@@ -38,20 +44,24 @@ func _point(pair: Array) -> Vector2:
 	return Vector2(pair[0], pair[1]) * size
 
 
-func _location(id: String) -> Vector2:
+## 站点印记和驿马落脚共用原画中的位置，名签另用同条记录的 sign。
+func anchor(id: String, sign := false) -> Vector2:
 	var mark := marker(id)
 	if mark.is_empty():
-		return size * 0.5
-	if mark.has("spur"):
-		return _point(mark.spur[0])
-	return _point(_chart.road[mark.link])
+		return Vector2.ZERO
+	var pair: Array = mark.sign if sign else (mark.spur[0] if mark.has("spur") else _chart.road[mark.link])
+	return Vector2(pair[0], pair[1])
+
+
+func _location(id: String) -> Vector2:
+	return anchor(id) * size
 
 
 func _rebuild() -> void:
 	_paths.clear()
 	if not _map or size.x <= 0.0 or size.y <= 0.0 or marker(_here).is_empty():
 		return
-	for id in _stops:
+	for id in _reachable:
 		if id == _here or marker(id).is_empty():
 			continue
 		_paths[id] = _path(marker(_here), marker(id))
@@ -95,7 +105,7 @@ func begin(target: String) -> bool:
 	_elapsed = 0
 	_progress = 0
 	_duration = clampf(path.get_baked_length() / maxf(1.0, size.x) * 2.8, 1.12, 2.08)
-	_left = _location(target).x < _location(_here).x
+	_facing = Grid.facing(_location(target) - _location(_here), _facing)
 	return true
 
 
@@ -123,9 +133,14 @@ func _draw() -> void:
 		if marker(id).is_empty():
 			continue
 		var spot := _location(id).round()
-		draw_circle(spot, 8.0, Color("432b20"))
-		draw_circle(spot, 6.0, Ink.JADE if id == _here else Color("fff2ab"))
-		draw_circle(spot, 2.5, Color("7d3c2d"))
+		var closed := id != _here and id not in _reachable
+		var tint := Ink.JADE if id == _here else (Ink.MUTED if closed else Color("fff2ab"))
+		draw_circle(spot, 9.0, Color("36241e"))
+		draw_circle(spot, 7.0, tint)
+		if closed:
+			draw_line(spot - Vector2(5, 0), spot + Vector2(5, 0), Ink.DEEP, 3.0)
+		else:
+			draw_circle(spot, 3.0, Color("7d3c2d"))
 		if id == _preview:
 			draw_arc(spot, 13.0, 0, TAU, 28, Color("ffe99a"), 2.0)
 	_mount(_paths.get(_destination))
@@ -149,19 +164,24 @@ func _mount(path: Curve2D) -> void:
 		var length := path.get_baked_length()
 		distance = length * _progress
 		feet = path.sample_baked(distance, true)
-		var heading := path.sample_baked(minf(length, distance + 5)) - path.sample_baked(maxf(0, distance - 5))
-		if absf(heading.x) > heading.length() * 0.31:
-			_left = heading.x < 0
+		# 以沿路相邻两段的实际切向辨朝向。近似斜向时保留上一个轴，避免弯道来回翻面。
+		var look := clampf(size.x * 0.012, 6.0, 16.0)
+		var heading := path.sample_baked(minf(length, distance + look)) - path.sample_baked(maxf(0.0, distance - look))
+		var bearing: Vector2 = Grid.BEARINGS[_facing]
+		if heading.dot(bearing) <= 0.0 or absf(heading.cross(bearing)) > heading.dot(bearing) * 1.18:
+			_facing = Grid.facing(heading, _facing)
 	if riding:
 		_dust(path, distance)
 	var side := clampf(size.x * 0.06, 44.0, 76.0)
 	var phase := fposmod(distance / (side * 1.58), 1.0)
 	var frame := floori(phase * HOOF.size()) if riding else 0
-	var lift := (1.0 - cos(phase * TAU * 2)) * 2.0 if riding else 0.0
+	var contact := Motion.animal_contact("horse", HOOF[frame], _facing)
+	var west := _facing == Grid.Facing.WEST
+	var horse: Texture2D = _horses[Grid.Facing.EAST if west else _facing][frame]
 	draw_set_transform(feet.round(), 0, Vector2(1.0, 0.25))
 	draw_circle(Vector2.ZERO, side * 0.35, Color("412715ad"))
-	draw_set_transform((feet - Vector2(0, lift)).round(), 0, Vector2(-1 if _left else 1, 1))
-	draw_texture_rect(_horses[frame], Rect2(-side * 0.5, -side * CONTACT, side, side), false)
+	draw_set_transform(feet.round(), 0, Vector2(-1 if west else 1, 1))
+	draw_texture_rect(horse, Rect2(-side * 0.5, -side * contact, side, side), false)
 	draw_set_transform(Vector2.ZERO)
 
 

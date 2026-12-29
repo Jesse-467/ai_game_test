@@ -12,6 +12,9 @@ const REFORM := "FLAG_T2_PURSUIT_DEFERRED"
 const JOINED := "FLAG_T2_DIANWEI_JOINED"
 const TIMER := "jiwu_ms"
 const MAX_MS := 30000
+const FARE := 30
+const LOG_READY := "FLAG_T2_TRAP_LOG"
+const ROPE_READY := "FLAG_T2_TRAP_ROPE"
 var _fraction := 0.0
 
 
@@ -70,7 +73,11 @@ func _farm() -> void:
 		["t2_father", "老夫妻跪在独轮车旁", "小恩公快走吧！求您别再来了！王员外刚带人放了狠话——抓不到您，今晚就勾结县兵来烧俺全村、拿俺全家下大狱抵命！咱连耕牛都不敢要了，只能连夜逃荒保命啊……"],
 		["xu_fu_t2", "握剑的手猛然一颤·白衣染尘", "[SHAKE:L]……怎么会这样？我明明……我明明是替你们出头、替你们讨公道啊……"],
 		["su_qingyi", "扶起农妇·字字如钟", "徐公子，一剑杀贪官固然痛快。可当官府派兵屠村泄愤时，公子的一把剑，能护住城西这百十口老小吗？"],
-	], [["写信托荀彧庇护，赠三十文盘缠", _shelter], ["劝徐福莫忘初心，凡事还须慎思", "t2_reflection"]])
+	], [
+		["写信托荀彧庇护，赠三十文盘缠（现有 {purse} 文）", _shelter],
+		["劝徐福莫忘初心，凡事还须慎思", "t2_reflection"],
+		["暂缓决定，稍后再来", ""],
+	], {}, _purse)
 	say("t2_protection", "T2_S08", [
 		["protagonist", "递上亲笔信与盘缠", "老丈莫慌！拿着这封信与盘缠去城北颍川书院找荀文若公子，书院庄园里王员外绝不敢动你们一根毫毛！"],
 		["xu_fu_t2", "望着老夫妻离去·抱拳长揖", "林兄既有剑胆，又有筹谋大局之心！徐福今日方知，匹夫一怒血溅五步，救不了天下苍生……待风波稍息，我便折节收剑，去书院苦读经史兵法！"],
@@ -95,10 +102,14 @@ func _visit(barrow: bool) -> void:
 		go("t2_farm")
 
 
+func _purse() -> Dictionary:
+	return {"purse": str(state.silver)}
+
+
 func _shelter() -> void:
-	if state.silver < 30:
+	if state.silver < FARE:
 		flow.save()
-		flow.toast("不够三十文，可暂去筹措，或回农舍另作打算。")
+		flow.toast("盘缠还差 %d 文，可去演武场筹措，或回农舍另作打算。" % (FARE - state.silver))
 		return
 	go("t2_protection")
 
@@ -106,7 +117,7 @@ func _shelter() -> void:
 func _awaken(shelter: bool) -> void:
 	if shelter:
 		mark("FLAG_T2_FARM_SHELTER")
-		prize(50, -30)
+		prize(50, -FARE)
 		Rewards.bond_all(state, 5)
 	else:
 		prize(35)
@@ -135,7 +146,11 @@ func _encampment() -> void:
 	], _first_drink, {}, _wine_words)
 	ask("t2_offer_wine", "T2_S10", [
 		["dian_wei", "拍了拍石墩", "林兄弟，坐！"],
-	], [["同典壮士饮一杯", _drink], ["这回不饮，听听山下动静", "t2_gong"]])
+	], [
+		["同典壮士饮一杯", _drink],
+		["这回不饮，听听山下动静", "t2_gong"],
+		["先放下酒碗，稍后再会", ""],
+	])
 	say("t2_arm_wrestle", "T2_S10", [
 		["mo_heng", "手腕被按在石桌上", "[SHAKE:L]哎哎，慢着！这双胳膊里莫不是藏着两架绞盘？"],
 		["dian_wei", "拍着大腿哈哈大笑", "痛快！你们这帮江湖朋友对俺胃口！"],
@@ -183,8 +198,8 @@ func recover() -> bool:
 func _defenses() -> void:
 	point("t2_log", START, ESCAPE, _trap.bind(true))
 	point("t2_rope", START, ESCAPE, _trap.bind(false))
-	sites.verbs("t2_log", {"FLAG_T2_TRAP_LOG": "已备"})
-	sites.verbs("t2_rope", {"FLAG_T2_TRAP_ROPE": "已备"})
+	sites.verbs("t2_log", {LOG_READY: "已备"})
+	sites.verbs("t2_rope", {ROPE_READY: "已备"})
 	point("t2_pursuit", START, ESCAPE, "t2_pursuit", 4.0)
 	say("t2_gong", "T2_S10", [
 		["mo_heng", "山下锣声犬吠齐起·搓手坏笑", "[EMOTE:!]硬拼多累！林昭、赵云，趁他们还没爬上窄道，跟我去坡口架两个小玩意儿招待他们！", "SFX_ALARM_GONG"],
@@ -194,20 +209,20 @@ func _defenses() -> void:
 		["protagonist", "盯紧领头的快手", "{command}"],
 		["dian_wei", "两柄铁戟横扫而出", "[FLASH:GOLD][SHAKE:H]哈哈！俺倒要看看，谁能拿俺换那千金！"],
 	], fight("t2_dianwei_pursuit", ESCAPE, "t2_hunter", {
-		"guests": ["dian_wei"], "retry": "t2_pursuit", "fallback": Vector2i(61, 31),
+		"guests": ["dian_wei"], "retry": "t2_pursuit", "fallback": sites.cell_for("t2_dianwei") + Vector2i.DOWN,
 		"on_win": _clear_timer, "on_withdraw": _regroup.bind(false), "on_loss": _regroup.bind(true),
 		"hint": "墨衡　滚木、绊索都备好了，咱们守住窄道再战！",
 		"unresolved": {
-			"FLAG_T2_TRAP_LOG": "墨衡　山道这么窄，硬拼干啥？先看看坡口能用的物件。",
-			"FLAG_T2_TRAP_ROPE": "墨衡　拿住山坡还不够，还得想办法拦住他们的马。"
+			LOG_READY: "墨衡　山道这么窄，硬拼干啥？先看看坡口能用的物件。",
+			ROPE_READY: "墨衡　拿住山坡还不够，还得想办法拦住他们的马。"
 		},
 		"waiting": "典韦　追兵就在酒棚南面那条窄道上，待你整备好了，咱们一同迎敌！"
 	}), {"encounter": "t2_dianwei_pursuit"}, _ambush_words)
 
 
 func _ambush_words() -> Dictionary:
-	var log_ready := has("FLAG_T2_TRAP_LOG")
-	var rope_ready := has("FLAG_T2_TRAP_ROPE")
+	var log_ready := has(LOG_READY)
+	var rope_ready := has(ROPE_READY)
 	var command := "子龙，与我护住窄道！"
 	if log_ready and rope_ready:
 		command = "[SHAKE:H]斩绳！滚木下来了，前排也叫铁索绊住了！"
@@ -244,13 +259,15 @@ func _clear_timer(_encounter: Dictionary) -> void:
 
 
 func _trap(log_frame: bool) -> void:
-	var key := "FLAG_T2_TRAP_LOG" if log_frame else "FLAG_T2_TRAP_ROPE"
+	var key := LOG_READY if log_frame else ROPE_READY
 	if has(key):
 		flow.bubble("机关已经扣好。")
 	elif number(TIMER) <= 0:
 		flow.bubble("墨衡　追兵已经冲上来，来不及再布机关了！")
 	else:
 		discover(key, "墨衡　滚木架的楔子拆下来了，拉绳留给你！" if log_frame else "林昭　铁索已经扣紧，枯草一盖就看不出来了。")
+		if has(LOG_READY) and has(ROPE_READY):
+			flow.toast("两处机关就绪，可往酒棚南面的窄道迎敌。")
 
 
 func observe(_cell: Vector2i, delta: float) -> bool:
@@ -272,7 +289,8 @@ func observe(_cell: Vector2i, delta: float) -> bool:
 
 func status_line() -> String:
 	if place == HILLS and has(START) and not has(ESCAPE) and number(TIMER) > 0:
-		return "山下锣声渐近　%d 息" % ceili(number(TIMER) / 1000.0)
+		var armed := int(has(LOG_READY)) + int(has(ROPE_READY))
+		return "机关 %d/2　追兵 %d 息" % [armed, ceili(number(TIMER) / 1000.0)]
 	return ""
 
 
@@ -330,11 +348,11 @@ func guide() -> Array:
 	if not has("FLAG_T2_WINE_OFFER"):
 		return ["t2_dianwei", "往溪畔猎户酒棚寻典韦"]
 	if not has(START):
-		return ["t2_dianwei_wine", "看看酒棚里典韦递来的酒碗"]
+		return ["t2_dianwei_wine", "回溪畔酒棚，看看典韦递来的酒碗"]
 	if not has(ESCAPE):
-		if number(TIMER) <= 0 or (has("FLAG_T2_TRAP_LOG") and has("FLAG_T2_TRAP_ROPE")):
+		if number(TIMER) <= 0 or (has(LOG_READY) and has(ROPE_READY)):
 			return ["t2_pursuit", "到酒棚南面的窄道，迎击山下追兵"]
-		return ["", "备守山道，或直赴窄道迎击追兵"]
+		return ["", "趁追兵未至在坡口设伏\n也可直赴酒棚南面的窄道迎敌"]
 	if not has("CLUE_T2_PAW"):
 		return ["t2_paw", "循峡谷小道寻找猛虎踪迹"]
 	if not has("CLUE_T2_FUR"):

@@ -58,6 +58,25 @@ func product(entry: Dictionary) -> Dictionary:
 	return _db.EQUIPMENT.get(entry.id, {})
 
 
+## 只对当时、当地的在售目录分栏。「可购」要求物品、钱和容量同时符合结账规则。
+func shelves(state: Dictionary, shop_id: String) -> Dictionary:
+	var result := {"all": [], "available": [], "gear": [], "remedy": [], "other": []}
+	for entry in stock(state, shop_id):
+		var item := product(entry)
+		if item.is_empty() or item.get("price", -1) < 0:
+			continue
+		result.all.append(item)
+		if limit(state, item).is_empty():
+			result.available.append(item)
+		if item.has("slot"):
+			result.gear.append(item)
+		elif item.has("preparation") or item.has("effect"):
+			result.remedy.append(item)
+		else:
+			result.other.append(item)
+	return result
+
+
 func description(item: Dictionary) -> String:
 	if item.has("preparation"):
 		return Benefits.medicine_description(item.preparation, _db.BATTLE_TUNING)
@@ -107,22 +126,43 @@ func doses(state: Dictionary, item: Dictionary) -> int:
 	return 1 + Preparations.reserve_count(state, item.preparation)
 
 
-func purchase(state: Dictionary, shop_id: String, id: String) -> Outcome:
+## 查价与付款共用这一份拒绝原因。货郎斟酒仍在席间确认后由饮食服务独立结账。
+func limit(state: Dictionary, item: Dictionary) -> String:
+	if owned(state, item):
+		return "此物已售罄。" if item.get("type") == "item" else "队中已持有【%s】。" % item.name
+	if state.silver < item.price:
+		return "银钱不足，尚差 %d 文。" % (item.price - state.silver)
+	if item.has("slot") and not Inventory.has_space(state):
+		return "行囊已满，这件装备先替你留着。"
+	if item.get("type") == "item" and item.get("amount", 1) > Limits.QUANTITY - Stock.count(state, item.id):
+		return "行囊中的【%s】已放满。" % item.name
+	if item.get("expGain", 0) > Limits.QUANTITY - state.exp:
+		return "修为已满，先去精进武学吧。"
+	if item.has("artBonus"):
+		var hero := Party.find(state, "protagonist")
+		if hero.is_empty():
+			return "此卷须林昭亲自研读。"
+		for key in item.artBonus:
+			if item.artBonus[key] > Limits.TRAINING - hero.arts.get(key, 0):
+				return "此卷已读不出新意，留待他人吧。"
+	return ""
+
+
+func purchase(state: Dictionary, shop_id: String, id: String, actor_id := "") -> Outcome:
 	for entry in stock(state, shop_id):
 		if entry.id != id:
 			continue
 		var item := product(entry)
 		if item.is_empty() or item.get("price", -1) < 0:
 			return Outcome.new()
+		if not actor_id.is_empty() and entry.type != "equip":
+			return Outcome.new()
 		if item.has("dining"):
 			# 饮食由三令面板决定是否付款，不能绕过选择直接结账。
 			return Outcome.new()
-		if owned(state, item):
-			if entry.type == "item":
-				return Outcome.new(false, "此物已售罄。")
-			return Outcome.new(false, "队中已持有【%s】。" % item.name)
-		if state.silver < item.price:
-			return Outcome.new(false, "银钱不足，尚差 %d。" % (item.price - state.silver))
+		var refusal := limit(state, item)
+		if not refusal.is_empty():
+			return Outcome.new(false, refusal)
 		if item.has("preparation"):
 			return _prepare(state, item)
 		if entry.type == "item":
@@ -130,11 +170,13 @@ func purchase(state: Dictionary, shop_id: String, id: String) -> Outcome:
 		if entry.type == "consumable":
 			return _use(state, item)
 		if entry.type == "equip":
-			if not Inventory.has_space(state):
-				return Outcome.new(false, "行囊已满，这件装备先替你留着。")
+			if not _bag.receive(state, id, actor_id):
+				return Outcome.new()
 			state.silver -= item.price
-			state.inventory.append(id)
-			return Outcome.new(true, "购得【%s】，可按 C 打开行囊穿戴。" % item.name, "arrayActivate")
+			var receipt := "购得【%s】，已收入行囊。" % item.name
+			if not actor_id.is_empty():
+				receipt = "购得【%s】，%s已穿戴。" % [item.name, Party.find(state, actor_id).name]
+			return Outcome.new(true, receipt, "arrayActivate")
 	return Outcome.new()
 
 
@@ -158,13 +200,6 @@ func _prepare(state: Dictionary, item: Dictionary) -> Outcome:
 func _use(state: Dictionary, item: Dictionary) -> Outcome:
 	var hero := Party.find(state, "protagonist")
 	var bonuses: Dictionary = item.get("artBonus", {})
-	if not bonuses.is_empty() and hero.is_empty():
-		return Outcome.new()
-	if item.get("expGain", 0) > Limits.QUANTITY - state.exp:
-		return Outcome.new(false, "修为已满，先去精进武学吧。")
-	for key in bonuses:
-		if bonuses[key] > Limits.TRAINING - hero.arts.get(key, 0):
-			return Outcome.new(false, "此卷已读不出新意，留待他人吧。")
 	state.silver -= item.price
 	state.exp += item.get("expGain", 0)
 	for key in bonuses:

@@ -18,10 +18,13 @@ func install() -> void:
 	point("t5_cellar", [READY, "!" + HELD], "FLAG_T5_CELLAR_OPEN", "t5_boards")
 	point("t5_pill", ["FLAG_T5_CELLAR_OPEN", "!" + HELD], "FLAG_T5_BRIDGE_ELIXIR", "t5_pill")
 	point("t5_zhangliao", READY, VANGUARD, _pursued, 4.5)
-	point("t5_lubu", VANGUARD, HELD, "t5_lubu", 4.5)
+	point("t5_lubu", VANGUARD, HELD, "t5_hold_again", 4.5)
 	point("t5_fuse", HELD, BROKEN, "t5_rope")
 	gathering("t5_feast", "t5_banquet_wine", BROKEN, DONE, "t5_feast", false, flow.season_prompt)
 	sites.verbs("t5_feast", {DONE: "启程"})
+	sites.notice("t5_stakes", "墨衡　雪里露出半截旧木桩，还挺结实。", "", 2.5)
+	sites.notice("t5_stream", "赵云　这一带的蹄印，全朝着水边。", "", 3.0)
+	sites.notice("t5_cellar", "林昭　脚下这块木板，踩上去声音不对。", "SFX_TWIG_SNAP", 2.0)
 	_prepare()
 	_chase()
 	_torch()
@@ -71,11 +74,11 @@ func _crossed_safely() -> void:
 
 func _cellar() -> void:
 	flow.sound("SFX_WOOD_BREAK")
-	discover("FLAG_T5_CELLAR_OPEN", "林昭　木板底下果然藏着地窖！")
+	discover("FLAG_T5_CELLAR_OPEN", "林昭　西边露出地窖入口了，进去看看！")
 
 
 func _medicine() -> void:
-	discover("FLAG_T5_BRIDGE_ELIXIR", "苏清漪　药已服下，待会儿能多撑一阵。")
+	discover("FLAG_T5_BRIDGE_ELIXIR", "苏清漪　大家都服下虎骨续命丹了。这药能在守桥时护住心脉。")
 
 
 func _chase() -> void:
@@ -84,20 +87,33 @@ func _chase() -> void:
 	], _crossed_safely, {"prelude_ms": 680}, _farewell)
 	say("t5_zhangliao", "T5_S05", [
 		["t5_general", "撕开雪幕·钩镰长戟横挥", "[SHAKE:M][FX:spear_thrust@adversary]奉温侯军令！交出刺客曹操，饶尔等不死！"],
-	], fight("t5_zhangliao_duel", VANGUARD, "t5_lubu", {"retry": "t5_zhangliao"}),
+	], fight("t5_zhangliao_duel", VANGUARD, "t5_lubu", {
+		"retry": "t5_zhangliao", "waiting": "赵云　孟德兄已先行。等大伙儿备妥了，到桥头截住张辽。",
+	}),
 		{"encounter": "t5_zhangliao_duel", "prelude_ms": 340})
-	say("t5_lubu", "T5_S05", [
-		["zhao_yun", "银枪压住敌戟·骤然抬头", "好快的马！"],
-		["t5_lord", "{charge}·方天画戟横指", "[FLASH:RED][SHAKE:H]文远退下。区区几个江湖蝼蚁，也敢挡我吕奉先的赤兔马？——今天，连曹操带你们，全给我碎尸桥下！", "SFX_HEAVY_STOMP"],
-		["{planner}", "冷汗滑落·沉声喝令", "此人武力冠绝天下，万不可与他死拼！诸位——墨衡与典韦死守阵前，苏姑娘与吴普护住大家气血。只要{where}撑住他三回合，趁隙炸断桥索，孟德兄便能彻底脱险！"],
-	], fight("t5_boss_lubu_hold", HELD, _evacuate, {
-		"retry": "t5_lubu", "fallback": Vector2i(44, 53), "on_win": _honour,
+	# 初战紧接张辽，溪边告警也立即接敌。仅撤回布阵或败退后亲自重返桥头才询问。
+	var defend := fight("t5_boss_lubu_hold", HELD, _evacuate, {
+		"retry": "t5_lubu", "fallback": sites.cell_for("t5_campfire"), "on_win": _honour,
 		"hint": "墨衡　先退回桥西。别跟吕布拼力气，守住桥头就好。",
+		"waiting": "赵云　张辽不会再来了。待会儿到桥头，专心对付吕布。",
 		"unresolved": {
 			"FLAG_T5_BRIDGE_STAKES": "墨衡　桥西道窄，想办法拦住他们的马！",
 			"FLAG_T5_BRIDGE_ELIXIR": "墨衡　先退回桥西。雪下埋着不少旧物，先弄清哪样能派上用场。"
 		}
-	}), {"encounter": "t5_boss_lubu_hold", "prelude_ms": 620}, _pursuit_words)
+	})
+	say("t5_lubu", "T5_S05", [
+		["zhao_yun", "银枪压住敌戟·骤然抬头", "好快的马！"],
+		["t5_lord", "{charge}·方天画戟横指", "[FLASH:RED][SHAKE:H]文远退下。区区几个江湖蝼蚁，也敢挡我吕奉先的赤兔马？——今天，连曹操带你们，全给我碎尸桥下！", "SFX_HEAVY_STOMP"],
+		["{planner}", "冷汗滑落·沉声喝令", "此人武力冠绝天下，万不可与他死拼！诸位——墨衡与典韦死守阵前，苏姑娘与吴普护住大家气血。只要{where}撑住他三回合，趁隙炸断桥索，孟德兄便能彻底脱险！"],
+	], defend, {"encounter": "t5_boss_lubu_hold", "prelude_ms": 620}, _pursuit_words)
+	ask("t5_hold_again", "T5_S05", [
+		["zhao_yun", "银枪横在桥头", "张辽已退。守住三回合，便能掩护孟德兄脱身！"],
+	], [["迎战吕布", defend], ["再听守桥之策", "t5_lubu"], ["退回桥西整备", _regroup]])
+
+
+func _regroup() -> void:
+	sites.hold("t5_lubu")
+	flow.save()
 
 
 ## 伏兵也可能被饮马溪边的动静引来。与骑乘镜头共用桥面范围，不在溪旁称已经过桥。
@@ -132,7 +148,7 @@ func _evacuate() -> void:
 func _torch() -> void:
 	ask("t5_rope", "T5_S05", [
 		["mo_heng", "攥紧东岸火绳", "{held}大伙儿都到了！"],
-	], [["待众人过桥，猛拉火绳", "t5_explosion"]], {}, _result)
+	], [["猛拉火绳，断绝归路", "t5_explosion"], ["暂缓引燃", ""]], {}, _result)
 	say("t5_explosion", "T5_S05", [
 		["mo_heng", "桥拱崩裂·乱石截断马蹄", "[SHAKE:H][FLASH:WHITE]桥断了！走，去陈留！"],
 	], _crossed, {"prelude_ms": 510})
@@ -143,7 +159,7 @@ func _result() -> Dictionary:
 
 
 func _crossed() -> void:
-	complete(BROKEN, "敢撼温侯！得温侯战魂佩，另获修为 +350。" if has(HEROIC) else "追骑已断，赶往陈留义军大营。")
+	complete(BROKEN, "敢撼温侯！追骑已断，赴东营与孟德会合。" if has(HEROIC) else "追骑已断，赶往陈留义军大营。")
 
 
 func _next() -> void:
@@ -168,6 +184,8 @@ func barred(cell: Vector2i) -> String:
 	if has(BROKEN) and not grounds.east_bank.has_point(cell) and grounds.east_bank.has_point(position):
 		return "墨衡　桥拱已塌，往东便是陈留。"
 	if grounds.defence.has_point(cell) and not has(HELD):
+		if has(CROSSED):
+			return "赵云　孟德兄已过桥，先挡下这拨追骑！"
 		return "赵云　先让孟德兄过桥，追骑由我们挡住！"
 	if grounds.cellar.has_point(cell) and not has("FLAG_T5_CELLAR_OPEN"):
 		return "驿亭这头已被旧砖封住。"
@@ -178,9 +196,11 @@ func guide() -> Array:
 	if not has(READY):
 		return ["t5_campfire", "护送曹操到陈留桥西官道，查看雪中火光"]
 	if not has(VANGUARD):
+		if has(CROSSED):
+			return ["t5_zhangliao", "孟德已先行，回桥头击退张辽"]
 		return ["", "雪夜桥西 · 先行筹备，或直接在桥头断后"]
 	if not has(HELD):
-		return ["t5_lubu", "守住桥头，掩护曹操脱险"]
+		return ["t5_lubu", "张辽已退，可在桥西整备后再战吕布"]
 	if not has(BROKEN):
 		return ["t5_fuse", "撤至桥东，亲手拉动墨衡留下的火绳"]
 	if has(DONE):

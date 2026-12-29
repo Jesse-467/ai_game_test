@@ -4,6 +4,7 @@ extends RefCounted
 const Flow = preload("res://story/story_flow.gd")
 const Rewards = preload("res://story/rewards.gd")
 const ShiReturn = preload("res://story/shi_return.gd")
+const InnPlan = preload("res://world/regions/inn_plan.gd")
 const Lines = preload("res://story/content/prologue.gd")
 const Spring = preload("res://story/content/village.gd")
 
@@ -111,19 +112,25 @@ func _start_ambush() -> void:
 
 func _lost_ambush(_encounter: Dictionary) -> void:
 	var flags: Dictionary = _flow.state.worldFlags
-	var drank := _flow.has_flag("FLAG_T0_WINE_SETTLED") and not _flow.has_flag("FLAG_T0_SPOTTED_POISON") \
+	var settled := _flow.has_flag("FLAG_T0_WINE_SETTLED")
+	var drank := settled and not _flow.has_flag("FLAG_T0_SPOTTED_POISON") \
 		and not _flow.has_flag("FLAG_T0_REFUSED_WINE") and not _flow.has_flag("FLAG_T0_COUNTER_POISONED")
 	flags.erase("FLAG_T0_WINE_SETTLED")
 	flags.erase("FLAG_T0_SPOTTED_POISON")
 	flags.erase("FLAG_T0_REFUSED_WINE")
 	flags.erase("FLAG_T0_COUNTER_POISONED")
-	_flow.relocate(Vector2i(47, 33))
+	_flow.relocate(InnPlan.FRONT.get_center() + Vector2i.UP)
 	if drank:
 		_flow.save(RECOVERY)
 		resume_pending()
 	else:
 		_flow.save()
-		_flow.toast("暂退客栈休整。")
+		if not settled:
+			_flow.bubble("苏清漪　门外脚步声果然有蹊跷。先回店里打听打听。")
+		elif not _flow.state.openedChests.get("chest_sword", false):
+			_flow.bubble("苏清漪　先回店里歇一歇。师父留下的机簧箱还没开呢。")
+		else:
+			_flow.toast("退回醉雪客栈。西桌仍有酒，可另作打算。")
 
 
 func _won_ambush(encounter: Dictionary, growth: Array) -> void:

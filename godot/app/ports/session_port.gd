@@ -31,5 +31,9 @@ func sound(key: String) -> void:
 	_session.services.audio.play(key)
 
 
+func using_gamepad() -> bool:
+	return _session.services.using_gamepad
+
+
 func toast(message: String) -> void:
 	_session.services.notices.send(message)

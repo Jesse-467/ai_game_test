@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle/view/aim_note.gd" id="1"]
+
+[node name="AimNote" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 3
+script = ExtResource("1")
+
+[node name="Subject" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "玄符道人"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Scope" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "影响 1 人   ·   起手余气 1"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Effect" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = "平击损血 45–66"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Tactic" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "命中可断蓄力"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "回车出手   ·   Esc 收招"
+horizontal_alignment = 1
+clip_text = true

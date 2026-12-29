@@ -19,6 +19,7 @@ var side: String
 var point: Vector2i
 var unit: Dictionary = {}
 var deploying := false
+var reading := false
 var slot := false
 var focused := false
 var picked := false
@@ -94,6 +95,8 @@ func set_preview(valid: bool, area: bool, supportive: bool, keyed: bool, placing
 	_can_dispel = dispel and living and (valid or area) and Conditions.has_boon(unit)
 	var actionable: bool = legal or (living and (deploying or inspectable)) or _placing
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if actionable else Control.CURSOR_ARROW
+	if living and not actionable:
+		mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
 	mouse_filter = Control.MOUSE_FILTER_STOP if living or _placing else Control.MOUSE_FILTER_IGNORE
 	queue_redraw()
 
@@ -102,12 +105,18 @@ func pointer_active(enabled: bool) -> void:
 	_hover = enabled
 
 
+func preview_hp(change: Vector2i) -> void:
+	_readout.hp_preview = change
+
+
 func _status_hint() -> String:
 	if unit.is_empty() or unit.hp <= 0:
 		return ""
 	var hints := PackedStringArray(["%s   气血 %d/%d   真气 %d/%d" % [unit.name, unit.hp, unit.maxHp, unit.qi, unit.maxQi]])
 	if deploying:
 		hints.append("%s · 开局预览，尚未计入行动前的回复" % Paint.station(unit))
+		if unit.has("openingRank"):
+			hints.append("首轮第 %d 位行动" % unit.openingRank)
 	if unit.immuneKnockback:
 		hints.append("岿然不动 · 免疫击退")
 	if unit.immuneStun:
@@ -145,9 +154,16 @@ func _has_point(local: Vector2) -> bool:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and not _hover and not reading \
+			and not event.relative.is_zero_approx() and _has_point(event.position):
+		# 用方向键换过人，鼠标仍在原人物上。只在指针确实移动后将控制权交还给鼠标。
+		_hover_changed(true)
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		accept_event()
 		if event.pressed:
+			if not _hover and not reading:
+				_hover_changed(true)
 			_pressed = true
 		else:
 			var activate := _pressed and _has_point(event.position)
@@ -156,8 +172,12 @@ func _gui_input(event: InputEvent) -> void:
 				chosen.emit(side, point.y, point.x)
 
 
+func release_pointer() -> void:
+	_pressed = false
+
+
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	if not deploying or side != "player" or unit.is_empty():
+	if not _pressed or reading or not deploying or side != "player" or unit.is_empty():
 		return null
 	_pressed = false
 	var preview := DRAG_TOKEN.instantiate() as CenterContainer
@@ -167,7 +187,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	return deploying and side == "player" and data is Dictionary and data.get("from_cell") is Vector2i \
+	return not reading and deploying and side == "player" and data is Dictionary and data.get("from_cell") is Vector2i \
 			and data.get("unit_id") is String and not data.unit_id.is_empty()
 
 

@@ -1,0 +1,164 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/travel_reader.gd" id="1_reader"]
+
+[node name="TravelReader" type="ColorRect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.018, 0.048, 0.067, 0.68)
+script = ExtResource("1_reader")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cover" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(1080, 682)
+mouse_filter = 0
+
+[node name="Inset" type="MarginContainer" parent="Center/Cover"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_top = 29
+theme_override_constants/margin_bottom = 25
+mouse_filter = 2
+
+[node name="Paper" type="VBoxContainer" parent="Center/Cover/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 17
+mouse_filter = 2
+
+[node name="Top" type="HBoxContainer" parent="Center/Cover/Inset/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 19
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Center/Cover/Inset/Paper/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.79, 0.49, 1)
+theme_override_font_sizes/font_size = 39
+text = "灯下回想"
+mouse_filter = 2
+
+[node name="Subtitle" type="Label" parent="Center/Cover/Inset/Paper/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.79, 0.69, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Close" type="Button" parent="Center/Cover/Inset/Paper/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(128, 44)
+text = "合卷　Esc"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Rule" type="HSeparator" parent="Center/Cover/Inset/Paper"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Leaves" type="HBoxContainer" parent="Center/Cover/Inset/Paper"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+mouse_filter = 2
+
+[node name="Contents" type="VBoxContainer" parent="Center/Cover/Inset/Paper/Leaves"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+mouse_filter = 2
+
+[node name="Illustration" type="TextureRect" parent="Center/Cover/Inset/Paper/Leaves/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 140)
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Index" type="VBoxContainer" parent="Center/Cover/Inset/Paper/Leaves/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 9
+mouse_filter = 2
+
+[node name="Spring" type="Control" parent="Center/Cover/Inset/Paper/Leaves/Contents"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Marker" type="Label" parent="Center/Cover/Inset/Paper/Leaves/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65,0.81,0.74,1)
+mouse_filter = 2
+
+[node name="Binding" type="VSeparator" parent="Center/Cover/Inset/Paper/Leaves"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Text" type="RichTextLabel" parent="Center/Cover/Inset/Paper/Leaves"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/normal_font_size = 21
+theme_override_constants/line_separation = 6
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.01, 0.04, 0.07, 0.76)
+autowrap_mode = 3
+scroll_active = true
+
+[node name="Foot" type="HBoxContainer" parent="Center/Cover/Inset/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="Instructions" type="Label" parent="Center/Cover/Inset/Paper/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.86,0.81,0.68,1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="First" type="Button" parent="Center/Cover/Inset/Paper/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(100, 40)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "卷首"
+
+[node name="Last" type="Button" parent="Center/Cover/Inset/Paper/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(100, 40)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "卷末"

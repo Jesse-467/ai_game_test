@@ -117,7 +117,7 @@ func reset_mix() -> void:
 	_field_gain = 1.0
 
 
-func advance(delta: float) -> void:
+func advance(delta: float, music: float, ambience: float) -> void:
 	_hold = maxf(0.0, _hold - delta)
 	_scan -= delta
 	if _scan <= 0 and _pinned.is_empty():
@@ -130,7 +130,7 @@ func advance(delta: float) -> void:
 	var rate := 15.0 if target < _level else 1.3
 	_level = move_toward(_level, target, rate * delta)
 	for deck in _decks:
-		deck.advance(delta, _level, _wanted)
+		deck.advance(delta, _level, _wanted, music, ambience)
 
 
 func _cross() -> void:

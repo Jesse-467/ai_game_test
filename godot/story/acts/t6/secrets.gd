@@ -2,6 +2,8 @@ extends "res://story/acts/section.gd"
 ## 洛阳剑冢与函谷两处隐事。未曾发现不提示，亲历过的踪迹只在辞行时回顾。
 const BROOK := ["t6_bend_a", "t6_bend_b", "t6_bend_c"]
 const TURNS := ["FLAG_T6_BROOK_ONE", "FLAG_T6_BROOK_TWO", "FLAG_T6_BROOK_THREE"]
+const EARSHOT := 7
+const NEAR_STREAM := 3
 const TOMB := "FLAG_T6_TOMB_OPEN"
 const VAULT := "FLAG_T6_VAULT_OPEN"
 const INSPECTED := "FLAG_T6_FORT_INSPECTED"
@@ -59,7 +61,7 @@ func _hermit() -> void:
 	for i in TURNS.size():
 		var prerequisite: String = TURNS[i - 1] if i > 0 else ""
 		point(BROOK[i], prerequisite, TURNS[i], _turn.bind(i), 1.65)
-		sites.notice(BROOK[i], "", "brook_distant", 7.0)
+		sites.notice(BROOK[i], "", "brook_distant", EARSHOT)
 	point("t6_xuanzhen", TURNS[2], "FLAG_T6_TAIJI", "t6_taiji", 4.0)
 	say("t6_taiji", "T6_SIDE_05", [
 		["{guest}", "望着老道扫叶的脚步", "前辈步步合乎天地玄机，晚辈冒昧，想向前辈请教一招。"],
@@ -92,6 +94,22 @@ func _guest() -> Dictionary:
 	return {"guest": "dian_wei", "motion": "好一双铁戟。且看老道如何奉还！"}
 
 
+## 循溪隐事没有指路点。水声远近也以短句呈现，静音时仍可靠步行辨别。
+func status_line() -> String:
+	if place != "hangu" or has(TURNS[-1]):
+		return ""
+	for i in TURNS.size():
+		if has(TURNS[i]):
+			continue
+		var distance := position.distance_squared_to(sites.cell_for(BROOK[i]))
+		if distance <= NEAR_STREAM * NEAR_STREAM:
+			return "石阶旁 · 水声清晰"
+		if distance <= EARSHOT * EARSHOT:
+			return "竹林间 · 隐约有溪声"
+		break
+	return ""
+
+
 func _vault() -> void:
 	point("t6_bronze_gate", "", VAULT, _mechanism)
 	point("t6_sand_table", VAULT, "FLAG_T6_HAN_VAULT_WON", "t6_han", Rect2i(-4, -4, 9, 9))
@@ -107,11 +125,13 @@ func _vault() -> void:
 
 
 func _mechanism() -> void:
-	if inspect_stat("mo_heng", "arts", "mechanism") < GEAR_REQUIRED:
+	var ability := inspect_stat("mo_heng", "arts", "mechanism")
+	if ability < GEAR_REQUIRED:
 		if not has(INSPECTED):
 			mark(INSPECTED)
 			flow.save()
-		flow.bubble("墨衡　青铜门枢精巧得很，眼下还打不开。等我的机关造诣再进一层。")
+		flow.bubble("墨衡　青铜门枢精巧得很，待我再琢磨琢磨。")
+		flow.toast("墨衡 · 机关 %d/%d，尚差 %d 点。可调整装备后再试。" % [ability, GEAR_REQUIRED, GEAR_REQUIRED - ability])
 		return
 	flow.sound("gate_chain")
 	discover(VAULT, "墨衡　开了！废堡底下藏着一间石室。")
@@ -146,6 +166,6 @@ func barred(cell: Vector2i) -> String:
 	if place == "hangu":
 		if not has(VAULT) and grounds.old_fort.has_point(cell):
 			return "旧垒断墙挡住了去路。"
-		if not has(TURNS[2]) and grounds.bamboo.has_point(cell):
+		if not has(TURNS[-1]) and grounds.bamboo.has_point(cell):
 			return "青雾锁山，竹影间不辨去路。"
 	return ""

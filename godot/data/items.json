@@ -243,16 +243,19 @@
         "encounters":{"t5_boss_lubu_hold":["t5_rider_1","t5_rider_2"]}, "after":"冰凉的水掠过唇边，你抬头望向桥头。"
       },
       "t5_banquet_wine": {
+        "talkOnly":true,
         "name":"陈留雪宴", "source":"陈留 · 义军大营", "icon":"exp_wine", "verb":"饮用",
         "scene":"帐外雪落无声，曹操亲自斟满一碗温酒，双手递来。",
         "settled":"FLAG_T5_BANQUET_WINE_SETTLED", "after":"你举碗相谢。雪夜炉边，杯中映出一片赤红。"
       },
       "t6_feast_wine": {
+        "talkOnly":true,
         "name":"诸侯席上酒", "source":"酸枣 · 会盟大帐", "icon":"exp_wine", "verb":"饮用",
         "scene":"酒盏沿长案依次传来，帐里的管弦暂时歇了。",
         "settled":"FLAG_T6_FEAST_WINE_SETTLED", "after":"饮过一盏，你把酒器轻轻搁回长案。"
       },
       "t6_oath_wine": {
+        "talkOnly":true,
         "name":"长夜对饮", "source":"洛阳 · 西郊营火", "icon":"exp_wine", "verb":"饮用",
         "scene":"赵云握着枪布的手停了停，腾出一片地方，等你在火边坐下。",
         "settled":"FLAG_T6_OATH_WINE_SETTLED", "after":"两只粗陶碗轻轻一碰。营火明灭，映着那杆熟悉的银枪。"
@@ -271,6 +274,7 @@
         "settled":"FLAG_T7_JIAXU_TEA_SETTLED", "after":"茶味清淡，贾诩隔着袅袅水汽向你颔首。"
       },
       "t7_farewell_wine": {
+        "talkOnly":true,
         "name":"同袍饯行酒", "source":"长安 · 客栈长桌", "icon":"exp_wine", "verb":"饮用",
         "scene":"一桌人围炉坐定，碗沿映着火光。谁也没提明日，就等你先举杯。",
         "settled":"FLAG_T7_FAREWELL_WINE_SETTLED", "after":"杯盏轻碰，九年江湖尽在这一碗酒中。"

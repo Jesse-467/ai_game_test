@@ -73,7 +73,7 @@ func stop() -> void:
 	_last_tick = -1
 
 
-func advance(delta: float, mix: float, current: String) -> void:
+func advance(delta: float, mix: float, current: String, music: float, effects: float) -> void:
 	if not piece:
 		return
 	weight = move_toward(weight, 1.0 if selected else 0.0, delta / _fade)
@@ -82,7 +82,7 @@ func advance(delta: float, mix: float, current: String) -> void:
 		return
 	var audible := selected and current == piece.key
 	var gain := sin(weight * PI * 0.5) * mix
-	var notes := MUSIC_TRIM * gain
+	var notes := MUSIC_TRIM * gain * music
 	if not audible:
 		notes = minf(notes, _mix)
 	if not is_equal_approx(_mix, notes):
@@ -90,7 +90,7 @@ func advance(delta: float, mix: float, current: String) -> void:
 		for i in _players.size():
 			if _players[i].playing:
 				_players[i].volume_db = _db(_mix * _velocity[i])
-	var ambience := AIR_TRIM * gain * intensity * piece.air_gain
+	var ambience := AIR_TRIM * gain * intensity * piece.air_gain * effects
 	if not audible:
 		ambience = minf(ambience, _air_mix)
 	if not is_equal_approx(_air_mix, ambience) and _bed.playing:
@@ -105,7 +105,7 @@ func advance(delta: float, mix: float, current: String) -> void:
 	# 失焦或重载后跳过已经过去的拍子，不能一帧把积下的鼓点全补出来。
 	_last_tick = tick
 	# 旧席只衰减已经发声的余韵。新曲尚在等样本，也不能让旧曲再敲一记鼓。
-	if audible:
+	if audible and _mix > MIN_GAIN:
 		piece.play_tick(tick, _strike)
 
 

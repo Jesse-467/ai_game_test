@@ -26,9 +26,11 @@ const Library = preload("res://art/art_library.gd")
 const Space3D = preload("res://world/view3d/space3d.gd")
 const Materials = preload("res://world/view3d/pixel_materials.gd")
 
+## 仅登记室内和门洞。淡出由视线层统一处理，单一材质不会同时受到两种遮挡动画驱动。
+var cutaways: Dictionary[Node3D, Array] = {}
+var doorframes: Dictionary[String, MeshInstance3D] = {}
 var _field: Field
 var _district: District
-var _roofs: Array[Dictionary] = []
 var _interiors: Array[Domestic] = []
 var _archives: Array[Archive] = []
 var _tables: Array[Service] = []
@@ -47,7 +49,8 @@ func build(district: District, mats: Materials, art: Library) -> void:
 	_district = district
 	_mats = mats
 	_art = art
-	_roofs.clear()
+	cutaways.clear()
+	doorframes.clear()
 	_interiors.clear()
 	_archives.clear()
 	_lockboxes.clear()
@@ -153,6 +156,8 @@ func _furnish(feature: Dictionary) -> void:
 			_craft.pillar(self, base, 1.82, 0.072)
 			_box(self, Vector3(0.52, 0.085, 0.12), base + Vector3(0.18, 1.76, 0), _mats.material("wood_dark"))
 			_craft.lamp(self, base + Vector3(0.31, 1.72, 0), 0.75)
+		"court_light":
+			_gate_light(base + Vector3.BACK * (feature.area.size.y * 0.5))
 		"pavilion":
 			var root := Node3D.new()
 			add_child(root)
@@ -169,6 +174,22 @@ func _furnish(feature: Dictionary) -> void:
 				model.set_meta(&"site", feature.site)
 			add_child(model)
 			model.furnish(feature, _mats)
+
+
+## 附院南门的朱漆抱柱和灯钩贴着南立面，不占门内通道。支座接地，随灯一同避让视线。
+func _gate_light(face: Vector3) -> void:
+	var post := Node3D.new()
+	post.position = face
+	add_child(post)
+	var wood := _mats.material("wood_dark")
+	var trim := _mats.material("bronze")
+	_box(post, Vector3(0.39, 0.28, 0.35), Vector3(0, 0.14, 0.15), _mats.material("stone_coping"))
+	_box(post, Vector3(0.243, 2.03, 0.192), Vector3(0, 1.237, 0.086), _mats.material("carved_red"))
+	for y: float in [0.316, 1.97]:
+		_box(post, Vector3(0.272, 0.046, 0.222), Vector3(0, y, 0.095), trim)
+	_box(post, Vector3(0.477, 0.113, 0.332), Vector3(0, 2.063, 0.139), wood)
+	_box(post, Vector3(0.571, 0.107, 0.714), Vector3(0, 2.17, 0.326), _mats.material("cloud_lintel"))
+	_craft.lamp(post, Vector3(0, 2.119, 0.471), 1.07)
 
 
 func refresh(state: Dictionary, points: Array[Dictionary]) -> void:
@@ -202,14 +223,6 @@ func tick(delta: float, time: float, hero_logical: Vector2, wheel_fixed: bool, s
 	if _waterwheel:
 		_waterwheel.advance(delta, time, wheel_fixed)
 
-	for entry in _roofs:
-		var node: Node3D = entry.node
-		if not is_instance_valid(node):
-			continue
-		var zone: Rect2 = entry.zone
-		var hide_roof := zone.has_point(hero_logical)
-		node.visible = not hide_roof
-
 	_craft.animate(time)
 
 
@@ -239,7 +252,8 @@ func _build_zhuojun_inn(winter: bool) -> void:
 	_box(root, Vector3(0.32, h, d), Vector3(w * 0.5 - 0.5, h * 0.5, 0), plaster)
 	var shell := Node3D.new()
 	shell.name = "InnRoofShell"
-	root.add_child(shell)
+	shell.position = root.position
+	add_child(shell)
 	for side_sign: float in [-1.0, 1.0]:
 		var a := side.z + side_sign * passage * 0.5
 		var b := side_sign * d * 0.5
@@ -250,17 +264,23 @@ func _build_zhuojun_inn(winter: bool) -> void:
 		_box(shell, Vector3(absf(right - left), h, 0.32), center, plaster)
 		_craft.sill(self, root.position + Vector3(center.x, 0, center.z), absf(right - left))
 		_box(shell, Vector3(1.4, 0.95, 0.38), center + Vector3.UP * 0.25, pane)
+		# 客栈的进深较浅，切顶时收起柱头与横梁，避免横木压住后柜的人物。
 		for end: float in [left + side_sign * 0.15, right - side_sign * 0.22]:
-			_craft.pillar(root, Vector3(end, 0, front.z), h, 0.14)
+			_craft.pillar(shell, Vector3(end, 0, front.z), h, 0.14, root)
 		var support := Vector3(left + side_sign * 0.39, h - 0.24, front.z + 0.14)
-		_box(root, Vector3(0.58, 0.10, 0.14), support, plank)
-		_craft.lamp(root, support + Vector3(side_sign * 0.17, -0.05, 0), 1.04)
+		_box(shell, Vector3(0.58, 0.10, 0.14), support, plank)
+		_craft.lamp(shell, support + Vector3(side_sign * 0.17, -0.05, 0), 1.04)
 	_box(root, Vector3(0.42, top, passage), side + Vector3.UP * (h - top * 0.5), plank)
 	_box(shell, Vector3(entrance, top, 0.36), front + Vector3.UP * (h - top * 0.5), plank)
 	_pitched_roof(shell, Vector3.UP * h, w + 1.4, d + 1.5, 2.35, winter)
 	_box(shell, Vector3(2.6, 0.56, 0.14), front + Vector3(0, h - 0.1, 0.22), plank)
 	_box(shell, Vector3(2.35, 0.38, 0.10), front + Vector3(0, h - 0.1, 0.30), _mats.material("gold_trim"))
-	_roofs.append({"node": shell, "zone": Grid.bounds(footprint).grow(Grid.TILE * 0.65)})
+	var apron := Grid.TILE * 0.65
+	cutaways[shell] = [
+		Grid.bounds(footprint),
+		Grid.bounds(Inn.FRONT).grow_individual(0, 0, 0, apron),
+		Grid.bounds(Inn.SIDE).grow_individual(apron, 0, 0, 0),
+	]
 
 
 func _build_inn_furniture(item: District.Prop) -> void:
@@ -282,7 +302,12 @@ func _build_hall(hall: District.Hall, winter: bool) -> void:
 	var roof := JoineryHall.fit(self, hall, _mats, _craft)
 	_pitched_roof(roof, Vector3.UP * JoineryHall.WALL_HEIGHT,
 		area.size.x + 1.0, area.size.y + 1.0, 1.8, winter)
-	_roofs.append({"node": roof, "zone": Grid.bounds(area).grow(0.6 * Grid.TILE)})
+	_register_hall(roof, hall)
+
+
+func _register_hall(roof: Node3D, hall: District.Hall) -> void:
+	var entrance := Grid.bounds(hall.entrance())
+	cutaways[roof] = [Grid.bounds(hall.floor_area), entrance.grow_individual(0, 0, 0, Grid.TILE * 0.6)]
 
 
 ## 广宗行辕与普通会堂共用同一套厅堂占地。只有蒙皮、梁架、投影和案下席毯不同。
@@ -291,7 +316,8 @@ func _war_tent(hall: District.Hall) -> void:
 	var width := float(floor_area.size.x)
 	var depth := float(floor_area.size.y)
 	var base := Space3D.rect_center(floor_area, Space3D.surface_y(District.Surface.BOARD))
-	var gate_x := hall.doorway + 0.5 - base.x
+	var gate := hall.entrance()
+	var gate_x := Space3D.rect_center(gate).x - base.x
 	var front := depth * 0.5 - 0.5
 	var back := -front
 	var h := 2.68
@@ -305,7 +331,6 @@ func _war_tent(hall: District.Hall) -> void:
 	var braid := _mats.material("valance")
 	_box(wall, Vector3(width - 0.39, h, 0.19), Vector3(0, h * 0.5, back), silk)
 	_box(wall, Vector3(width - 0.34, 0.24, 0.26), Vector3(0, h - 0.17, back + 0.07), braid)
-	_box(wall, Vector3(0.28, h, depth - 0.5), Vector3(-width * 0.5 + 0.48, h * 0.5, 0), silk)
 	for i in 6:
 		var x := (i / 5.0 - 0.5) * (width - 0.85)
 		_craft.pillar(wall, Vector3(x, 0, back + 0.15), h, 0.099)
@@ -313,18 +338,21 @@ func _war_tent(hall: District.Hall) -> void:
 			_craft.lamp(wall, Vector3(x, h, back + 0.39), 0.89)
 	var edge := (width - 0.62) * 0.5
 	for dir: float in [-1.0, 1.0]:
-		var side := gate_x + dir * 1.5
+		var wing := Node3D.new()
+		wing.position = base
+		add_child(wing)
+		_box(wing, Vector3(0.28, h, depth - 0.5), Vector3(dir * (width * 0.5 - 0.48), h * 0.5, 0), silk)
+		var side := gate_x + dir * gate.size.x * 0.5
 		var extent := absf(dir * edge - side)
 		var x := (dir * edge + side) * 0.5
 		_box(mantle, Vector3(extent, h, 0.24), Vector3(x, h * 0.5, front), silk)
 		_box(mantle, Vector3(extent, 0.24, 0.36), Vector3(x, h - 0.18, front + 0.12), braid)
 		_craft.pillar(mantle, Vector3(side + dir * 0.12, 0, front), h, 0.129)
 		_craft.lamp(mantle, Vector3(side + dir * 0.4, h, front + 0.21))
-	_box(mantle, Vector3(0.28, h, depth - 0.5), Vector3(width * 0.5 - 0.48, h * 0.5, 0), silk)
-	_box(mantle, Vector3(3.22, 0.34, 0.28), Vector3(gate_x, h - 0.1, front), braid)
+	_box(mantle, Vector3(gate.size.x + 0.22, 0.34, 0.28), Vector3(gate_x, h - 0.1, front), braid)
 	_tent_roof(mantle, Vector3.UP * h, width + 0.53, depth + 0.52, 2.92, "command_silk")
 	_box(mantle, Vector3(0.16, 0.78, 0.16), Vector3.UP * (h + 3.0), _mats.material("gold_trim"))
-	_roofs.append({"node": mantle, "zone": Grid.bounds(floor_area).grow(0.49 * Grid.TILE)})
+	_register_hall(mantle, hall)
 	var rug := Vector3(3.42, 0.009, depth - 1.72)
 	_box(self, rug, base + Vector3(gate_x, 0.014, 0), _mats.material("navy_silk"))
 	for x in [gate_x - 1.58, gate_x + 1.58]:
@@ -343,7 +371,7 @@ func _build_gallery(rect: Rect2, winter: bool) -> void:
 	var roof := Node3D.new()
 	add_child(roof)
 	_pitched_roof(roof, Vector3(cx, 2.38, cz), w + 0.4, d + 0.4, 0.85, winter)
-	_roofs.append({"node": roof, "zone": rect.grow(16.0)})
+	cutaways[roof] = [rect.grow(Grid.TILE * 0.4)]
 
 
 func _build_prop(item: District.Prop, district: District) -> void:
@@ -432,30 +460,33 @@ func _build_modular_building(item: District.Prop, winter: bool) -> void:
 		return
 	var wall_h := 2.9 if is_hall else 2.25
 	var wall_key := "brick_wall" if is_hall else "plaster_wall"
-	_build_han_house(base, w, d, wall_h, winter, is_hall, wall_key)
+	var door := _build_han_house(base, w, d, wall_h, winter, is_hall, wall_key)
+	if not item.destination.is_empty():
+		doorframes[item.destination] = door
 
 
 func _build_han_house(pos: Vector3, w: float, d: float, h: float, winter: bool, grand: bool, wall_key: String,
-		parent: Node3D = null) -> void:
+		parent: Node3D = null) -> MeshInstance3D:
 	var root := Node3D.new()
 	root.position = pos
 	var support := parent if parent != null else self
 	support.add_child(root)
-	# Stone plinth base.
+	# 地基与上层分组。屋身因遮挡淡出时，仍能分辨房基止于哪里。
 	var plinth_h := 0.32 if grand else 0.16
-	_box(root, Vector3(w + 0.3, plinth_h, d + 0.3), Vector3(0, plinth_h * 0.5, 0), _mats.material("stone_wall"))
+	_box(support, Vector3(w + 0.3, plinth_h, d + 0.3), pos + Vector3.UP * (plinth_h * 0.5), _mats.material("stone_wall"))
 	# Main wall body.
 	_box(root, Vector3(w - 0.1, h, d - 0.1), Vector3(0, plinth_h + h * 0.5, 0), _mats.material(wall_key))
 	# Corner timber pillars.
 	for sx in [-0.48, 0.48]:
 		for sz in [-0.48, 0.48]:
 			_box(root, Vector3(0.22, h + 0.1, 0.22), Vector3(sx * w, plinth_h + h * 0.5, sz * d), _mats.material("wood_dark"))
-	_craft.facade(root, Vector3(0, plinth_h, d * 0.5), w, h, grand)
+	var door := _craft.facade(root, Vector3(0, plinth_h, d * 0.5), w, h, grand)
 	# Pitched overhanging Han tile roof.
 	_pitched_roof(root, Vector3(0, plinth_h + h, 0), w + 0.85, d + 0.85, 1.45 if grand else 1.05, winter)
 	if grand:
 		# Second-tier grand eaves + front red lanterns!
 		_pitched_roof(root, Vector3(0, plinth_h + h + 1.05, 0), w * 0.72, d * 0.72, 1.1, winter)
+	return door
 
 
 func _build_camp_tent(pos: Vector3, w: float, d: float, is_hq: bool) -> void:
@@ -515,26 +546,30 @@ func _build_gate(item: District.Prop, winter: bool) -> void:
 	var w := float(span.size.x)
 	var clear := 3.3 if camp else 3.7
 	for pier in item.supports:
+		# 左右门墩和上部城楼分别采样。穿过门洞时，远侧墩墙与灯笼应保留。
+		var flank := Node3D.new()
+		flank.position = root.position
+		add_child(flank)
 		var size := Vector3(0.32, 3.6, 0.32) if camp else Vector3(pier.size.x, clear + 0.25, pier.size.y)
 		var at := Space3D.rect_center(pier, root.position.y + size.y * 0.5) - root.position
-		_box(root, size, at, _mats.material("wood_dark" if camp else "stone_wall"))
+		_box(flank, size, at, _mats.material("wood_dark" if camp else "stone_wall"))
 		if not camp:
 			var inset := signf(at.x) * (size.x * 0.5 - 0.15)
 			var timber := Vector3(at.x - inset, 0, size.z * 0.5 + 0.03)
-			_craft.pillar(root, timber, clear + 0.1, 0.17)
+			_craft.pillar(flank, timber, clear + 0.1, 0.17)
 			if not item.pennant.is_empty():
 				var sign_x := timber.x + signf(at.x) * minf(size.x * 0.315, 0.848)
 				var fabric := Vector3(sign_x, clear * 0.442, size.z * 0.5 + 0.145)
 				var width := minf(0.879, size.x * 0.326)
-				Inlay.hang(root, _mats, fabric, Vector2(width, 1.394), item.pennant)
+				Inlay.hang(flank, _mats, fabric, Vector2(width, 1.394), item.pennant)
 				for end: float in [-1.0, 1.0]:
-					_box(root, Vector3(width + 0.165, 0.057, 0.131),
+					_box(flank, Vector3(width + 0.165, 0.057, 0.131),
 						fabric + Vector3.UP * 0.702 * end, _mats.material("wood_warm"))
 			if item.paired_lamps:
 				var p := Vector3(at.x, 2.63, size.z * 0.5 + 0.15)
-				_box(root, Vector3(0.11, 0.12, 0.63), p, _mats.material("wood_dark"))
-				_craft.lamp(root, p + Vector3(0, 0, 0.25), 1.11)
-			_box(root, Vector3(size.x + 0.04, 0.28, size.z + 0.05), Vector3(at.x, 0.14, 0), _mats.material("stone_coping"))
+				_box(flank, Vector3(0.11, 0.12, 0.63), p, _mats.material("wood_dark"))
+				_craft.lamp(flank, p + Vector3(0, 0, 0.25), 1.11)
+			_box(self, Vector3(size.x + 0.04, 0.28, size.z + 0.05), root.position + Vector3(at.x, 0.14, 0), _mats.material("stone_coping"))
 	if camp:
 		_box(root, Vector3(w + 0.3, 0.32, 0.42), Vector3.UP * 3.3, _mats.material("wood_dark"))
 		_box(root, Vector3(w * 0.45, 0.48, 0.46), Vector3(0, 3.35, 0.04), _mats.material("banner_red"))

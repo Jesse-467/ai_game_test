@@ -15,8 +15,10 @@ const DAOIST := "daoist_aftermath"
 const GUAN := "guan_aftermath"
 const LOCKS := ["chest_lock_1", "chest_lock_2", "chest_lock_3"]
 const LETTER := "chest_letter"
+const LATCH := "inn_latch"
 
 var _flow: Flow
+var _daoist_met_in := ""
 
 
 func _init(flow: Flow) -> void:
@@ -41,8 +43,9 @@ func interact(id: String) -> void:
 		"zhuo_notice":
 			_flow.talk(Lines.WINTER_NOTICE if _flow.state.currentSeason == "T0" else Lines.SPRING_NOTICE)
 		"chest_sword":
-			_flow.save(LOCKS[0])
-			_lock(0)
+			var step := latch_step(_flow.state)
+			_flow.save(LOCKS[step])
+			_lock(step)
 		"daoist_wanderer":
 			_meet_daoist()
 		"t1_guanyu", "t1_liubei":
@@ -57,11 +60,35 @@ func interact(id: String) -> void:
 			_flow.talk(Lines.HORSE, _flow.fight.bind("t0_horse_thief", _won_horse))
 
 
+## 正在拨簧时用原有续演点。只有主动放下箱子时才需额外记下已松开的簧数。
+static func latch_step(state: Dictionary) -> int:
+	var progress := int(state.get("storyData", {}).get(LATCH, 0))
+	return progress if progress >= 0 and progress < LOCKS.size() else 0
+
+
 func _lock(step: int) -> void:
+	var scene: Dictionary = Lines.LOCK_STEPS[step].duplicate()
+	var choices: Array = scene.choices.duplicate()
 	var actions := []
-	for index in Lines.LOCK_STEPS[step].choices.size():
+	for index in choices.size():
 		actions.append(_attempt.bind(step, index))
-	_flow.offer(Lines.LOCK_STEPS[step], actions)
+	choices.append("暂且收手，稍后再来" if step == 0 else "留住已松的机簧，稍后再来")
+	actions.append(_pause_lock.bind(step))
+	scene.choices = choices
+	_flow.offer(scene, actions)
+
+
+func _pause_lock(step: int) -> void:
+	if _flow.pending != LOCKS[step]:
+		return
+	var state := _flow.state
+	if step > 0:
+		var progress: Dictionary = state.get("storyData", {})
+		progress[LATCH] = step
+		state.storyData = progress
+	_flow.save()
+	if step > 0:
+		_flow.toast("已松开 %d 道机簧。再来可从第 %d 道接着解。" % [step, step + 1])
 
 
 func _attempt(step: int, index: int) -> void:
@@ -82,6 +109,7 @@ func _reveal_note() -> void:
 	# 最后一道锁松开时就撤去地图实体。续读只演残纸，不再开一次箱。
 	var state := _flow.state
 	if not state.openedChests.get("chest_sword", false):
+		state.get("storyData", {}).erase(LATCH)
 		state.openedChests["chest_sword"] = true
 		_flow.save(LETTER)
 	_flow.talk(Lines.CHEST, _finish_note)
@@ -112,9 +140,18 @@ func _innkeeper() -> void:
 	elif _flow.has_flag("FLAG_T0_HORSE_FOUND"):
 		_flow.talk(Lines.RETURN_HORSE, _return_horse)
 	elif _flow.has_flag("FLAG_T0_HORSE_SEARCH"):
-		_flow.discover("FLAG_T0_HORSE_SEARCH", "老赵掌柜　去西厩查查马缰，西墙外或许还有蹄印。")
+		_follow_horse()
 	else:
 		_flow.offer(Lines.WINTER, [_flow.discover.bind("FLAG_T0_HORSE_SEARCH", "老赵掌柜　方才外头厮杀闹得凶，贼人定是趁乱牵走了青骢马——马厩就在客栈西头！")])
+
+
+func _follow_horse() -> void:
+	var hint := "老赵掌柜　去西厩查查马缰，西墙外或许还有蹄印。"
+	if _flow.has_flag("CLUE_T0_HOOF"):
+		hint = "林昭　蹄印拐向西北的小树林。趁雪没盖住，赶紧追。"
+	elif _flow.has_flag("CLUE_T0_BRIDLE"):
+		hint = "林昭　马缰是被人割断的。去西墙外看看，可有蹄印留下。"
+	_flow.discover("FLAG_T0_HORSE_SEARCH", hint)
 
 
 func _won_horse(encounter: Dictionary, growth: Array) -> void:
@@ -138,7 +175,10 @@ func _return_horse() -> void:
 func _meet_daoist() -> void:
 	if _flow.has_flag("FLAG_T0_WON_DAOIST_DUEL"):
 		_flow.bubble("青衣游方道　铁甲悍将岿然不动，穿透、破甲方可破局。")
+	elif _daoist_met_in == _flow.state.currentSeason:
+		_flow.reoffer(Lines.DAOIST, [_flow.fight.bind("t0_daoist_duel", _won_duel)])
 	else:
+		_daoist_met_in = _flow.state.currentSeason
 		var weather := "风雪夜里" if _flow.state.currentSeason == "T0" else "春寒料峭的时节"
 		_flow.offer(Lines.DAOIST, [_flow.fight.bind("t0_daoist_duel", _won_duel)], {"weather": weather})
 

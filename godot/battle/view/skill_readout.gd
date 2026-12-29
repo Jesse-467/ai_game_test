@@ -41,15 +41,21 @@ func _init(host, rules: Rules, actor: Dictionary, source: Dictionary) -> void:
 	description = Paint.clean(skill.desc).replace("（前中后3格）", "").replace("（上中下3格）", "")
 	description = description.replace("（4格）", "").replace("（5格）", "").replace("震退一格", "震退一步")
 	scaling = Paint.clean(skill.scalingTag)
-	shape = SHAPES.get(skill.shape, Paint.clean(skill.shapeLabel))
-	if skill.get("targetPolicy", "") == "rearmost":
-		shape = "后排单人"
-	elif skill.get("targetPolicy", "") == "lowest_hp":
-		shape = "气血最低者"
-	elif skill.get("targetPolicy", "") == "caster" and skill.shape == "ally_col":
-		shape = "自身同列"
+	shape = shape_text(skill)
 	_resource(actor)
 	_effect(span, actor, rules.field.tuning)
+
+
+static func shape_text(source: Dictionary) -> String:
+	match source.get("targetPolicy"):
+		"rearmost":
+			return "后排单人"
+		"lowest_hp":
+			return "气血最低者"
+		"caster":
+			if source.shape == "ally_col":
+				return "自身同列"
+	return SHAPES.get(source.shape, Paint.clean(source.shapeLabel))
 
 
 func _effect(span: Array, u: Dictionary, tuning: Dictionary) -> void:

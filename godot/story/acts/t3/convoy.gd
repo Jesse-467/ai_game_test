@@ -68,7 +68,7 @@ func _intercept() -> void:
 		["t3_envoy", "雨雾中尖声嘶喊", "[EMOTE:!][SHAKE:M]大胆反贼竟敢拦截中常侍钦差车队！京城羽林叛卫与暗司影杀，给我全杀光！"],
 		["protagonist", "横剑拦路", "[FX:slash_arc]留下活口，夺证！"],
 	], fight("t3_zuofeng_convoy", CAPTURE, _after, {
-		"retry": "t3_convoy", "fallback": Vector2i(28, 48),
+		"retry": "t3_convoy", "fallback": sites.cell_for("t3_scribe") + Vector2i(-5, -3),
 		"hint": "墨衡　先退回驿站。等他们歇脚，咱们整好队伍再拦车。",
 		"unresolved": {
 			"FLAG_T3_CONVOY_ACCOUNT": "墨衡　驿站还有可疑的物件。等他们歇脚，再找机会。"
@@ -126,8 +126,9 @@ func _lawsuit() -> void:
 	say("t3_hint_2", "T3_S03", [["mo_heng", "咬紧牙关", "三号粮仓那回，谁点的火，凭什么手艺？"]], "t3_case_2")
 	for key: String in ["pot", "dong"]:
 		var id := "ev_gz_wax_pot" if key == "pot" else "ev_t3_dong"
+		var shown := "ev_t3_dong" if key == "pot" else "ev_gz_wax_pot"
 		var question := "仅凭口供，拿什么印证？" if key == "pot" else "一只陶罐，又能证明是谁放的火？"
-		prove("t3_match_" + key, "T3_S03", 2, ["t3_envoy", "冷笑", question], second,
+		prove("t3_match_" + key, "T3_S03", 2, ["t3_envoy", "冷笑", question], Evidence.after_first(second, shown),
 			{id: "t3_reply_2"}, "t3_pair_" + key, MISS)
 		say("t3_pair_" + key, "T3_S03", [["mo_heng", "低声", "把那日的口供与火场物证合起来。"]], "t3_match_" + key)
 	say("t3_reply_2", "T3_S03", [
@@ -136,7 +137,7 @@ func _lawsuit() -> void:
 	prove("t3_case_3", "T3_S03", 3, ["t3_envoy", "脸色惨白", "左公监军清廉，何曾向北军索贿？"],
 		third, {"ev_t3_accounts": "t3_letter_check"}, "t3_hint_3", MISS)
 	say("t3_hint_3", "T3_S03", [["su_qingyi", "低声", "那只蓝布马鞍里，哪一册记着往来钱款？"]], "t3_case_3")
-	_letter_proof(third)
+	_letter_proof(Evidence.after_first(third, "ev_t3_accounts"))
 
 
 func _letter_proof(cards: Array) -> void:
@@ -178,6 +179,9 @@ func guide() -> Array:
 	if not has(CAGE):
 		return ["t3_cage", "赶到风雨驿道，拦下押解卢公的槛车"]
 	if not has(CAPTURE):
+		var prep := flow.recon_note("t3_zuofeng_convoy", "驿道已备")
+		if not prep.is_empty():
+			return ["", "%s，仍可夜探驿站\n沿西北古道拦住钦差车队" % prep]
 		return ["", "趁夜探查驿站，备妥后沿西北古道拦住钦差车队"]
 	if not has(SADDLE):
 		return ["t3_saddle", "搜查钦差车队遗下的鞍具"]

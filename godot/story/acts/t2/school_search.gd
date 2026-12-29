@@ -2,8 +2,13 @@ extends "res://story/acts/section.gd"
 ## 藏书阁现场。局部勘查只记所见，证物必须凑齐实际的组成部分再收入证物袋。
 const ALERT := "FLAG_T2_ACADEMY_ALERT"
 const UNMASKED := "FLAG_T2_ACCUSED"
-const WITNESSES := ["CLUE_T2_AMU", "CLUE_T2_ZHOU", "CLUE_T2_CHEN"]
-const QUESTION := ["t2_examine_amu", "t2_examine_zhou", "t2_examine_chen"]
+# 地点对应实际问过的人、问话片段和可复述的姓名。三人问齐才合并为一份庭证。
+const WITNESSES := {
+	"t2_amu": ["CLUE_T2_AMU", "t2_examine_amu", "阿木"],
+	"t2_zhou_sheng": ["CLUE_T2_ZHOU", "t2_examine_zhou", "周生"],
+	"t2_chen_bo": ["CLUE_T2_CHEN", "t2_examine_chen", "陈伯"],
+}
+const INSPECTIONS := ["CLUE_T2_WINDOW", "CLUE_T2_MUSK", "CLUE_T2_CLOTH"]
 const PAVING := "CLUE_T2_NO_PRINT"
 const BRASS := "CLUE_T2_BRASS"
 const BASKET := "CLUE_T2_BASKET"
@@ -24,8 +29,8 @@ func _window() -> void:
 	ask("t2_window_check", "T2_S05", [
 		["protagonist", "站在敞开的木窗前", "{seen}"],
 	], [
-		["探身看窗下的青石板", _inspect.bind(PAVING)],
-		["请墨衡细查窗闩铜扣", _inspect.bind(BRASS)],
+		["{stone}探身看窗下的青石板", _inspect.bind(PAVING)],
+		["{latch}请墨衡细查窗闩铜扣", _inspect.bind(BRASS)],
 		["先去别处看看", ""],
 	], {}, _seen)
 	say("t2_catch", "T2_S05", [
@@ -37,23 +42,26 @@ func _window() -> void:
 
 
 func _seen() -> Dictionary:
+	var line := "这扇窗大开着。有人从这里出去过么？"
 	if has(PAVING):
-		return {"seen": "青石上没有泥印。再看看这扇窗。"}
-	if has(BRASS):
-		return {"seen": "铜扣上有道新痕，若有人从这儿翻出去……"}
-	return {"seen": "这扇窗大开着。有人从这里出去过么？"}
+		line = "窗下的青石板上连半个泥印也没有。再看看这扇窗。"
+	elif has(BRASS):
+		line = "铜扣上有道新痕，像是从屋里拨开的。若有人从这儿翻出去……"
+	return {
+		"seen": line,
+		"stone": "【已查】" if has(PAVING) else "",
+		"latch": "【已查】" if has(BRASS) else "",
+	}
 
 
 func _inspect(key: String) -> void:
-	mark(key)
-	if has(PAVING) and has(BRASS):
-		go("t2_catch")
+	if has(key):
+		flow.save()
+		flow.bubble("林昭　青石板上没有泥印。" if key == PAVING else "墨衡　铜扣的划痕是从屋里拨开的。")
 		return
-	flow.save()
-	if key == PAVING:
-		flow.bubble("林昭　窗下的青石板上，竟连半个泥印也没有。")
-	else:
-		flow.bubble("墨衡　铜扣上的划痕还新，瞧这方向，是从屋里拨开的。")
+	mark(key)
+	# 同一扇窗可接着查，仍由玩家选另一处或离开。重新读档按实际察看过的部位复原。
+	go("t2_catch" if has(PAVING) and has(BRASS) else "t2_window_check")
 
 
 func _room() -> void:
@@ -92,30 +100,51 @@ func _scent() -> Dictionary:
 
 
 func _witnesses() -> void:
-	for i in WITNESSES.size():
-		var id: String = ["t2_amu", "t2_zhou_sheng", "t2_chen_bo"][i]
-		point(id, ALERT, UNMASKED, QUESTION[i])
-		sites.verbs(id, {WITNESSES[i]: "复问"})
+	for id: String in WITNESSES:
+		var entry: Array = WITNESSES[id]
+		point(id, ALERT, UNMASKED, entry[1])
+		sites.verbs(id, {entry[0]: "复问"})
 	ask("t2_examine_amu", "T2_S05", [
 		["t2_amu", "目光躲闪·紧攥扫帚", "小的只扫一楼院子……"],
 	], [["留意阿木攥扫帚的右手", "t2_watch_hand"], ["暂不追问", ""]])
 	say("t2_watch_hand", "T2_S05", [
 		["protagonist", "留意虎口与袖口", "右手虎口生着硬茧。袖里那一截玄铁，倒像是只哨子。"],
-	], _note.bind(0))
+	], _note.bind("t2_amu"))
 	say("t2_examine_zhou", "T2_S05", [
 		["t2_zhou_sheng", "放下手中的书卷", "午后我一直与同窗在堂下校书，几位同窗都能作证。"],
-	], _note.bind(1))
+	], _note.bind("t2_zhou_sheng"))
 	ask("t2_examine_chen", "T2_S05", [
 		["t2_chen_bo", "守在门旁", "老汉一直守着院门，午后不曾放生人进去。"],
 	], [["翻看今日值守名录", "t2_duty_book"], ["待会儿再来", ""]])
 	say("t2_duty_book", "T2_S05", [
 		["protagonist", "逐一核对名录", "陈伯守门，书童阿木洒扫，还有个前来借书的寒士周生。"],
-	], _note.bind(2))
+	], _note.bind("t2_chen_bo"))
 
 
-func _note(index: int) -> void:
-	mark(WITNESSES[index])
-	if not has("CLUE_T2_HAND") and has(WITNESSES[0]) and has(WITNESSES[1]) and has(WITNESSES[2]):
+static func unasked(known: Dictionary) -> PackedStringArray:
+	var pending := PackedStringArray()
+	for id: String in WITNESSES:
+		if not known.get(WITNESSES[id][0], false):
+			pending.append(id)
+	return pending
+
+
+static func progress(known: Dictionary) -> String:
+	var inspected := 0
+	for key in INSPECTIONS:
+		inspected += int(known.get(key, false))
+	var asked := WITNESSES.size() - unasked(known).size()
+	return "窃书案　勘查 %d/%d　问讯 %d/%d" % [inspected, INSPECTIONS.size(), asked, WITNESSES.size()]
+
+
+func _note(id: String) -> void:
+	var entry: Array = WITNESSES[id]
+	var fresh := not has(entry[0])
+	if fresh:
+		mark(entry[0])
+	if not has("CLUE_T2_HAND") and unasked(flags).is_empty():
 		complete("CLUE_T2_HAND", "核清三人证词，记下书童的手茧与铁哨。")
 	else:
 		flow.save()
+		if fresh:
+			flow.toast("已记下%s的说辞。" % entry[2])

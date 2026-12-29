@@ -36,12 +36,12 @@ func interact(id: String) -> void:
 			_flow.discover("CLUE_CS_CART", "林昭　连官道驿亭都被烧了。车轮上有新鲜刀痕。")
 			_flow.toast("拾得止血草 ×2、残破布告《太平道甲子檄文》。")
 		"t1_child":
-			_flow.talk(Lines.SCOUTS, _flow.fight.bind("t1_road_scouts", _won_scouts))
+			_flow.encounter_intro(Lines.SCOUTS, _flow.fight.bind("t1_road_scouts", _won_scouts))
 		"t1_tiezhu":
 			_flow.save(GATE)
 			resume_pending()
 		"t1_zhaoyun":
-			_flow.talk(Lines.BRIDGE, _flow.fight.bind("t1_changshan_raid", _won_bridge, ["zhao_yun"]))
+			_flow.encounter_intro(Lines.BRIDGE, _flow.fight.bind("t1_changshan_raid", _won_bridge, ["zhao_yun"]))
 		"t1_zhao_leave":
 			var note := "" if _flow.has_flag("FLAG_T1_HEALED_ELDER") else "周伯的箭伤未愈，最好先去祠堂看看。"
 			_flow.offer(Lines.LEAVE, [_leave], {"unfinished": note})

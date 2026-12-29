@@ -1,0 +1,142 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://ui/setting_row.gd" id="1_row"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxFlat" id="Rest"]
+bg_color = Color(0.22, 0.45, 0.5, 0.045)
+border_width_bottom = 1
+border_color = Color(0.82, 0.72, 0.5, 0.22)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.31, 0.55, 0.59, 0.19)
+border_width_bottom = 1
+border_color = Color(0.82, 0.72, 0.5, 0.62)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Press"]
+bg_color = Color(0.81, 0.46, 0.17, 0.22)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.67, 0.76, 0.72, 0.23)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="Level"]
+bg_color = Color(0.58, 0.89, 0.77, 0.91)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[node name="SettingRow" type="Button"]
+custom_minimum_size = Vector2(372, 52)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Rest")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Press")
+theme_override_styles/focus = SubResource("Empty")
+script = ExtResource("1_row")
+
+[node name="Inset" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 8
+
+[node name="Line" type="HBoxContainer" parent="Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Inset/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.98, 0.92, 0.81, 1)
+text = "行走步速"
+
+[node name="Left" type="CenterContainer" parent="Inset/Line"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Previous" type="Button" parent="Inset/Line/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Press")
+theme_override_colors/font_color = Color(0.63, 0.81, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.86, 0.58, 1)
+theme_override_colors/font_pressed_color = Color(1.0, 0.93, 0.77, 1)
+theme_override_font_sizes/font_size = 23
+text = "〈"
+
+[node name="Readout" type="VBoxContainer" parent="Inset/Line"]
+custom_minimum_size = Vector2(116, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Value" type="Label" parent="Inset/Line/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "常步"
+
+[node name="Level" type="ProgressBar" parent="Inset/Line/Readout"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(84, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("Level")
+show_percentage = false
+
+[node name="Right" type="CenterContainer" parent="Inset/Line"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Next" type="Button" parent="Inset/Line/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Press")
+theme_override_colors/font_color = Color(0.63, 0.81, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.86, 0.58, 1)
+theme_override_colors/font_pressed_color = Color(1.0, 0.93, 0.77, 1)
+theme_override_font_sizes/font_size = 23
+text = "〉"

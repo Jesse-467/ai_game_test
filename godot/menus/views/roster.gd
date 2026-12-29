@@ -3,39 +3,53 @@ extends "res://menus/views/widgets.gd"
 
 const Lineup = preload("res://menus/domain/lineup.gd")
 const FormationNotes = preload("res://menus/views/formation_notes.gd")
+const RosterReview = preload("res://menus/views/roster_review.gd")
+const Team = preload("res://menus/domain/team_analysis.gd")
+
+var _comparison := RosterReview.new()
+var _guests: Array[String] = []
 
 
 func build(hero: Dictionary, _stats: Dictionary) -> void:
+	_comparison.setup(ui)
 	var order := Lineup.ids(state)
-	var defenders := _gate_party()
+	if _has_mentor():
+		_guests.append("gu_chenzhou")
+	var defenders := Lineup.with_guests(state, _guests, db.CHARACTER_TEMPLATES)
 	var waiting: int = state.party.size() - order.size()
 	var lead := row(tools)
 	text_line(lead, "出阵名册", 21, Ink.GOLD)
 	var total := "%d / %d" % [order.size(), Lineup.LIMIT]
-	if waiting > 0:
-		total += "　·　候阵 %d 人" % waiting
-	text_line(lead, _assistance(order, defenders), 17, Ink.GOLD, CENTER, true)
+	var specialties := Team.roles(defenders, db.SKILLS)
+	var news := _assistance(order, defenders) if not _guests.is_empty() else "、".join(specialties)
+	text_line(lead, news, 17, Ink.GOLD, CENTER, true)
 	text_line(lead, total, 18, Ink.JADE, RIGHT)
 	var roster := grid(list)
 	for id in order:
 		_member(roster, hero, host.member(id), true, order)
 	if waiting > 0:
-		text_line(list, "候阵同伴　·　%d 人" % waiting, 21, Ink.GOLD)
+		var heading := text_line(list, "候阵同伴　·　%d 人" % waiting, 21, Ink.GOLD)
+		_jump(lead, "reserve_list", "候阵 %d 人" % waiting, heading)
 		var bench := grid(list)
 		for person in state.party:
 			if person.id not in order:
 				_member(bench, hero, person, false, order)
-		foot("先在左册选人，再到右册换人。向下翻到候阵同伴，临时助阵只影响当场交锋。")
+		foot("左册选人，右册可换人或调序。换人前可对照阵法共鸣和随身招法。")
 	else:
-		foot("同行者均已出阵。队伍超过五人时，可随时在此轮换。")
+		foot("同行者均已出阵。可调换出阵次序，临时助阵时末席优先让位。")
 	var book := FormationNotes.new()
 	book.setup(ui, sheet)
-	var notes := book.build(defenders if not defenders.is_empty() else Lineup.fighters(state))
+	var notes := book.build(defenders)
 	if notes != null:
-		var jump := button(lead, "formation_notes", "已习阵图", _browse.bind(notes))
-		jump.size_flags_horizontal = Control.SIZE_SHRINK_END
-		jump.custom_minimum_size.x = 124
+		var jump := _jump(lead, "formation_notes", "已习阵图", notes)
 		jump.tooltip_text = "翻到阵图册，查阅阵眼与共鸣。回到编队可按 Home。"
+
+
+func _jump(parent: Control, id: String, label: String, target: Control) -> Button:
+	var jump := button(parent, id, label, _browse.bind(target))
+	jump.size_flags_horizontal = Control.SIZE_SHRINK_END
+	jump.custom_minimum_size.x = 112
+	return jump
 
 
 func _browse(notes: Control) -> void:
@@ -48,12 +62,10 @@ func _browse(notes: Control) -> void:
 
 
 ## 城门援手是开战前已在地图上选定的决定。沿用战斗组队规则，避免换人后仍显示原来的末席。
-func _gate_party() -> Array[Dictionary]:
+func _has_mentor() -> bool:
 	var flags: Dictionary = state.worldFlags
-	if state.currentMapId != "changan" or not flags.get("FLAG_T7_GATE_ALERT", false) \
-			or not flags.get("FLAG_T7_MASTER_AID", false) or flags.get("FLAG_CHANGAN_SAVED", false):
-		return []
-	return Lineup.with_guests(state, ["gu_chenzhou"], db.CHARACTER_TEMPLATES)
+	return state.currentMapId == "changan" and flags.get("FLAG_T7_GATE_ALERT", false) \
+			and flags.get("FLAG_T7_MASTER_AID", false) and not flags.get("FLAG_CHANGAN_SAVED", false)
 
 
 func _assistance(order: Array[String], defenders: Array[Dictionary]) -> String:
@@ -80,12 +92,17 @@ func _member(parent: Control, selected: Dictionary, actor: Dictionary, active: b
 			mark, actor.role, detail, "　".join(moves), chosen)
 	var area := actions(leaf)
 	if chosen:
-		button(area, "selected_" + actor.id, "正查看此人", Callable())
-	elif active == (selected.id in order):
-		button(area, "roster_" + actor.id, "查看" + actor.name, ui.select_hero.bind(actor.id))
-	else:
-		var incoming: Dictionary = selected if active else actor
-		var outgoing: Dictionary = actor if active else selected
-		var caption := "%s 上阵　·　换下 %s" % [incoming.name, outgoing.name]
-		var change := Lineup.replace.bind(incoming.id, outgoing.id)
-		button(area, "replace_" + actor.id, caption, ui.action(change), true)
+		button(area, "roster_moves", "调整招式", ui.switch_tab.bind("skills"))
+		button(area, "roster_gear", "更换装备", ui.switch_tab.bind("equipment"))
+		return
+	button(area, "roster_" + actor.id, "查看" + actor.name, ui.select_hero.bind(actor.id))
+	var selected_active: bool = selected.id in order
+	if not active and not selected_active:
+		return
+	var incoming: Dictionary = selected if active else actor
+	var outgoing: Dictionary = actor if active else selected
+	var caption := "%s替换%s" % [incoming.name, outgoing.name]
+	if active and selected_active:
+		caption = "与%s调序" % selected.name
+	var change := _comparison.arrange.bind(incoming.id, outgoing.id, _guests)
+	button(area, "replace_" + actor.id, caption, ui.review_action(change), active != selected_active)

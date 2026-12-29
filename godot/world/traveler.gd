@@ -48,23 +48,44 @@ func tick(delta: float, screen_direction: Vector2, allowed: Callable = Callable(
 		return
 	var before := position
 	# HD-2D straight-north camera: WASD maps 1:1 to orthogonal logical axes.
-	var aim := screen_direction.normalized()
+	# 斜按键盘不会加速，摇杆轻推保留小步力度。没有方向输入时绝不继续滑行。
+	var aim := screen_direction.limit_length()
 	var offset := aim * speed * minf(delta, 0.05)
-	if _can_step(position + Vector2(offset.x, 0), allowed):
-		position.x += offset.x
-	if _can_step(position + Vector2(0, offset.y), allowed):
-		position.y += offset.y
+	if offset.x != 0.0:
+		_advance(Vector2(offset.x, 0), allowed)
+	if offset.y != 0.0:
+		_advance(Vector2(0, offset.y), allowed)
 	# 抵墙也允许朝按键方向转身，沿墙滑步则按真实位移选朝向。
 	var motion := position - before
-	facing = Grid.facing(screen_direction if motion.is_zero_approx() else motion, facing)
+	facing = Grid.steady_facing(aim if motion.is_zero_approx() else motion, facing)
 	_animate(motion)
 	_capture()
 
 
-func _can_step(next: Vector2, allowed: Callable) -> bool:
-	if allowed.is_valid() and Grid.cell(next) != Grid.cell(position) and not allowed.call(Grid.cell(next)):
+func _advance(step: Vector2, allowed: Callable) -> void:
+	var next := position + step
+	var tile := Grid.cell(next)
+	if allowed.is_valid() and tile != Grid.cell(position) and not allowed.call(tile):
 		contained = true
-		return false
+		return
+	if _fits(next):
+		position = next
+		return
+	# 一帧的整步被脚点挡住时，仍可走完本方向余下的空隙。
+	# 只缩短当前输入，不补侧向位移，不重复调用剧情许可。
+	var amount := 0.0
+	var limit := 1.0
+	var length := step.length()
+	while (limit - amount) * length > 0.25:
+		var half := (amount + limit) * 0.5
+		if _fits(position + step * half):
+			amount = half
+		else:
+			limit = half
+	position += step * amount
+
+
+func _fits(next: Vector2) -> bool:
 	return _nav.can_stand(next) and clearance.admits(position, next)
 
 

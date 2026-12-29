@@ -58,14 +58,69 @@ func can_stand(point: Vector2) -> bool:
 	return true
 
 
+## 交互指向的末格本身可以是箱、门或被查验的物品，途中仍然不能穿墙。
 func clear_sight(origin: Vector2, target: Vector2) -> bool:
-	var steps := maxi(1, ceili(origin.distance_to(target) / 5.0))
-	var goal_cell := Grid.cell(target)
-	for i in range(1, steps):
-		var probe := Grid.cell(origin.lerp(target, float(i) / steps))
-		if probe != goal_cell and not open(probe):
-			return false
-	return true
+	return _span(origin, target, true) >= 1.0
+
+
+## 巡灯的尽头停在第一个遮挡物的近沿，避免光面向下钻进水床或伸入墙内。
+func light_tip(origin: Vector2, target: Vector2, cover: Callable) -> Vector2:
+	var extent := _span(origin, target, false, cover)
+	if extent >= 1.0:
+		return target
+	return origin.lerp(target, extent).move_toward(origin, 0.025)
+
+
+## 沿线段依次跨过格边，返回通视部分占全程的比例。步长采样会跳过尖角处的薄墙。
+## 射线正穿格角时，单侧擦边可见，两侧封闭则不能从对角缝隙看过去。
+func _span(origin: Vector2, target: Vector2, include_end: bool,
+		cover: Callable = Callable()) -> float:
+	var cell := Grid.cell(origin)
+	var goal := Grid.cell(target)
+	if cell == goal:
+		return 1.0
+	var direction := (goal - cell).sign()
+	var ray := target - origin
+	var tx := INF
+	var ty := INF
+	var stride_x := 0.0
+	var stride_y := 0.0
+	if direction.x != 0:
+		var edge_x := (cell.x + int(direction.x > 0)) * Grid.TILE
+		tx = (edge_x - origin.x) / ray.x
+		stride_x = Grid.TILE / absf(ray.x)
+	if direction.y != 0:
+		var edge_y := (cell.y + int(direction.y > 0)) * Grid.TILE
+		ty = (edge_y - origin.y) / ray.y
+		stride_y = Grid.TILE / absf(ray.y)
+	while cell != goal:
+		var cross_x := cell.x != goal.x
+		var cross_y := cell.y != goal.y
+		var limit: float
+		if cross_x and cross_y and is_equal_approx(tx, ty):
+			limit = minf(tx, ty)
+			if _blocked(cell + Vector2i(direction.x, 0), cover) and _blocked(cell + Vector2i(0, direction.y), cover):
+				return limit
+			cell += direction
+			tx += stride_x
+			ty += stride_y
+		elif cross_x and (not cross_y or tx < ty):
+			limit = tx
+			cell.x += direction.x
+			tx += stride_x
+		else:
+			limit = ty
+			cell.y += direction.y
+			ty += stride_y
+		if cell == goal and include_end:
+			break
+		if _blocked(cell, cover):
+			return limit
+	return 1.0
+
+
+func _blocked(tile: Vector2i, cover: Callable) -> bool:
+	return not open(tile) or (cover.is_valid() and cover.call(Grid.middle(tile)))
 
 
 func route(origin: Vector2, goal: Vector2) -> PackedVector2Array:
@@ -85,8 +140,10 @@ func route(origin: Vector2, goal: Vector2) -> PackedVector2Array:
 
 
 func clear_segment(a: Vector2, b: Vector2) -> bool:
-	var steps := maxi(1, ceili(a.distance_to(b) / 4.0))
-	for i in range(1, steps + 1):
-		if not can_stand(a.lerp(b, float(i) / steps)):
+	if not can_stand(b):
+		return false
+	# 与玩家落脚共用足底轮廓。即使捷径只擦过一小段墙角，居民也不能抄过去。
+	for corner: Vector2 in FOOT:
+		if not clear_sight(a + corner, b + corner):
 			return false
 	return true

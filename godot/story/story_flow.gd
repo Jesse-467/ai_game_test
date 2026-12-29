@@ -9,6 +9,7 @@ const Leads = preload("res://story/leads.gd")
 const PatrolPause = preload("res://story/patrol_pause.gd")
 const Regions = preload("res://core/region_catalog.gd")
 const Preparations = preload("res://story/preparations.gd")
+const Recon = preload("res://core/recon_progress.gd")
 const DiningEffects = preload("res://dining/effects.gd")
 const Stock = preload("res://dining/stock.gd")
 const Lineup = preload("res://menus/domain/lineup.gd")
@@ -37,6 +38,7 @@ var _in_battle := false
 var _ticket := 0
 var _deployed: Array = []
 var _entry_seats := {}
+var _heard_intros := {}
 
 
 func _init(port) -> void:
@@ -50,6 +52,7 @@ func dispose() -> void:
 	_ticket += 1
 	_deployed.clear()
 	_entry_seats.clear()
+	_heard_intros.clear()
 	_book = null
 	_port = null
 
@@ -114,6 +117,15 @@ func recruit(member_id: String, skills: Array) -> void:
 
 func talk(scene: Dictionary, done: Callable = Callable(), values: Dictionary = {}) -> void:
 	_port.dialogue(_book.steps(scene, values), done)
+
+
+## 仅供台词固定、无选项的强制接敌段使用。初见完整演出，同次行程重试只重放
+## 末句与其原拍号的拔刀动作。换一份行程或重读始终有机会重听。
+func encounter_intro(scene: Dictionary, done: Callable) -> void:
+	var key: String = scene.encounter
+	var first := int(scene.lines.size()) - 1 if _heard_intros.has(key) else 0
+	_heard_intros[key] = true
+	_port.dialogue(_book.steps(scene, {}, first), done)
 
 
 func offer(scene: Dictionary, actions: Array, values: Dictionary = {}) -> void:
@@ -270,6 +282,25 @@ func _company_seats() -> Dictionary:
 		var cell: Dictionary = person.defaultPos
 		seats[person.id] = Vector2i(cell.col, cell.row)
 	return seats
+
+
+## 邀一位援手前，先按战场同一项编队规则告诉玩家谁会暂歇。不动队伍与站位。
+func guest_reserve(id: String) -> String:
+	var invited := Lineup.with_guest_ids(state, [id], db.CHARACTER_TEMPLATES)
+	for actor in Lineup.fighters(state):
+		if actor.id not in invited:
+			return actor.name
+	return ""
+
+
+## 只有已知整套计划时才显示总数。未曾听说的机关不点名，也不以空栏暗示藏处。
+func recon_note(encounter_id: String, label: String, known_total := false) -> String:
+	var progress := Recon.summarize(db.ENCOUNTERS[encounter_id], state.worldFlags)
+	if progress.total == 0 or (not known_total and progress.count == 0):
+		return ""
+	if known_total:
+		return "%s %d/%d" % [label, progress.count, progress.total]
+	return "%s %d 项" % [label, progress.count]
 
 
 ## 临时助阵只克隆来客，原队员保留对本人站位配置的引用。

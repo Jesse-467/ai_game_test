@@ -104,6 +104,13 @@ func preview(unit: Dictionary) -> Dictionary:
 	return projected
 
 
+func opening_order() -> Array:
+	var roster: Array[Dictionary] = []
+	for unit in _field.units.player + _field.units.enemy:
+		roster.append(preview(unit))
+	return _field.initiative_for(roster, _modifiers.opening_priority())
+
+
 func suppresses_opening_formation() -> bool:
 	return _modifiers.enemy_suppressed(1)
 

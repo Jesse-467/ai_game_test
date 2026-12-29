@@ -20,9 +20,17 @@ static func tone(key: String) -> Color:
 	return TONES.get(key, Ink.TEXT)
 
 
-static func scroll_page(text: RichTextLabel, key: int) -> void:
-	var bar := text.get_v_scroll_bar()
-	bar.value += (1 if key == KEY_PAGEDOWN else -1) * maxf(1.0, bar.page - 30.0)
+## 札记、战报与战果共用翻阅手感。整页翻动时为上一页的末行保留上下文。
+static func scroll(bar: ScrollBar, key: int) -> void:
+	match key:
+		KEY_PAGEUP, KEY_PAGEDOWN:
+			bar.value += (1 if key == KEY_PAGEDOWN else -1) * maxf(1.0, bar.page - 32.0)
+		KEY_UP, KEY_DOWN:
+			bar.value += 48.0 if key == KEY_DOWN else -48.0
+		KEY_HOME:
+			bar.value = bar.min_value
+		KEY_END:
+			bar.value = bar.max_value
 
 
 static func clean(value: String) -> String:

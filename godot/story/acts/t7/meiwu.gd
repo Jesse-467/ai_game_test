@@ -5,6 +5,10 @@ const VAULT := "FLAG_T7_VAULT_OPEN"
 const DOOR := "FLAG_T7_CELL_OPEN"
 const WON := "FLAG_T7_PEI_DEFEATED"
 const FREE := "FLAG_T7_MASTER_RESCUED"
+const ELIXIR := "FLAG_T7_MEIWU_SECRET_ELIXIR"
+const WORKERS := "FLAG_T7_WORKERS_FREE"
+const WAITING := "t7_workers_waiting"
+const HEARD := "t7_cell_confrontation"
 
 
 func install() -> void:
@@ -12,11 +16,14 @@ func install() -> void:
 	point("t7_crossbows", [ENTERED, "!" + WON], "FLAG_T7_MEIWU_TRAPS_OFF", "t7_crossbow")
 	point("t7_meiwu_wine", [ENTERED, "!" + WON], "FLAG_T7_MEIWU_WINE_SETTLED", guarded_meal("t7_meiwu_wine", "t7_pei"))
 	point("t7_lamp", ENTERED, VAULT, "t7_lamp")
-	point("t7_elixir", VAULT, "FLAG_T7_MEIWU_SECRET_ELIXIR", "t7_vault")
-	point("t7_workers", VAULT, "FLAG_T7_WORKERS_FREE", "t7_workers")
+	point("t7_elixir", VAULT, ELIXIR, "t7_vault")
+	point("t7_workers", VAULT, WORKERS, "t7_workers")
 	point("t7_cell_gate", ENTERED, DOOR, "t7_celldoor")
-	point("t7_pei", DOOR, WON, "t7_pei", 4.5)
+	point("t7_pei", DOOR, WON, _confront, 4.5)
 	point("t7_master", [WON, DOOR], FREE, "t7_rescue_master")
+	sites.notice("t7_crossbows", "墨衡　听，铜轮转得一声比一声紧。", "", 3.0)
+	sites.notice("t7_lamp", "萧七　石台上落了灰，灯座边却干干净净。", "", 2.5)
+	sites.notice("t7_workers", "林昭　那边有人在拍墙！", "", 3.5)
 	_explore()
 	_showdown()
 	_release()
@@ -37,10 +44,28 @@ func _explore() -> void:
 	], [["旋动麒麟座", _lamp], ["不动它", ""]])
 	ask("t7_vault", "T7_S01", [
 		["wu_pu", "拭去瓶上尘土", "董卓的私库里，竟藏有太清还阳丹。"],
-	], [["与同伴分服太清还阳丹", complete.bind("FLAG_T7_MEIWU_SECRET_ELIXIR", "药力运转周天，气息充盈。")], ["先放回原处", ""]])
+	], [["{take}", _take_elixir], ["先放回原处", ""]], {}, _elixir_label)
 	ask("t7_workers", "T7_S01", [
 		["t7_workers", "绳缚双腕", "我们十几个人是给掳来修暗牢的。工都完了，他们还是不许人走。"],
-	], [["解开绳索，放众人离坞", complete.bind("FLAG_T7_WORKERS_FREE", "十余名巧匠已沿来路离开。")], ["暂且退开", ""]])
+	], [["解开绳索，放众人离坞", _free_workers], ["暂且退开", _wait_workers]])
+
+
+func _elixir_label() -> Dictionary:
+	return {"take": "收好药瓶，留作行记" if has(WON) else "与同伴分服太清还阳丹"}
+
+
+func _take_elixir() -> void:
+	complete(ELIXIR, "郿坞一战已毕，太清还阳丹记入丹药录。" if has(WON) else "众人分服太清还阳丹，气息充盈。")
+
+
+func _wait_workers() -> void:
+	remember(WAITING, 1)
+	flow.save()
+
+
+func _free_workers() -> void:
+	state.get("storyData", {}).erase(WAITING)
+	complete(WORKERS, "十余名巧匠已沿来路离开。")
 
 
 func _disable() -> void:
@@ -53,23 +78,48 @@ func _lamp() -> void:
 	discover(VAULT, "萧七　麒麟座转开了。北面还有一间藏室！")
 
 
+func _confront() -> void:
+	go("t7_pei_retry" if number(HEARD) > 0 else "t7_pei")
+
+
+func _heard_in_cell() -> void:
+	# 酒库提前接敌时还没见到师父，不能代替开门后的首次对峙。
+	if has(DOOR):
+		remember(HEARD, 1)
+
+
+func _regroup() -> void:
+	sites.hold("t7_pei")
+	flow.save()
+
+
 func _showdown() -> void:
 	ask("t7_celldoor", "T7_S02", [
 		["su_qingyi", "按住铁门·手指微微发颤", "师弟，门缝里有灯火。"],
 	], [["合力推开最后一道玄铁石门", _unbar], ["再整备片刻", ""]])
+	# 水牢中栈桥沿入口中轴，位于核图处与石门之间。
+	var entrance := sites.cell_for("t7_map")
+	var door := sites.cell_for("t7_cell_gate")
+	var crossing := Vector2i(entrance.x, (entrance.y + door.y) >> 1)
+	var duel := fight("t7_boss_peiwujiu_final", WON, "t7_last_words", {
+		"retry": "t7_pei", "fallback": crossing,
+		"on_loss": _heard_in_cell, "on_withdraw": _heard_in_cell,
+		"hint": "墨衡　先退到水牢栈桥。稳住阵脚，咱们再合力对付他！",
+		"waiting": "萧七　亲卫已惊动。先避开酒库，再往深牢里去。",
+		"unresolved": {
+			"FLAG_T7_MEIWU_TRAPS_OFF": "墨衡　先退到栈桥。廊中弩声不断，四处还藏着机括。"
+		}
+	})
+	ask("t7_pei_retry", "T7_S02", [
+		["su_qingyi", "按住剑柄望向石台", "师父就在那儿，裴无咎仍守在阶前。"],
+	], [["上前迎战", duel], ["再听裴无咎所言", "t7_pei"], ["退回廊中整备", _regroup]])
 	say("t7_pei", "T7_S02", [
 		["su_qingyi", "{sight}", "[EMOTE:!]{cry}"],
 		["t7_pei", "断汉出鞘·拦住去路", "九年了，从涿郡雪夜到长社{camp}、从洛阳废墟到长安郿坞——{deeds}可你看这大汉天下，可曾因为你们的仁义少死一个人？", "SFX_SWORD_DRAW"],
 		["t7_pei", "眼中燃着十年不熄的火焰", "[SHAKE:M]董卓明日就会死在吕布戟下，可随后天下群雄并起，战火还要烧一百年！唯有彻底砸碎旧秩序、以最冷酷的铁血驾驭乱世，才是我唯一找得到的答案！"],
 		["protagonist", "与苏清漪并肩举剑", "裴无咎，你恨这世道吞了你满门三十二口，可你亲手放毒、囤药、杀降、煽火，早已变成了你当年最痛恨的吃人恶鬼！"],
 		["protagonist", "声如春雷", "[SHAKE:H][FLASH:GOLD][FX:slash_arc]我救不了这四百年将倾的大汉江山——但我救下的每一个常山乡亲、长社灾民{people}，都真真切切活下来了！这就是我与师父的剑道！"],
-	], fight("t7_boss_peiwujiu_final", WON, "t7_last_words", {
-		"retry": "t7_pei", "fallback": Vector2i(47, 40),
-		"hint": "墨衡　先退到水牢栈桥。稳住阵脚，咱们再合力对付他！",
-		"unresolved": {
-			"FLAG_T7_MEIWU_TRAPS_OFF": "墨衡　先退到栈桥。廊中弩声不断，四处还藏着机括。"
-		}
-	}), {"encounter": "t7_boss_peiwujiu_final", "prelude_ms": 630}, _past)
+	], duel, {"encounter": "t7_boss_peiwujiu_final", "prelude_ms": 630}, _past)
 	say("t7_last_words", "T7_S02", [
 		["t7_pei", "断汉崩断·倒在石阶上", "[FLASH:WHITE][SHAKE:H]……沉舟，原来你教出来的孩子……比当年的你我，走得更远……", "SFX_CLASH"],
 		["mo_heng", "提起铁锤", "{rescue}"],
@@ -116,7 +166,9 @@ func _scroll() -> Dictionary:
 
 func _reunited() -> void:
 	teach("guhong_jiuzhou", "protagonist")
-	complete(FREE, "九年师徒重逢。林昭领悟孤鸿照九州，可回长安。")
+	var carried: bool = "guhong_jiuzhou" in flow.member("protagonist").equippedSkills
+	var skill := "孤鸿照九州已入招栏。" if carried else "林昭已悟孤鸿照九州，可在武学中换上。"
+	complete(FREE, skill + "师徒重逢，可回长安。")
 
 
 func barred(cell: Vector2i) -> String:
@@ -131,10 +183,18 @@ func barred(cell: Vector2i) -> String:
 	return ""
 
 
+func side_guide() -> Array:
+	if place == "meiwu" and has(FREE) and number(WAITING) > 0 and not has(WORKERS):
+		return ["", "私库偏室的巧匠仍等着解缚"]
+	return []
+
+
 func guide() -> Array:
 	if not has(ENTERED):
 		return ["t7_map", "前往郿坞，在暗牢入口核对旧图"]
 	if not has(DOOR):
+		if has(WON):
+			return ["t7_cell_gate", "裴无咎已败，推开玄铁石门救出师父"]
 		return ["", "夜探郿坞，寻找深处的玄铁石门"]
 	if not has(WON):
 		return ["t7_pei", "进入囚室，了结九年宿怨"]

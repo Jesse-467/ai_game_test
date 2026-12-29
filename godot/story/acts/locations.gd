@@ -104,6 +104,11 @@ func region_for(id: String) -> String:
 	return _data[id].map if _entries.has(id) else ""
 
 
+## 在登记剧情与计算退路时共用本幕蓝图的逻辑格，与镜头和人物的临时演出位置无关。
+func cell_for(id: String) -> Vector2i:
+	return _data[id].cell
+
+
 func visible(id: String) -> bool:
 	if not local(id):
 		return false

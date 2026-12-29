@@ -3,14 +3,15 @@ extends RefCounted
 const Flow = preload("res://story/story_flow.gd")
 const Leads = preload("res://story/leads.gd")
 const MapRules = preload("res://story/map_rules.gd")
+const Inn = preload("res://story/inn.gd")
+const Granary = preload("res://story/granary.gd")
+const Siege = preload("res://story/siege.gd")
 const TASKS := {
 	"su_qingyi": "与苏清漪商议密信",
 	"t0_bridle": "后院寻马，先查客栈西侧马厩",
 	"t0_hoof": "从西厩向北找新鲜蹄印",
 	"t0_horse_thief": "沿雪地马蹄印向西北堵住偷马贼",
 	"innkeeper": "回客栈，把青骢马交还老赵掌柜",
-	"t0_poison_wine": "可看看机簧箱、热茶与西桌布商，或从客栈正门出店",
-	"ambush_scout": "从醉雪客栈正门出去，留心官道上的脚步声",
 	"t0_ash": "同史阿向东追踪潮湿符灰",
 	"t0_black_arrow": "沿符灰向东，留心路旁的雪松",
 	"xuanfu_boss": "与史阿循箭踪往东门外松林探查",
@@ -149,12 +150,9 @@ func _granary() -> String:
 			return "t1_wrench"
 		return "t1_luzhi"
 	if _has("FLAG_T1_INVESTIGATING"):
-		if not _has("CLUE_GZ_FIRE_POT"):
-			return "t1_fire_pot"
-		if not _has("CLUE_GZ_COOK"):
-			return "t1_cook"
-		if not _has("CLUE_GZ_WAX_NOTE"):
-			return "t1_wax_note"
+		var missing := Granary.outstanding(_flow.state.worldFlags)
+		if not missing.is_empty():
+			return missing[0]
 	return "t1_dongming"
 
 
@@ -190,13 +188,14 @@ func _courier() -> String:
 
 
 func tactics() -> int:
-	return int(_has("FLAG_T1_SABOTAGE_LAMP")) + int(_has("FLAG_T1_SABOTAGE_INCENSE")) + int(_has("FLAG_T1_SABOTAGE_FLAG"))
+	return Siege.TACTICS.size() - Siege.standing(_flow.state.worldFlags).size()
 
 
 func unfinished() -> PackedStringArray:
 	var remaining := PackedStringArray()
 	if not _flow.state.openedChests.get("chest_sword", false):
-		remaining.append("师门机簧箱")
+		var step := Inn.latch_step(_flow.state)
+		remaining.append("师门机簧箱" if step == 0 else "机簧箱已解 %d/%d" % [step, Inn.LOCKS.size()])
 	if not _has("FLAG_T0_WON_DAOIST_DUEL") and _flow.seen("zhuojun_inn", "daoist_wanderer"):
 		remaining.append("客栈青衣道人")
 	if _flow.state.currentSeason == "T0":
@@ -206,15 +205,23 @@ func unfinished() -> PackedStringArray:
 	var matters := {
 		"FLAG_T1_ZHAOYUN_JOINED": "赵云辞乡", "FLAG_T1_HEALED_ELDER": "周伯箭伤",
 		"CLUE_CS_BLACK_CLOAK": "春麦失踪" if _has("CLUE_CS_WEDGE") else "常山水车",
-		"FLAG_T1_SPEAR_STUDIED": "常山旧物",
 		"FLAG_T1_LIUBEI_SPAR": _zhuo_visit(),
 		"FLAG_T1_DRILL_WON": "校场练兵", "FLAG_T1_MOHENG_JOINED": "墨衡同行",
-		"FLAG_T1_QUACK_DONE": "伤兵义诊" if _has("FLAG_T1_TEND_WOUNDED") else "伤兵营见闻",
-		"FLAG_T1_SIBLINGS_DONE": "荒坡寻兄" if _has("FLAG_T1_SEARCH_BROTHER") else "流民营见闻",
 		"CLUE_GZ_SECRET_LETTER": "林间截信" if _has("FLAG_T1_COURIER_RUMOR") else "东门驿道",
 		"FLAG_T1_ZHOUCANG_TRUST": "月夜周仓" if _has("FLAG_T1_ZHOU_SPOTTED") else "林间人声",
 		"FLAG_T1_CAMPFIRE": "四人围炉",
 	}
+	# 未见过的暗格、尚未听过的委托不在启程时揭晓。已经见面则按实际交接进度提醒。
+	if _flow.seen("changshan_village", "t1_spear_page") or _has("CLUE_CS_SPEAR_PAGE"):
+		matters.FLAG_T1_SPEAR_STUDIED = "老槐树下的旧匣"
+	if _has("FLAG_T1_QUACK_EXPOSED"):
+		matters.FLAG_T1_QUACK_DONE = "伤兵营煎药" if _has("FLAG_T1_TEND_WOUNDED") else "张半仙的去处"
+	elif _has("FLAG_T1_MEDIC_WARNING") or _flow.seen("guangzong_camp", "t1_quack"):
+		matters.FLAG_T1_QUACK_DONE = "伤兵营见闻"
+	if _has("FLAG_T1_SEARCH_BROTHER"):
+		matters.FLAG_T1_SIBLINGS_DONE = "废窑焚衣" if _has("FLAG_T1_FOUND_ATIE") else "荒坡寻兄"
+	elif _flow.seen("guangzong_camp", "t1_aqing"):
+		matters.FLAG_T1_SIBLINGS_DONE = "阿青的托付"
 	for flag in matters:
 		if not _has(flag):
 			remaining.append(matters[flag])
@@ -234,12 +241,40 @@ func quest() -> String:
 	var text := _instruction(id)
 	if _flow.state.currentSeason == "T0":
 		if _flow.state.t0Stage == 4 and id != "su_qingyi":
-			text += "。启程可回客栈找苏清漪"
+			text += "\n启程可回客栈找苏清漪"
 		elif _flow.state.t0Stage == 3 and _lead == Leads.HORSE and id != "xuanfu_boss":
-			text += "。东门外尚有黄帛待查" if _has("FLAG_T0_XUANFU_DOWN") else "。另可与史阿往东追查"
+			text += "\n东门外尚有黄帛待查" if _has("FLAG_T0_XUANFU_DOWN") else "\n另可与史阿往东追查"
 		return text
 	var region := "changshan_village" if MapRules.VILLAGE.has(id) else "guangzong_camp"
-	return _flow.regional_hint(region, text + _spring_alternative(id))
+	var other := _spring_alternative(id)
+	if not other.is_empty():
+		text += "\n" + other
+	return _flow.regional_hint(region, text)
+
+
+## 只报仍能交互的实物。布商离桌后，未动的茶盏与未开的箱子仍可查看。
+func _inn_choices() -> String:
+	var stops := PackedStringArray()
+	if not _flow.state.openedChests.get("chest_sword", false):
+		stops.append("机簧箱" if Inn.latch_step(_flow.state) == 0 else "未解完的机簧箱")
+	if not _has("FLAG_T0_TEA_SETTLED"):
+		stops.append("柜台热茶")
+	if not _has("FLAG_T0_WINE_SETTLED"):
+		stops.append("西桌布商")
+	if stops.is_empty():
+		return "从客栈正门出去，留心官道的脚步声"
+	return "店内可访 · %s\n或从客栈正门出店" % "、".join(stops)
+
+
+func _ridge() -> String:
+	var sites := Siege.standing(_flow.state.worldFlags)
+	if sites.is_empty():
+		return "三处已破 · 沿林脊向南，到东营前哨迎战张梁"
+	var total := Siege.TACTICS.size()
+	var next := "继续拆阵" if _has("FLAG_T1_PATROL_CLEARED") else "避开火把拆阵"
+	return "破阵 %d/%d · 尚有%s\n%s，或下坡迎战张梁" % [
+		total - sites.size(), total, "、".join(sites), next,
+	]
 
 
 ## 只在当前追查有另一条可走的路时补一句。火场、夜袭与战后复命各有不可跳过的前置。
@@ -247,20 +282,20 @@ func _spring_alternative(id: String) -> String:
 	if id == "t1_luzhi" or _flow.state.get("retryTrigger", "") == id:
 		return ""
 	if _has("FLAG_T1_CS_NIGHT_DONE") and not _has("FLAG_T1_ZHAOYUN_JOINED") and id != "t1_zhao_leave":
-		return "。也可先到西村口与赵云辞乡"
+		return "也可先到西村口与赵云辞乡"
 	if _has("FLAG_T1_ZHANGLIANG_DEFEATED"):
-		return "。启程可回广宗向卢植辞行"
+		return "启程可回广宗向卢植辞行"
 	if id == "t1_wrench":
 		if _has("FLAG_T1_LU_NEEDS_ARROW") and not _has("FLAG_T1_HEALED_ELDER"):
-			return "。另须回常山查清周伯的箭伤"
-		return "。正事可到中军帅帐见卢植"
+			return "另须回常山查清周伯的箭伤"
+		return "正事可到中军帅帐见卢植"
 	if _has("FLAG_T1_MOHENG_JOINED") and not _has("FLAG_T1_NIGHT_ALERT"):
 		if _has("CLUE_GZ_SECRET_LETTER") or _has("FLAG_T1_ZHOUCANG_TRUST"):
-			return "。军情在手，可向卢植请战"
+			return "军情在手，可向卢植请战"
 		if id in ["t1_stove", "t1_rag", "t1_smoke", "t1_atie", "t1_hearth"]:
 			if not _flow.state.worldFlags.has("FLAG_T1_SEEK_COURIER"):
-				return "。另可去中军帐问明军情"
-			return "。另可从东门驿道追查军情" if _has("FLAG_T1_SEEK_COURIER") else "。另可去东南林地打探军情"
+				return "另可去中军帐问明军情"
+			return "另可从东门驿道追查军情" if _has("FLAG_T1_SEEK_COURIER") else "另可去东南林地打探军情"
 	return ""
 
 
@@ -273,19 +308,21 @@ func _instruction(id: String) -> String:
 		return "暂退整备 · 先走远几步，回到此处再战"
 	if id == "su_qingyi" and _flow.state.t0Stage == 4:
 		return "回醉雪客栈找苏清漪，商议启程前往常山"
+	if id in ["t0_poison_wine", "ambush_scout"]:
+		return _inn_choices()
+	if Granary.CORE_CLUES.has(id):
+		var missing := Granary.outstanding(_flow.state.worldFlags)
+		return "西仓 %s · %s" % [Granary.progress(missing), TASKS[id]]
 	if id == "t1_dongming" and _has("FLAG_T1_INVESTIGATING"):
 		return "守住三号仓，迎战纵火工兵" if _has("FLAG_T1_DONG_EXPOSED") else "三证齐全，去与董明当面对质"
 	if id == "t1_injured_elder" and _flow.state.currentMapId != "changshan_village":
 		return "回常山真定村，到祠堂查明周伯的箭伤"
-	if id == "t1_lamp":
-		var cover := "避开火把，" if not _has("FLAG_T1_PATROL_CLEARED") else ""
-		return "破阵准备 0/3 · %s可拆西坡雷灯，或下坡迎战张梁" % cover
-	if id == "t1_zhangliang":
-		if tactics() == 3:
-			return "三处已破 · 沿林脊向南，到东营前哨迎战张梁"
-		return "破阵准备 %d/3 · 可继续潜行，或下坡迎战张梁" % tactics()
+	if id in ["t1_lamp", "t1_zhangliang"]:
+		return _ridge()
 	if id == "t1_shadow" and _has("FLAG_T1_FOREST_TRAIL"):
 		return "循林间低语，沿树影向东潜近"
+	if id == "t1_hearth" and _has("FLAG_T1_TRAVEL_MONEY"):
+		return "在废窑灶膛焚衣，备三十文送兄妹上路"
 	if id == "t1_luzhi":
 		if _has("FLAG_T1_ZHANGLIANG_DEFEATED"):
 			return "广宗已解围 · 可继续探访三地，或向卢植辞行南下颍川"

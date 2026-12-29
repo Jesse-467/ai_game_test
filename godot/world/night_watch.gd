@@ -3,6 +3,7 @@ extends RefCounted
 const Changshe = preload("res://world/regions/changshe_outskirts.gd")
 const Luoyang = preload("res://world/regions/luoyang.gd")
 const District = preload("res://world/district.gd")
+const Navigation = preload("res://world/navigation.gd")
 const Grid = preload("res://world/grid.gd")
 const DISTANCE := 4.5 * Grid.TILE
 const APERTURE := deg_to_rad(65.0) / 2.0
@@ -87,13 +88,18 @@ func restricted(position: Vector2) -> bool:
 	return active and _zone.has_point(Grid.cell(position))
 
 
-func step(delta: float, hero: Vector2, land, visible := Rect2()) -> bool:
+## 只有尚有巡兵时，伏草才需向玩家反馈藏身状态。与发现判定共用同一格界。
+func in_cover(position: Vector2) -> bool:
+	return not visible_guards.is_empty() and _district.concealed(position)
+
+
+func step(delta: float, hero: Vector2, land: Navigation, visible := Rect2()) -> bool:
 	if visible_guards.is_empty():
 		return false
 	_time += delta
 	_delay = maxf(0.0, _delay - delta)
 	var noticed := false
-	var covered := _district.concealed(hero)
+	var covered := in_cover(hero)
 	var envelope := visible.grow(DISTANCE + Grid.TILE) if visible.has_area() else Rect2()
 	for guard in visible_guards:
 		if not _advance(guard, land, hero, envelope):
@@ -109,7 +115,7 @@ func step(delta: float, hero: Vector2, land, visible := Rect2()) -> bool:
 	return false
 
 
-func _advance(guard: Dictionary, land, hero: Vector2, visible: Rect2) -> bool:
+func _advance(guard: Dictionary, land: Navigation, hero: Vector2, visible: Rect2) -> bool:
 	var trail: Vector4i = guard.trail
 	var progress := fposmod((_time + trail.w) / 5.4, 2.0)
 	var distance := minf(progress, 2.0 - progress)
@@ -123,13 +129,8 @@ func _advance(guard: Dictionary, land, hero: Vector2, visible: Rect2) -> bool:
 		return false
 	var points := PackedVector2Array([guard.pos])
 	var beams := _west if guard.left else _east
+	var origin: Vector2 = guard.pos
 	for ray in beams:
-		var limit := DISTANCE
-		for r in range(12, int(DISTANCE), 10):
-			var spot: Vector2 = guard.pos + ray * r
-			if not land.open(Grid.cell(spot)) or _district.concealed(spot):
-				limit = r
-				break
-		points.append(guard.pos + ray * limit)
+		points.append(land.light_tip(origin, origin + ray * DISTANCE, _district.concealed))
 	guard.light = points
 	return true

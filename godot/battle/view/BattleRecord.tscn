@@ -76,6 +76,77 @@ vertical_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
 
+[node name="Navigation" type="HBoxContainer" parent="Shelf/Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Earlier" type="Button" parent="Shelf/Page/Margins/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "上一回"
+
+[node name="Set" type="Label" parent="Shelf/Page/Margins/Body/Navigation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "第 1 回合"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Later" type="Button" parent="Shelf/Page/Margins/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "下一回"
+
+[node name="Whole" type="Button" parent="Shelf/Page/Margins/Body/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "全卷"
+tooltip_text = "在全卷与当前回合之间切换"
+
+[node name="Totals" type="VBoxContainer" parent="Shelf/Page/Margins/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Ally" type="Label" parent="Shelf/Page/Margins/Body/Totals"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "我方直击"
+autowrap_mode = 3
+
+[node name="Enemy" type="Label" parent="Shelf/Page/Margins/Body/Totals"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "敌方直击"
+autowrap_mode = 3
+
+[node name="Scope" type="Label" parent="Shelf/Page/Margins/Body/Totals"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "反击、反震、碰撞、毒火与机关另见下文。"
+autowrap_mode = 3
+
 [node name="Rule" type="HSeparator" parent="Shelf/Page/Margins/Body"]
 layout_mode = 2
 mouse_filter = 2

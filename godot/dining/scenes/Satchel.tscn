@@ -14,13 +14,14 @@ theme_override_constants/separation = 14
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-text = "择一位同伴与一份随身物品"
+text = "择一位同伴，再选药物。各人的隐蔽度随所选药物变化。"
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
 
 [node name="Previous" type="Button" parent="CrewBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(88, 50)
+custom_minimum_size = Vector2(106, 50)
 mouse_default_cursor_shape = 2
 layout_mode = 2
 focus_mode = 0
@@ -35,7 +36,7 @@ theme_override_colors/font_color = Color(0.87, 0.78, 0.61, 1)
 
 [node name="Next" type="Button" parent="CrewBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(88, 50)
+custom_minimum_size = Vector2(106, 50)
 mouse_default_cursor_shape = 2
 layout_mode = 2
 focus_mode = 0
@@ -45,7 +46,7 @@ text = "下一组"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 96)
 mouse_filter = 2
 theme_override_constants/separation = 12
 
@@ -53,7 +54,7 @@ theme_override_constants/separation = 12
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-custom_minimum_size = Vector2(0, 86)
+custom_minimum_size = Vector2(0, 96)
 mouse_filter = 2
 theme_override_constants/separation = 12
 
@@ -71,6 +72,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 5
+
+[node name="Pairing" type="Label" parent="Footer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="Effect" type="Label" parent="Footer/Info"]
 unique_name_in_owner = true

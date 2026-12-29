@@ -35,6 +35,10 @@ class Hall:
 	var floor_area: Rect2i
 	var doorway: int
 
+	## 共用同一片门洞。通行、门面、切顶和名签避让都从这里取得范围。
+	func entrance() -> Rect2i:
+		return Rect2i(doorway - 1, floor_area.end.y - 1, 3, 1)
+
 
 class Mark:
 	var name: String
@@ -358,8 +362,9 @@ func hall(rect: Rect2i, doorway_x: int, kind: String = "study") -> void:
 	obstacle(Rect2i(rect.position.x, rect.position.y, 1, rect.size.y))
 	for y in range(rect.position.y, rect.end.y):
 		prop("rail", 1, rect.end.x - 1, y, 1, 1.35, 1)
+	var gate := unit.entrance()
 	for x in range(rect.position.x, rect.end.x - 1):
-		if absi(x - unit.doorway) > 1:
+		if x < gate.position.x or x >= gate.end.x:
 			prop("rail", 2, x, rect.end.y - 1, 1, 1.3, 1)
 
 

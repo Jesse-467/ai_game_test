@@ -1,5 +1,5 @@
 extends Node
-## 进程级声音入口。短声和音乐分别持有播放器，设置页仍只需读 muted、调用 toggle()。
+## 进程级声音入口。仅调整本游戏持有的播放器，静音不改写分轨音量。
 const Context = preload("res://audio/score_context.gd")
 const Bank = preload("res://audio/sample_bank.gd")
 const Conductor = preload("res://audio/conductor.gd")
@@ -31,6 +31,8 @@ var _voices: Array[AudioStreamPlayer] = []
 var _near: Array[AudioStreamPlayer] = []
 var _spring := AudioStreamPlayer.new()
 var _spring_left := 0.0
+var _song_gain := 1.0
+var _cue_gain := 1.0
 var _queued := {}
 var _recent := {}
 
@@ -104,10 +106,22 @@ func _select() -> void:
 		_music.refresh()
 
 
-func toggle() -> void:
-	muted = not muted
-	if not muted:
-		play("click")
+func set_mix(music: int, effects: int, silent: bool) -> void:
+	_song_gain = clampf(music * 0.01, 0.0, 1.0)
+	_cue_gain = clampf(effects * 0.01, 0.0, 1.0)
+	for group in [_voices, _near]:
+		for voice in group:
+			voice.volume_db = _db(_cue_gain)
+	if _spring.playing:
+		_spring.volume_db = _db(_song_gain * (_spring_left / SPRING_FADE if _spring_left > 0.0 else 1.0))
+	if is_zero_approx(_cue_gain):
+		_queued.clear()
+		_recent.clear()
+	muted = silent
+
+
+static func _db(gain: float) -> float:
+	return linear_to_db(maxf(gain, 0.00001))
 
 
 func _set_playback() -> void:
@@ -162,8 +176,8 @@ func _process(delta: float) -> void:
 		if _spring_left <= 0.0:
 			_spring.stop()
 		else:
-			_spring.volume_db = linear_to_db(_spring_left / SPRING_FADE)
-	_music.advance(delta)
+			_spring.volume_db = _db(_song_gain * _spring_left / SPRING_FADE)
+	_music.advance(delta, _song_gain, _cue_gain)
 
 
 func play(key: String) -> void:
@@ -175,6 +189,8 @@ func play(key: String) -> void:
 	if key == SPRING and _context.state.get("currentSeason", "") in Selection.TRAVEL:
 		# T1 保留原短曲。后续转场卷轴按目的地循环，自然接入新一幕。
 		_select()
+		return
+	if is_zero_approx(_song_gain if key == SPRING else _cue_gain):
 		return
 	if key == "gong":
 		key = "SFX_ALARM_GONG"
@@ -220,7 +236,7 @@ func _play_clip(key: String, clip: AudioStreamWAV) -> void:
 		# 首幕原有短曲独占转场卷轴。提前落地就收尾，不把长达数秒的压低量带进交锋。
 		if not _spring.playing:
 			_spring.stream = clip
-			_spring.volume_db = 0.0
+			_spring.volume_db = _db(_song_gain)
 			_spring_left = 0.0
 			_spring.play()
 		return

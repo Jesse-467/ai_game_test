@@ -91,6 +91,54 @@ func stacks(state: Dictionary) -> Array[Dictionary]:
 	return result
 
 
+## 已穿戴的装备按人显示。两位同伴即便穿着同款，也只可从指定本人处取用。
+func carried_by_others(state: Dictionary, hero_id: String) -> Array[Dictionary]:
+	var entries: Array[Dictionary] = []
+	for member in state.party:
+		if member.id == hero_id:
+			continue
+		for slot in SLOTS:
+			var item: Dictionary = _items.get(member.equipment.get(slot), {})
+			if item.get("slot") == slot:
+				entries.append({"owner": member.id, "item": item})
+	return entries
+
+
+## 来源和去处均需与对照页一致。两人直接互换同一槽，行囊满时也不必先卸下一件。
+func exchange(state: Dictionary, hero_id: String, owner_id: String, id: String, previous: Variant) -> Outcome:
+	if hero_id == owner_id or previous == id or not _items.has(id):
+		return Outcome.new()
+	var hero := Party.find(state, hero_id)
+	var owner := Party.find(state, owner_id)
+	if owner.is_empty() or hero.is_empty():
+		return Outcome.new()
+	var slot: String = _items[id].slot
+	if not SLOTS.has(slot) or owner.equipment.get(slot) != id or hero.equipment.get(slot) != previous:
+		return Outcome.new()
+	if previous != null and _items.get(previous, {}).get("slot") != slot:
+		return Outcome.new()
+	hero.equipment[slot] = id
+	owner.equipment[slot] = previous
+	var detail := "%s将【%s】交给%s。" % [owner.name, _items[id].name, hero.name]
+	if previous:
+		detail = "%s换上【%s】，%s换上【%s】。" % [hero.name, _items[id].name, owner.name, _items[previous].name]
+	return Outcome.new(true, detail, "arrayActivate")
+
+
+## 商铺按同一持有规则分发新物。指定领取人时，原装备照常回囊。
+func receive(state: Dictionary, id: String, actor_id: String) -> bool:
+	if not _items.has(id) or not has_space(state):
+		return false
+	if actor_id.is_empty():
+		state.inventory.append(id)
+		return true
+	var hero := Party.find(state, actor_id)
+	if hero.is_empty() or not SLOTS.has(_items[id].slot):
+		return false
+	_equip(state, hero, _items[id])
+	return true
+
+
 func wear(state: Dictionary, hero_id: String, index: int, id: String) -> Outcome:
 	var hero := Party.find(state, hero_id)
 	if hero.is_empty() or index < 0 or index >= state.inventory.size():
@@ -100,12 +148,18 @@ func wear(state: Dictionary, hero_id: String, index: int, id: String) -> Outcome
 	var gear: Dictionary = _items[id]
 	if not SLOTS.has(gear.slot):
 		return Outcome.new()
-	var old_item = hero.equipment.get(gear.slot)
+	if hero.equipment.get(gear.slot) == id:
+		return Outcome.new(false, "%s已穿戴同款。" % hero.name)
 	state.inventory.remove_at(index)
+	_equip(state, hero, gear)
+	return Outcome.new(true, "%s 已穿戴【%s】" % [hero.name, gear.name], "arrayActivate")
+
+
+static func _equip(state: Dictionary, hero: Dictionary, gear: Dictionary) -> void:
+	var old_item = hero.equipment.get(gear.slot)
 	if old_item:
 		state.inventory.append(old_item)
-	hero.equipment[gear.slot] = id
-	return Outcome.new(true, "%s 已穿戴【%s】" % [hero.name, gear.name], "arrayActivate")
+	hero.equipment[gear.slot] = gear.id
 
 
 func remove(state: Dictionary, hero_id: String, id: String) -> Outcome:
@@ -119,4 +173,4 @@ func remove(state: Dictionary, hero_id: String, id: String) -> Outcome:
 		return Outcome.new(false, "行囊已满。可直接换穿囊中的同类装备。")
 	hero.equipment[slot] = null
 	state.inventory.append(id)
-	return Outcome.new(true, "", "click")
+	return Outcome.new(true, "%s已将【%s】收入行囊。" % [hero.name, _items[id].name], "click")

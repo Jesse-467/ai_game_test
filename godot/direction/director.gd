@@ -54,6 +54,10 @@ func setup(world, art, sound: Callable) -> void:
 	hide()
 
 
+func set_flash_strength(strength: float) -> void:
+	_effects.flash_strength = clampf(strength, 0.0, 1.0)
+
+
 func beat(step: Dictionary) -> void:
 	if _transition:
 		return
@@ -212,7 +216,7 @@ func _draw() -> void:
 	if _transition:
 		var p := (_time - _origin - Entrance.WIPE_START) / Entrance.WIPE_LENGTH
 		if p > 0:
-			Wipe.render(self, clampf(p, 0.0, 1.0), _ink)
+			Wipe.render(self, clampf(p, 0.0, 1.0), _ink, _effects.flash_strength)
 
 
 func _set_busy(value: bool) -> void:

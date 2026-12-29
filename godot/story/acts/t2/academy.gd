@@ -91,7 +91,7 @@ func _advisers(id: String) -> void:
 	elif Evidence.owns(state, "ev_t2_hand") and has("CLUE_T2_WINDOW") and has("CLUE_T2_MUSK") and has("CLUE_T2_CLOTH"):
 		go("t2_archive_1")
 	else:
-		flow.bubble(speaker + "阁中阁外的痕迹，与三位当值者的说辞，可都看清了？")
+		flow.bubble(speaker + _inquiry()[1])
 
 
 func _trial() -> void:
@@ -107,8 +107,9 @@ func _trial() -> void:
 	say("t2_arch_hint2", "T2_S05", [["su_qingyi", "低声", "还须拿出两件东西，证明暗格里和阿木的住处留下的是同一种气味。"]], "t2_archive_2")
 	for key: String in ["cloth", "musk"]:
 		var second := "ev_t2_" + key
+		var shown := "ev_t2_musk" if key == "cloth" else "ev_t2_cloth"
 		var prompt := "暗格有香气又怎样？如何能证明小的来过？" if key == "cloth" else "小的包袱上有香气，与楼上何干？"
-		prove("t2_match_" + key, "T2_S05", 2, ["t2_amu", "冷笑", prompt], CARDS,
+		prove("t2_match_" + key, "T2_S05", 2, ["t2_amu", "冷笑", prompt], Evidence.after_first(CARDS, shown),
 			{second: "t2_archive_answer2"}, "t2_retry_" + key, MISTAKE)
 		say("t2_retry_" + key, "T2_S05", [["su_qingyi", "轻声", "仔细比较两处留下的香味。"]], "t2_match_" + key)
 	say("t2_archive_answer2", "T2_S05", [
@@ -164,20 +165,36 @@ func pending_matters(list: PackedStringArray) -> void:
 		list.append("书院石桌残局")
 
 
+## 缺口只按玩家查看的部位与已知的三名当值者提示，庭审的答案和顺序不在这里展示。
+func _inquiry() -> Array:
+	if has(Search.BASKET) and not has("CLUE_T2_CLOTH"):
+		if has(Search.CORD) or has(Search.PILLOW):
+			return ["", "杂役房已有一处发现，再查另一处"]
+		return ["", "查访晒书竹匾后头的杂役房"]
+	if (has(Search.BRASS) or has(Search.PAVING)) and not has("CLUE_T2_WINDOW"):
+		return ["t2_window", "藏书阁的木窗还有一处未查"]
+	var in_archive := not has("CLUE_T2_WINDOW") or not has("CLUE_T2_MUSK")
+	if in_archive and not has("CLUE_T2_CLOTH"):
+		return ["", "勘查藏书阁内外与杂役房"]
+	if in_archive:
+		return ["", "回藏书阁，细看尚未查过的地方"]
+	if not has("CLUE_T2_CLOTH"):
+		return ["", "去后院，查访杂役房一带"]
+	var pending := Search.unasked(flags)
+	if not pending.is_empty():
+		var names := PackedStringArray()
+		for id in pending:
+			names.append(Search.WITNESSES[id][2])
+		return [pending[0], "还须问过%s" % "、".join(names)]
+	return ["t2_guo_jia", "证物齐备，与荀彧、郭嘉当庭举证"]
+
+
 func guide() -> Array:
 	if not has(ALERT):
 		return ["t2_xun_yu", "持卢公荐书，往颍川书院拜会荀彧"]
 	if not has(UNMASKED):
-		if has(Search.BASKET) and not has("CLUE_T2_CLOTH"):
-			return ["", "窃书案 · 查访晒书竹匾后头的杂役房"]
-		if (has(Search.BRASS) or has(Search.PAVING)) and not has("CLUE_T2_WINDOW"):
-			return ["t2_window", "窃书案 · 再查一查藏书阁的木窗"]
-		if not has("CLUE_T2_WINDOW") or not has("CLUE_T2_MUSK") or not has("CLUE_T2_CLOTH"):
-			return ["", "窃书案 · 勘查藏书阁内外与杂役房"]
-		for i in Search.WITNESSES.size():
-			if not has(Search.WITNESSES[i]):
-				return [["t2_amu", "t2_zhou_sheng", "t2_chen_bo"][i], "窃书案 · 盘问当值的书童、寒士与院丁"]
-		return ["t2_guo_jia", "证物齐备，与荀彧、郭嘉当庭举证"]
+		var next := _inquiry()
+		return [next[0], "%s\n%s" % [Search.progress(flags), next[1]]]
 	if not has(WON):
 		return ["t2_spy", "藏书阁前截住暗司刺客"]
 	if not has("CLUE_T2_BOOK"):

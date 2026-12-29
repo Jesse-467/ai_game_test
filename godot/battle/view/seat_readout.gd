@@ -21,6 +21,8 @@ var _name := ""
 var _name_px := 18
 var _tags: Array = []
 var _allied := false
+var _rank := 0
+var hp_preview := Vector2i.ZERO
 
 
 static func offset(size: Vector2) -> Vector2:
@@ -28,6 +30,7 @@ static func offset(size: Vector2) -> Vector2:
 
 
 func bind(unit: Dictionary, identity: String, font: Font) -> void:
+	_rank = unit.get("openingRank", 0)
 	if _name != identity:
 		_name = identity
 		_name_px = 18
@@ -70,12 +73,18 @@ func marker_at() -> Vector2:
 	return Vector2(14 if _allied else EXTENT.x - 14, 115)
 
 
+func _rank_at() -> Vector2:
+	return Vector2(EXTENT.x - 14 if _allied else 14, 115)
+
+
 func contains(local: Vector2, marked: bool) -> bool:
 	if not Rect2(Vector2.ZERO, EXTENT).has_point(local):
 		return false
 	if local.y <= NAME.end.y or local.y >= FEET.y or absf(local.x - FEET.x) <= 67.0:
 		return true
 	if marked and local.distance_squared_to(marker_at()) <= 22.0 * 22.0:
+		return true
+	if _rank > 0 and local.distance_squared_to(_rank_at()) <= 22.0 * 22.0:
 		return true
 	for i in mini(PER_EDGE * 2, _tags.size()):
 		if _tag_box(i).has_point(local):
@@ -88,6 +97,16 @@ func paint(c: Control, unit: Dictionary, name_color: Color, clock: float, castin
 		Speech.letter(c, c.get_theme_default_font(), _name, NAME, _name_px, name_color)
 	_health(c, unit)
 	_status_strip(c, clock)
+	if _rank > 0:
+		_opening_rank(c)
+
+
+func _opening_rank(c: Control) -> void:
+	var at := _rank_at()
+	var ink := Ink.GOLD if _rank == 1 else (Ink.JADE if _allied else Ink.RED)
+	c.draw_circle(at, 11, Color("0b1820d9"))
+	c.draw_arc(at, 10, 0, TAU, 24, ink, 1.8 if _rank == 1 else 1.0, true)
+	Paint.line(c, str(_rank), Rect2(at - Vector2(10, 10), Vector2(20, 20)), 15, ink)
 
 
 func _health(c: Control, unit: Dictionary) -> void:
@@ -100,6 +119,8 @@ func _health(c: Control, unit: Dictionary) -> void:
 	var end := left.lerp(right, hp)
 	c.draw_line(left, end, tone, 5)
 	c.draw_line(left - Vector2(0, 2), end - Vector2(0, 2), tone.lightened(0.5), 1)
+	if hp_preview != Vector2i.ZERO:
+		_preview_health(c, unit, left, right, end)
 	Paint.diamond(c, left, 5, Color("241d1a"))
 	Paint.diamond(c, left, 3, tone)
 	var value := "%d/%d" % [unit.hp, unit.maxHp]
@@ -116,6 +137,26 @@ func _health(c: Control, unit: Dictionary) -> void:
 			Paint.diamond(c, p + Vector2.UP, minf(gem * 0.45, 1.5), Color("f5f9ff"))
 	Paint.line(c, "气 %d/%d" % [unit.qi, unit.maxQi], Rect2(112, 145, 73, 18), 14,
 		Color("a2d9ff"), HORIZONTAL_ALIGNMENT_CENTER, null, true)
+
+
+## 增减只叠在原血线上，数值仍显示当前生命。短竖线为平击或回春的预计区间。
+func _preview_health(c: Control, unit: Dictionary, left: Vector2, right: Vector2, end: Vector2) -> void:
+	var capacity := maxf(unit.maxHp, 1.0)
+	var near := left.lerp(right, clampf((unit.hp + hp_preview.x) / capacity, 0.0, 1.0))
+	var far := left.lerp(right, clampf((unit.hp + hp_preview.y) / capacity, 0.0, 1.0))
+	var tint := Color("9fffcb") if hp_preview.y > 0 else Color("ffdb88")
+	if near != end:
+		c.draw_line(end, near, tint, 5)
+	if near != far:
+		c.draw_line(near, far, Color(tint, 0.55), 5)
+	_tick(c, far.round(), tint)
+	if absf(near.x - far.x) >= 3.0:
+		_tick(c, near.round(), tint)
+
+
+static func _tick(c: Control, at: Vector2, tint: Color) -> void:
+	c.draw_line(at + Vector2.UP * 5, at + Vector2.DOWN * 5, Color("0d1717"), 3)
+	c.draw_line(at + Vector2.UP * 4, at + Vector2.DOWN * 4, tint, 1)
 
 
 func _tag_box(index: int) -> Rect2:

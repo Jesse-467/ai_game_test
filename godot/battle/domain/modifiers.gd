@@ -124,12 +124,18 @@ func _start_bonus(side: String, extra: int, disabled: bool) -> int:
 	return int(_field.bonus(side, "startQi")) + (extra if side == "player" else 0)
 
 
-func apply_round(number: int, extra_start_qi: int) -> void:
-	_field.priority_side = ""
-	var disabled := enemy_suppressed(number)
+## 布阵预览与第一轮均按先后顺序取最后生效的先手，包括席间失手后的警报。
+func opening_priority() -> String:
+	var side := ""
 	for entry in _effects:
-		if number == 1 and entry.get("firstStrike", false):
-			_field.priority_side = entry.target
+		if entry.get("firstStrike", false):
+			side = entry.target
+	return side
+
+
+func apply_round(number: int, extra_start_qi: int) -> void:
+	_field.priority_side = opening_priority() if number == 1 else ""
+	var disabled := enemy_suppressed(number)
 	if disabled != _field.enemy_suppressed:
 		_field.enemy_suppressed = disabled
 		_field.refresh_formations()

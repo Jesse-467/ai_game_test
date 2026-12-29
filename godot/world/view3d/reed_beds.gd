@@ -16,6 +16,7 @@ var _shader := ShaderMaterial.new()
 var _random := RandomNumberGenerator.new()
 var _count := 0
 var _reserved := {}
+var _walker := Vector2.INF
 
 
 func cultivate(land: District) -> void:
@@ -39,12 +40,21 @@ func cultivate(land: District) -> void:
 	_shader.set_shader_parameter("botany", load("res://art/river_flora.png"))
 	material_override = _shader
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	extra_cull_margin = 0.39
+	extra_cull_margin = 0.68
 
 
 func gust(active: bool) -> void:
 	if mesh:
 		_shader.set_shader_parameter("wind", 0.19 if active else 0.017)
+
+
+## 同一片地表只换一个参数。角色脚边的茎叶向两侧拨开，根部、藏身格与通视均不动。
+func brush_past(foot: Vector2) -> void:
+	if not mesh or _walker == foot:
+		return
+	_walker = foot
+	var at := Space.to_3d(foot, 1.0) if foot.is_finite() else Vector3.ZERO
+	_shader.set_shader_parameter("walker", at)
 
 
 func _plant(land: District, tile: Vector2i, ground: int) -> void:
@@ -98,6 +108,7 @@ func _add(point: Vector3, frame: int, height: float, width: float, bends: bool) 
 		var u := lerpf(ORIGINS[col] + 2, ORIGINS[col + 1] - 2, tx)
 		var v := lerpf(ORIGINS[row] + 2, ORIGINS[row + 1] - 2, corner.y)
 		_surface.set_uv(Vector2(u, v) / float(ORIGINS[4]))
+		_surface.set_uv2(Vector2(point.x, point.z))
 		_surface.set_color(Color((1.0 - corner.y) * sway, tint, sway))
 		_surface.set_normal(Vector3(0, 0.8, 0.6))
 		_surface.add_vertex(point + Vector3((corner.x - 0.5) * width, (contact - corner.y) * height, 0.0))

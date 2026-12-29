@@ -30,6 +30,11 @@ func last_notice(state: Dictionary, item: Dictionary) -> String:
 	return last_share(state, item, _bag)
 
 
+## 仅余最后一份、又受缴获或当季配制条件限制时才需再次确认。
+func last_limited(state: Dictionary, item: Dictionary) -> bool:
+	return Stock.count(state, item.id) == 1 and (item.has("limitedNote") or item.id in _bag.recipes(state))
+
+
 func missing(state: Dictionary, dish: Dictionary) -> String:
 	var allowed: Array = dish.get("accepts", [])
 	var spent := false
@@ -37,7 +42,7 @@ func missing(state: Dictionary, dish: Dictionary) -> String:
 		if not allowed.is_empty() and id not in allowed:
 			continue
 		if _bag.recipe_limit(state, id).is_empty():
-			return "萧七可以备下【%s】。暂离后按 C，在「装备行囊」里翻到「药囊」。" % _db.ITEMS[id].name
+			return "离席后可到「装备行囊」里的药囊，请萧七备下【%s】。" % _db.ITEMS[id].name
 		spent = true
 	var vendor := _local_supply(state, allowed)
 	if not vendor.is_empty():
@@ -56,8 +61,7 @@ func _local_supply(state: Dictionary, allowed: Array) -> String:
 	var found: Array = state.get("exploration", {}).get(state.currentMapId, {}).get("actors", [])
 	for key in _db.SHOPS:
 		var shop: Dictionary = _db.SHOPS[key]
-		if not shop.has("stockList") or not market.available(state, key):
-			continue
+		# 同时涵盖早期逐件列货的铺子和后续共用货单。只问经营层此时能买到什么。
 		for entry in market.stock(state, key):
 			if entry.type != "item" or (not allowed.is_empty() and entry.id not in allowed):
 				continue
@@ -65,5 +69,8 @@ func _local_supply(state: Dictionary, allowed: Array) -> String:
 			if not item.has("effect") or market.owned(state, item):
 				continue
 			var where: String = shop.title if shop.npc in found else "本地铺面"
-			return "囊中暂无相宜之物。%s有【%s】，每份 %d 文。" % [where, item.name, item.price]
+			var line := "囊中暂无相宜之物。%s有【%s】，每份 %d 文。" % [where, item.name, item.price]
+			if state.silver < item.price:
+				line += "尚缺 %d 文。" % (item.price - state.silver)
+			return line
 	return ""

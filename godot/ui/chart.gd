@@ -6,17 +6,22 @@ const Grid = preload("res://world/grid.gd")
 const District = preload("res://world/district.gd")
 const Ink = preload("res://ui/ink.gd")
 const Speech = preload("res://ui/speech.gd")
+const Mark = preload("res://ui/atlas_mark.gd")
 const TERRAIN = preload("res://art/terrain.png")
 const RADIUS := 8
 ## 正北为上，周围未发现的地格保持留白。
 const WINDOW_WIDTH := float(Grid.TILE * (2 * RADIUS + 4))
 ## 宽屏多出的留白交给地名与暗纹，保持图心南北两侧的可读范围。
-const ATLAS_ASPECT_LIMIT := 1.55
+const ATLAS_ASPECT_LIMIT := 1.20
 const MIN_TARGET := Vector2(44.0, 44.0)
 const GROUND := Color("14272b")
 const FOG := Color("274042")
 const PLAYER := Color("76ffd3")
 const FRAME := Color("d4ba80")
+const PIN_STEPS := [
+	Vector2.ZERO, Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN,
+	Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)
+]
 const TINT := [
 	Color("bbd7b4"), Color("b9cce6"), Color("e8cab7"), Color("ffe0b0"), Color("deddd1"),
 	Color("aee6e3"), Color("f6dfbd"), Color("c5d497"), Color("f6dda9")
@@ -25,6 +30,7 @@ const TINT := [
 ## 保留 HUD 的开卷信号，参数只传当前脚下位置。
 signal chosen(point: Vector2)
 signal inspected(id: String)
+signal browsed(step: int)
 
 var large := false
 var _map: District
@@ -43,6 +49,7 @@ var _facing := Grid.Facing.SOUTH
 var _factor := 0.0
 var _offset := Vector2.ZERO
 var _view := PackedVector2Array()
+var _last_footprint := PackedVector2Array()
 
 
 func configure(world, expanded: bool) -> void:
@@ -58,7 +65,7 @@ func configure(world, expanded: bool) -> void:
 	mouse_default_cursor_shape = CURSOR_ARROW if large else CURSOR_POINTING_HAND
 	texture_filter = TEXTURE_FILTER_LINEAR
 	clip_contents = true
-	# 同格的剧情对象也会随取证、交付而消失，刷新名录时可沿用地形。
+	# 同格的剧情对象会随取证、交付而消失，门栅和桥面也可能同时改变。
 	_update_window(true)
 
 
@@ -68,39 +75,45 @@ func _process(_delta: float) -> void:
 
 
 func _update_window(refresh_points: bool) -> void:
+	if size.x <= 0.0 or size.y <= 0.0:
+		_revision = -1
+		return
 	var here: Vector2 = _world.hero.position
 	var cell := Grid.cell(here)
 	var revision: int = _world.exploration.revision
 	var width := minf(size.x, size.y * ATLAS_ASPECT_LIMIT) if large else size.x
 	var factor := width / WINDOW_WIDTH
-	var rebuild := cell != _region_cell or revision != _revision or _factor != factor
+	var rebuild := refresh_points or cell != _region_cell or revision != _revision or _factor != factor
 	if rebuild:
 		_factor = factor
 		_region_cell = cell
 		_revision = revision
 		_paper.rebuild(_map, _world.exploration, cell, factor, large)
-	if rebuild or refresh_points:
 		_collect()
-	var origin := here
-	var offset := size * 0.5 - origin * factor
+	var offset := size * 0.5 - here * factor
 	# 小图整张底图一起移过一个像素，不逐格取整，避免相邻格子开缝和材质游动。
 	if not large:
 		offset = offset.round()
-	var view := PackedVector2Array()
-	for corner: Vector2 in _world.camera.view_footprint():
-		view.append((offset + corner * factor).round())
 	var facing: int = _world.hero.facing
-	var repaint := rebuild or refresh_points or _offset != offset
+	var repaint := rebuild or _offset != offset
 	_offset = offset
 	if repaint or here != _last_position:
 		_last_position = here
 		repaint = _check_sight(here) or repaint
-	if not repaint and _view == view and _facing == facing:
+	var corners: PackedVector2Array = _world.camera.view_footprint()
+	if repaint or _last_footprint != corners:
+		_last_footprint = corners
+		var frame := PackedVector2Array()
+		for corner in corners:
+			frame.append(_project(corner).round())
+		if frame != _view:
+			_view = frame
+			queue_redraw()
+	if not repaint and _facing == facing:
 		return
 	if repaint:
 		# 下一次绘制只给真正排进图面的标记建热区。窗口缩放间隙不沿用旧位置。
 		_hits.clear()
-	_view = view
 	_facing = facing
 	queue_redraw()
 
@@ -134,10 +147,11 @@ func records() -> Array[Dictionary]:
 func _collect() -> void:
 	_entries.clear()
 	_candidates.clear()
-	for place in _map.marks:
+	for i in _map.marks.size():
+		var place := _map.marks[i]
 		if _paper.contains(place.cell):
 			_candidates.append({
-				"key": "place_" + str(Grid.index(place.cell)), "pos": Grid.middle(place.cell), "landmark": true,
+				"key": "place_" + str(i), "pos": Grid.middle(place.cell), "landmark": true,
 				"name": place.name, "info": place.text, "type": "地标", "color": Ink.GOLD
 			})
 	for actor in _world.actions.points:
@@ -147,10 +161,12 @@ func _collect() -> void:
 		if not _paper.contains(Grid.cell(actor.pos)):
 			continue
 		var badge: String = actor.get("badge", "")
+		if badge in ["", "主线", "伏笔", "奇遇", "招募", "知己"]:
+			badge = "物件" if actor.get("isProp", false) or actor.get("isSign", false) else "相识"
 		_candidates.append({
 			"key": actor.id, "pos": actor.pos, "landmark": false,
 			"name": actor.name, "info": actor.get("title", ""),
-			"type": badge if not badge.is_empty() else "相识", "color": Ink.BLUE
+			"type": badge, "color": Ink.BLUE
 		})
 
 
@@ -174,6 +190,9 @@ func _gui_input(event: InputEvent) -> void:
 		mouse_default_cursor_shape = CURSOR_ARROW if _entry_at(event.position).is_empty() else CURSOR_POINTING_HAND
 	if event is InputEventMouseButton and event.pressed:
 		accept_event()
+		if large and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			browsed.emit(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1)
+			return
 		if event.button_index != MOUSE_BUTTON_LEFT:
 			return
 		if not large:
@@ -182,6 +201,17 @@ func _gui_input(event: InputEvent) -> void:
 		var id := _entry_at(event.position)
 		if not id.is_empty():
 			select_entry(id)
+
+
+func _get_tooltip(at_position: Vector2) -> String:
+	if not large:
+		return tooltip_text
+	var id := _entry_at(at_position)
+	if not id.is_empty():
+		for entry in records():
+			if entry.key == id:
+				return "%s　·　%s" % [entry.type, entry.name]
+	return ""
 
 
 func _entry_at(point: Vector2) -> String:
@@ -213,7 +243,9 @@ func _draw() -> void:
 	if _paper.mesh.get_surface_count() > 0:
 		draw_mesh(_paper.mesh, TERRAIN)
 	if not _paper.edges.is_empty():
-		draw_multiline(_paper.edges, Color(Ink.BG, 0.66), 1.5)
+		draw_multiline(_paper.edges, Color(Ink.BG, 0.8), 2.0)
+	if not _paper.banks.is_empty():
+		draw_multiline(_paper.banks, Color("a3d4da9c"), 1.5)
 	draw_set_transform(Vector2.ZERO)
 	_camera_frame()
 	if large:
@@ -271,7 +303,7 @@ func _compass() -> void:
 
 func _mark(entry: Dictionary) -> void:
 	var center := _project(entry.pos).round()
-	var radius := 7.0 if large else 2.0
+	var radius := 7.0 if large else 2.25
 	if large:
 		entry.erase("pin")
 		var pin := _free_pin(center)
@@ -282,9 +314,9 @@ func _mark(entry: Dictionary) -> void:
 			draw_line(center, pin, Color(entry.color, 0.7), 1.5)
 		center = pin
 	if entry.key == _selected:
-		draw_arc(center, radius + 5, 0, TAU, 20, Ink.GOLD, 2.0)
-	draw_circle(center, radius + 1.5, Ink.BG)
-	draw_circle(center, radius, entry.color)
+		draw_arc(center, radius + 5, 0, TAU, 32, Ink.DEEP, 5.0, true)
+		draw_arc(center, radius + 5, 0, TAU, 32, Ink.TEXT, 2.0, true)
+	Mark.paint(self, center, entry.landmark, radius)
 	if large:
 		var hit := Rect2(center - Vector2(11, 11), Vector2(22, 22))
 		_hits.append({"rect": hit, "key": entry.key})
@@ -292,9 +324,9 @@ func _mark(entry: Dictionary) -> void:
 
 
 func _free_pin(at: Vector2) -> Vector2:
-	var bounds := Rect2(Vector2.ZERO, size).grow(-1)
-	for delta in [Vector2.ZERO, Vector2(36, 0), Vector2(-36, 0), Vector2(0, -36), Vector2(0, 36)]:
-		var candidate: Vector2 = at + delta
+	var bounds := Rect2(Vector2.ZERO, size).grow(-4)
+	for delta: Vector2 in PIN_STEPS:
+		var candidate := at + delta * 36.0
 		var hit := Rect2(candidate - Vector2(11, 11), Vector2(22, 22))
 		if bounds.encloses(hit) and _free(hit):
 			return candidate
@@ -348,8 +380,11 @@ func _draw_player(center: Vector2) -> void:
 ## 已探明的局部地形合为一张图。每格四个顶点共用一份 UV 采样和顶点色。
 ## 只保存本次要画的地格，取景框、图记选中与原地转身都无需重新生成地面。
 class Paper:
+	const SIDES := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+	const CORNERS := [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.ONE, Vector2i.DOWN]
 	var mesh := ArrayMesh.new()
 	var edges := PackedVector2Array()
+	var banks := PackedVector2Array()
 	var _visible_cells: Dictionary = {}
 	var _uv: Dictionary = {}
 	var _vertices := PackedVector2Array()
@@ -365,6 +400,7 @@ class Paper:
 	func rebuild(district: District, exploration, cell: Vector2i, factor: float, detail: bool) -> void:
 		mesh.clear_surfaces()
 		edges.clear()
+		banks.clear()
 		_visible_cells.clear()
 		_vertices.clear()
 		_colors.clear()
@@ -379,9 +415,11 @@ class Paper:
 				var span := Vector2((tile - cell).abs()) + Vector2(0.5, 0.5)
 				if span.length_squared() > RADIUS * RADIUS or not exploration.seen(tile):
 					continue
-				_add_tile(district, tile, factor, detail, span.length() / RADIUS)
+				_add_tile(district, tile, factor, span.length() / RADIUS)
 		if _vertices.is_empty():
 			return
+		if detail:
+			_outline(district, factor)
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = _vertices
@@ -391,25 +429,41 @@ class Paper:
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 
 
-	func _add_tile(district: District, tile: Vector2i, factor: float, detail: bool, distance: float) -> void:
-		_visible_cells[tile] = true
+	func _add_tile(district: District, tile: Vector2i, factor: float, distance: float) -> void:
 		var kind := district.surface(tile)
 		var solid := district.blocked[Grid.index(tile)] != 0 and kind != District.Surface.WATER
+		_visible_cells[tile] = not solid and kind != District.Surface.WATER
 		var tint: Color = TINT[kind]
 		if solid:
 			tint = tint.darkened(0.59)
 		tint.a = 0.91 - 0.79 * smoothstep(0.61, 1.0, distance)
 		var n := _vertices.size()
-		for corner in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.ONE, Vector2i.DOWN]:
+		for corner: Vector2i in CORNERS:
 			_vertices.append(Vector2(tile + corner) * Grid.TILE * factor)
 		_texture_points.append_array(_texture_uv(tile, kind))
 		for i in 4:
 			_colors.append(tint)
 		for i in [0, 1, 2, 0, 2, 3]:
 			_indices.append(n + i)
-		if detail and solid:
-			for i in [1, 2, 2, 3]:
-				edges.append(_vertices[n + i])
+
+
+	## 仅画已见地块之间的岸线与墙边。门洞、桥头的缺口沿用脚下地形，未探区域不补线。
+	func _outline(district: District, factor: float) -> void:
+		for tile: Vector2i in _visible_cells:
+			if _visible_cells[tile]:
+				continue
+			var water := district.surface(tile) == District.Surface.WATER
+			for i in 4:
+				if not _visible_cells.get(tile + SIDES[i], false):
+					continue
+				var a := Vector2(tile + CORNERS[i]) * Grid.TILE * factor
+				var b := Vector2(tile + CORNERS[(i + 1) % 4]) * Grid.TILE * factor
+				if water:
+					banks.append(a)
+					banks.append(b)
+				else:
+					edges.append(a)
+					edges.append(b)
 
 
 	## 地形图集每块 418 像素，跳过外圈 4 像素后按 5×5 采样，防止邻接材质渗色。

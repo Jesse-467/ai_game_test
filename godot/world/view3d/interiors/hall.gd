@@ -11,7 +11,6 @@ const WALL_HEIGHT := 2.51
 const MEDICAL := ["pharmacy", "infirmary"]
 const PUBLIC := ["constable", "office"]
 const LECTURE := ["study", "library", "lecture", "scriptorium"]
-const GATE := 3.0
 
 
 static func fit(parent: Node3D, hall: District.Hall, mats: Stock, craft: Joinery) -> Node3D:
@@ -19,7 +18,9 @@ static func fit(parent: Node3D, hall: District.Hall, mats: Stock, craft: Joinery
 	var area := hall.floor_area
 	var span := Vector2(area.size)
 	var aim := Space.rect_center(area, Space.surface_y(District.Surface.BOARD))
-	var gate := hall.doorway + 0.5 - aim.x
+	var opening := hall.entrance()
+	var gate := Space.rect_center(opening).x - aim.x
+	var gate_width := float(opening.size.x)
 	var inside := Node3D.new()
 	inside.position = aim
 	parent.add_child(inside)
@@ -38,7 +39,7 @@ static func fit(parent: Node3D, hall: District.Hall, mats: Stock, craft: Joinery
 		wing.position = aim + Vector3.RIGHT * outer
 		parent.add_child(wing)
 		_flank(wing, kit, side, span.y, wall)
-		var jamb := gate + side * (GATE * 0.5 + 0.157)
+		var jamb := gate + side * (gate_width * 0.5 + 0.157)
 		var point := Vector3(jamb, 0, front)
 		var pier := Node3D.new()
 		pier.position = aim + point
@@ -49,12 +50,12 @@ static func fit(parent: Node3D, hall: District.Hall, mats: Stock, craft: Joinery
 		var bay := absf(outer - jamb)
 		if bay > 0.2:
 			_facade(roof, kit, craft, Vector3((jamb + outer) * 0.5, 0, front), bay, wall, hall.kind)
-	kit.box(roof, Vector3(gate, 2.36, front), Vector3(GATE + 0.65, 0.298, 0.396), "cloud_lintel")
-	kit.box(roof, Vector3(gate, 2.126, front), Vector3(GATE, 0.148, 0.32), "carved_red")
+	kit.box(roof, Vector3(gate, 2.36, front), Vector3(gate_width + 0.65, 0.298, 0.396), "cloud_lintel")
+	kit.box(roof, Vector3(gate, 2.126, front), Vector3(gate_width, 0.148, 0.32), "carved_red")
 	var badge := _emblem(hall.kind)
 	if not badge.is_empty():
 		for side: float in [-1, 1]:
-			var at := Vector3(gate + side * (GATE * 0.5 + 0.168), 1.713, front + 0.22)
+			var at := Vector3(gate + side * (gate_width * 0.5 + 0.168), 1.713, front + 0.22)
 			Inlay.hang(roof, mats, at, Vector2(0.405, 1.042), badge)
 	var runner := Node3D.new()
 	runner.position = aim

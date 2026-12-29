@@ -24,7 +24,7 @@ const EARLY := {
 	"perilla": ["CLUE_CS_PERILLA", "退毒紫苏", "村西药圃", "叶背泛紫，揉开有一股清香。", "苏清漪要用它入药，为周伯逼毒。"],
 	"trauma_herb": ["CLUE_CS_GOLD_HERB", "金疮草", "村西药圃", "从紫苏丛旁辨出的药草，花小而气辛。", "师姐已将它收在药箱里。"],
 	"broken_arrow": ["CLUE_CS_BROKEN_ARROW", "青柘木残箭", "清溪木桥", "箭杆暗青细纹，尾部有刀刮痕迹。箭簇上渗出青黑冰寒的黏液。", "带去村西祠堂，查材质与毒源。"],
-	"ev_cs_poison_arrow": ["FLAG_T1_HEALED_ELDER", "常山官造毒箭", "常山毒箭案", "豫州颍川青柘木，刮花的官印，毒膏与玄符道人所用同源。", "足以驳倒「冀州流民自制土箭」之说。"],
+	"ev_cs_poison_arrow": ["FLAG_T1_HEALED_ELDER", "常山官造毒箭", "常山毒箭案", "豫州颍川青柘木，刮花的官印，毒膏与玄符道人所用同源。", "这等制式的箭怎会落入流寇手中？留着向卢公禀明。"],
 	"iron_wedge": ["CLUE_CS_WEDGE", "崭新铁楔", "溪畔水车", "轮轴榫眼被人为卡死，铁楔断面崭新。", "发出巨响，为的是引开守粮人。"],
 	"wheat": ["CLUE_CS_WHEAT", "春麦种", "村外土路", "路旁散落的麦粒，与村里失窃的麦种相同。", "痕迹延伸到东南荒庙门前。"],
 	"black_cloak": ["CLUE_CS_BLACK_CLOAK", "张麻子的供词", "荒庙追赃", "一个黑斗篷人给了地痞五十文，叫他们趁攻桥时砸坏水车。", "毁车失窃背后另有人指使。"],
@@ -83,6 +83,7 @@ const AFTER := {
 	"ev_gz_wax_pot": ["FLAG_T1_DONG_EXPOSED", "西仓当面对证，铜簧与蜜蜡洗清了墨衡的嫌疑。"],
 	"ev_gz_cook_testimony": ["FLAG_T1_DONG_EXPOSED", "老孙亲眼所见，董明再也抵赖不得。"],
 	"ev_gz_backgate_note": ["FLAG_T1_DONG_EXPOSED", "后栅由内打开，董明与仓外纵火者里应外合。"],
+	"wax_boot": ["FLAG_T1_DONG_EXPOSED", "当堂一对，董明靴沿的蜡渣与老孙所见相合。"],
 	"ev_gz_zuofeng_letter": ["FLAG_LUZHI_CLEARED", "原笺与索贿黑账在皇甫嵩帐中互相印证，卢公得以昭雪。"],
 	"lu_letter": ["FLAG_T2_ACADEMY_ALERT", "荀彧看过卢公亲笔荐书，在书院接见了众人。"],
 	"ev_t2_canvas": ["FLAG_T2_ROAD_CLEAR", "官道追骑已退，汉军信使保住了性命。"],
@@ -91,6 +92,7 @@ const AFTER := {
 	"ev_t2_musk": ["FLAG_T2_ACCUSED", "与阿木枕下青布包袱上的香气一致。"],
 	"ev_t2_cloth": ["CLUE_T2_BOOK", "书童用这绳子把《建宁秘档》吊在了井里。"],
 	"ev_t2_note": ["CLUE_T2_REMITTANCE", "已在己吾溪谷找到秘档残页。"],
+	"ev_t2_money": ["FLAG_T2_SHRINE_FOUND", "荀彧与郭嘉已经将残页、火油蜡封和囤药密账一并核过。"],
 	"ev_t2_hand": ["FLAG_T2_ACCUSED", "书童手上的硬茧和袖中的铁哨，终于让他露了底。"],
 	"ev_t2_ledger": ["FLAG_T2_MEDICINE_RETURN", "南库的药材已经送到长社疫棚。"],
 	"ev_t2_decoded": ["FLAG_T3_GUANGZONG_DONE", "广宗旧案已了，卢公洗清了冤屈。"],
@@ -99,6 +101,7 @@ const AFTER := {
 	"ev_t3_grain": ["FLAG_LUZHI_CLEARED", "北军封存的真账仍在，卢公已获昭雪。"],
 	"ev_t3_fake": ["CLUE_T3_SADDLE", "鞍褥夹层里果然藏着真账。"],
 	"ev_t3_accounts": ["FLAG_LUZHI_CLEARED", "帅帐中一一核过收款的日子，左丰构陷卢公之事已明。"],
+	"ev_t3_dong": ["FLAG_LUZHI_CLEARED", "皇甫嵩帐中，以董明供状与当日的南宗火罐互证。"],
 	"ev_t3_fragment": ["FLAG_T4_HQ_OPEN", "循着这封残信里的线索，众人找到了洛阳总坛。"],
 	"ev_t4_music": ["FLAG_CAIYONG_SAVED", "西门话别时，蔡文姬仍紧紧抱着焦尾琴。"],
 	"ev_t4_seal": ["FLAG_T4_COURT_DONE", "颍川法场一事已了。密印留着卢公昔日的托付。"],
@@ -177,6 +180,8 @@ static func _update_note(entry: Dictionary, state: Dictionary) -> void:
 					entry.hint = "冬雪已消，西墙外的蹄印再也看不清了。"
 			elif flags.get("FLAG_T0_HORSE_FOUND", false):
 				entry.hint = "青骢马已经寻回，该送还老赵掌柜了。"
+			elif flags.get("CLUE_T0_HOOF", false):
+				entry.hint = "西墙外已有踪迹。一匹马、两个人，往西北小树林去了。"
 		"patrol_token":
 			if flags.get("FLAG_T1_TOKEN_SHOWN", false):
 				entry.hint = "铁柱一见这块木牌，当即让开西栅。"
@@ -185,6 +190,25 @@ static func _update_note(entry: Dictionary, state: Dictionary) -> void:
 		"herbs":
 			if state.currentSeason not in ["T0", "T1"]:
 				entry.hint = "两把止血草从常山一路带在身边，当年没在广宗用上。"
+			elif flags.get("FLAG_T1_TEND_WOUNDED", false):
+				entry.hint = "已答应帮师姐煎药。两把止血草都在，带去伤兵营药炉便好。"
+		"iron_wedge":
+			if state.currentSeason != "T1":
+				entry.hint = "那年水车重新转动，麦种的下落却没能追查到底。"
+			elif flags.get("CLUE_CS_WHEAT", false):
+				entry.hint = "麦粒散了一路，痕迹没入东南的荒庙。"
+			elif flags.get("CLUE_CS_THREAD", false):
+				entry.hint = "竹篱上挂着麦袋的红麻线。再沿东南土路找找。"
+			elif flags.get("CLUE_CS_FOOTPRINT", false):
+				entry.hint = "溪岸有两行深脚印，像是有人负重往东坡去了。"
+		"ev_cs_poison_arrow":
+			if flags.get("FLAG_T1_LUZHI_WARNING", false):
+				entry.hint = "毒箭已在中军帐呈过，卢公吩咐把往来账册封存。"
+		"ev_t2_map":
+			if state.currentSeason != "T2" and not flags.get("FLAG_T2_CAOCAO_BOND", false):
+				entry.hint = "当年在荒井旁夺回了布防图，却未及回汉营交还。"
+			else:
+				_later_note(entry, flags)
 		"wheat":
 			if state.currentSeason not in ["T0", "T1"]:
 				entry.hint = "当年查到荒庙附近，后来便断了线索。"
@@ -207,15 +231,27 @@ static func _later_note(entry: Dictionary, flags: Dictionary) -> void:
 			if flags.get("FLAG_T2_DECODED", false):
 				entry.name = "拆封的青铜急筒"
 				entry.hint = "墨衡用九宫密尺对读，广宗急令已另录成简。"
+			elif flags.get("FLAG_T2_GATE_RAISED", false):
+				entry.hint = "铁闸已开。回到宗祠前院，便可在此拆筒对读。"
+			else:
+				entry.hint = "先去前廊绞动铁闸，将急筒带回宗祠前院。"
 		"ev_t2_guojia_bag":
 			if flags.get("FLAG_T3_BAG_OPEN", false):
 				entry.name = "拆开的青色锦囊"
 				entry.hint = "丝结已解。囊中那封郭嘉手书另行收好。"
+			elif flags.get("FLAG_T3_CITY_FALL", false):
+				entry.hint = "广宗城破，正是郭奉孝嘱咐拆囊的时候。"
 		"ev_t3_bag_open", "ev_t3_forgery", "ev_t3_edict":
 			if flags.get("FLAG_YELLOW_TURBAN_MERCY", false):
 				entry.hint = "众人在谷口挡住追兵，护着降卒和乡亲进了太行山。"
 			elif flags.get("FLAG_T3_LIMITED_RESCUE", false):
 				entry.hint = "那夜只来得及带走周仓与百余名同乡。"
+			elif flags.get("FLAG_T3_KIN_ESCORT", false):
+				entry.hint = "周仓与同乡正往太行山去，要送他们到北面古道。"
+			elif flags.get("FLAG_T3_WANG_ROUTED", false):
+				entry.hint = "王酷败退，先护送剩下的老弱入山。"
+			elif entry.id == "ev_t3_bag_open":
+				entry.hint = _rescue_notes(flags)
 		"ev_t4_urgent":
 			if flags.get("FLAG_XUSHU_FREE", false):
 				entry.hint = "徐庶已脱困，随众人一同上路。"
@@ -265,8 +301,35 @@ static func _grain_note(entry: Dictionary, flags: Dictionary) -> void:
 		entry.hint = "众人已赶往阳人，没能在酸枣追回这批粮食。"
 
 
+## 郭嘉手书只在玩家亲自拆阅后出现，三策原文不改，边注随见闻更新。
+static func _rescue_notes(flags: Dictionary) -> String:
+	var notes := PackedStringArray()
+	if flags.get("FLAG_T3_SAVED_PORRIDGE", false):
+		notes.append("麦粥已掀")
+	elif flags.get("FLAG_T3_PORRIDGE_SETTLED", false):
+		notes.append("未能拦下分粥人")
+	else:
+		notes.append("粥棚仍在分粥")
+	if flags.get("FLAG_T3_EXPOSED_FAKE_ORDER", false):
+		notes.append("假令已取")
+	elif flags.get("CLUE_T3_OVERHEARD", false):
+		notes.append("听见密谋，尚待取证")
+	else:
+		notes.append("密令尚未查明")
+	notes.append("山道已通" if flags.get("FLAG_T3_CLEARED_ESCAPE_PATH", false) else "山道待清")
+	return "。".join(notes) + "。"
+
+
 static func owns(state: Dictionary, id: String) -> bool:
 	return ITEMS.has(id) and id in state.get("evidenceBag", [])
+
+
+## 同一问所需的两证必须不同，追问只从题本副本去掉刚刚呈过的那一件。
+## 保留原始物证及其他轮次的候选，错证重选和读档都沿用相同的追问题本。
+static func after_first(cards: Array, shown: String) -> Array:
+	var remaining := cards.duplicate()
+	remaining.erase(shown)
+	return remaining
 
 
 ## 一轮允许多种正确证物。按题面检查交集，避免终审误要求两份军情都已获得。

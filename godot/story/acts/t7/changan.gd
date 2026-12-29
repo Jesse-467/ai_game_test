@@ -82,7 +82,7 @@ func _supper() -> void:
 		if id == "su_qingyi" and not has("FLAG_T2_SHARED_OATH"):
 			line = "长社雨夜，你说咱们亲手替那些孩子开了门。师弟，明日咱们去替师父开门。"
 		lines.append([id, verse[0], line])
-	say("t7_table", "T7_S00", lines, complete.bind(BANQUET, "酒过三巡，众人相约夜赴郿坞。"))
+	say("t7_table", "T7_S00", lines, complete.bind(BANQUET, "长桌话罢，众人相约夜赴郿坞。"))
 
 
 func recover() -> bool:

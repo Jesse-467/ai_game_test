@@ -18,7 +18,6 @@ func frame(title: String, seal: String, subtitle: String, wallet := false) -> vo
 	write(sheet, "Subtitle", subtitle, Ink.MUTED)
 	var back: Button = page.get_node("%Close")
 	action_button(back, ui.dismiss)
-	back.text = "回铺  Esc" if ui.returning_to_shop else "合卷  Esc"
 	var resources: HBoxContainer = page.get_node("%Resources")
 	if wallet:
 		_resource(resources, "修为", "exp", state.exp, Ink.JADE)
@@ -28,6 +27,11 @@ func frame(title: String, seal: String, subtitle: String, wallet := false) -> vo
 	ui.scroller = page.get_node("%Scroll")
 	page.get_node("%Tabs").hide()
 	foot("")
+
+
+func set_gamepad(enabled: bool) -> void:
+	var back: Button = sheet.get_node("%Close")
+	back.text = ("回铺  " if ui.returning_to_shop else "合卷  ") + ("B" if enabled else "Esc")
 
 
 func _skin() -> void:

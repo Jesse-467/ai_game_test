@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://battle/view/center.gd" id="1"]
+[ext_resource type="PackedScene" path="res://battle/view/AimNote.tscn" id="2"]
 
 [node name="Center" type="MarginContainer"]
 custom_minimum_size = Vector2(240, 0)
@@ -30,26 +31,58 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="Caption" type="Label" parent="Deployment/Margins/Body"]
+[node name="History" type="HBoxContainer" parent="Deployment/Margins/Body"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Undo" type="Button" parent="Deployment/Margins/Body/History"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+disabled = true
+text = "撤销\nZ"
+tooltip_text = "撤销上一步换位或入阵"
+
+[node name="Status" type="VBoxContainer" parent="Deployment/Margins/Body/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Caption" type="Label" parent="Deployment/Margins/Body/History/Status"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 24
-text = "布  阵"
+theme_override_font_sizes/font_size = 17
+text = "七星绝杀阵"
 vertical_alignment = 1
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Progress" type="Label" parent="Deployment/Margins/Body"]
+[node name="Progress" type="Label" parent="Deployment/Margins/Body/History/Status"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 15
-text = "七星绝杀阵  4 / 5"
+theme_override_font_sizes/font_size = 14
+text = "预览 4 / 5"
 vertical_alignment = 1
 horizontal_alignment = 1
 clip_text = true
 theme_override_constants/outline_size = 3
+
+[node name="Redo" type="Button" parent="Deployment/Margins/Body/History"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+disabled = true
+text = "重做\nY"
+tooltip_text = "恢复刚刚撤销的布阵"
 
 [node name="Choices" type="ScrollContainer" parent="Deployment/Margins/Body"]
 unique_name_in_owner = true
@@ -163,6 +196,12 @@ mouse_filter = 2
 alignment = 1
 theme_override_constants/separation = 7
 
+[node name="Upper" type="MarginContainer" parent="Live"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 150)
+size_flags_vertical = 3
+mouse_filter = 2
+
 [node name="RoundTitle" type="Label" parent="Live"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -225,3 +264,16 @@ expand_icon = true
 theme_override_constants/icon_max_width = 32
 clip_text = true
 tooltip_text = "用本次行动回复两点真气，不超过上限。不占招位，不增加造诣。"
+
+[node name="Lower" type="MarginContainer" parent="Live"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 150)
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="AimNote" parent="Live/Lower" instance=ExtResource("2")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2

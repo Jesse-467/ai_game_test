@@ -4,19 +4,22 @@ extends "res://dining/surface.gd"
 const Checks = preload("res://dining/checks.gd")
 const Stock = preload("res://dining/stock.gd")
 const MEAL = preload("res://dining/scenes/Meal.tscn")
+const KEYS := "1、2、3 直选　　方向键或 Tab 选择　　回车确认　　Esc 暂离"
+const PAD := "方向键或 LB / RB 选择　　A 确认　　B 暂离"
 const TITLES := {
-	"consume": "饮用 / 食用", "inspect_poison": "暗中验毒", "apply_poison": "暗中下毒",
+	"inspect_poison": "暗中验毒", "apply_poison": "暗中下毒",
 	"feign": "佯装饮尽", "refuse": "婉拒不饮", "overturn": "掀翻粥锅", "cancel": "暂且离开"
 }
 
 var _view: VBoxContainer
+var _buttons: Array[Button] = []
+var _talk: Button
 
 
 func build() -> void:
 	var meal = ui.meal
 	var dish: Dictionary = meal.dish
-	var hint := "1、2、3 直接选择　　方向键或 Tab 移动　　回车确认　　Esc 暂离"
-	var body := frame(dish.name, dish.source, "食", hint)
+	var body := frame(dish.name, dish.source, "食" if dish.verb == "食用" else "饮")
 	_view = MEAL.instantiate()
 	body.add_child(_view)
 	_illustrate(dish)
@@ -27,19 +30,16 @@ func build() -> void:
 		_finding(dish)
 	else:
 		write(_view, "SceneText", dish.scene)
-		write(_view, "Remark", "眼前这份饮食，要如何处置？" if meal.note.is_empty() else meal.note)
-	if not meal.supply_note.is_empty():
-		write(_view, "Advice" if meal.inspected else "Remark", meal.supply_note, Ink.GOLD)
+		var description: String = db.ITEMS.get(dish.get("stock", ""), {}).get("desc", "可先查验，再决定是否入口。")
+		write(_view, "Remark", description if meal.note.is_empty() else meal.note)
 	_abilities(meal.team)
-	_commands(dish)
+	_commands()
+	refresh_selection()
 
 
 func _illustrate(dish: Dictionary) -> void:
-	var backdrop: PanelContainer = _view.get_node("%StillLife")
-	backdrop.add_theme_stylebox_override("panel", Ink.box(Ink.DEEP, Ink.LINE, 1, 8))
-	image(_view, "Landscape", landscape())
 	var plate: PanelContainer = _view.get_node("%IconPlate")
-	plate.add_theme_stylebox_override("panel", Ink.box(Color("0e1e26b6"), Ink.GOLD, 1, 12, 7))
+	plate.add_theme_stylebox_override("panel", Ink.box(Color("0e1e2668"), Ink.GOLD, 1, 14, 6))
 	image(_view, "Dish", host.icon_for(dish.get("icon", ui.meal.site)))
 
 
@@ -57,19 +57,26 @@ func _terms(dish: Dictionary) -> String:
 			return "随身 %d 份　·　效用尚在，仍可留存" % amount
 		return "随身 %d 份　·　食用后余 %d 份" % [amount, maxi(0, amount - 1)]
 	if dish.has("share") and Stock.count(state, dish.share) >= 2:
-		return "与典韦共饮时用去两坛陈留烈酒"
+		return "与典韦共饮用去两坛陈留烈酒，余 %d 坛" % (Stock.count(state, dish.share) - 2)
 	if dish.has("vendor"):
 		var tag: Dictionary = ui.meal.offer()
 		if not tag.is_empty():
-			return "银钱 %d 文　·　饮用付 %d 文，修为 +%d" % [state.silver, tag.price, tag.expGain]
-	return "席间" if not ui.meal.inspected else ""
+			var after := int(state.silver) - int(tag.price)
+			var balance := "饮后余 %d 文" % after if after >= 0 else "尚缺 %d 文" % (-after)
+			return "银钱 %d 文　·　每盏 %d 文，%s　·　修为 +%d" % [state.silver, tag.price, balance, tag.expGain]
+	return ""
 
 
 func _abilities(team: Dictionary) -> void:
-	var details := "毒术 %d　医术 %d" % [team.poison, team.medical]
+	var power := "验毒力　%d" % team.power
+	if ui.meal.learned_now > 0:
+		power = "验毒力　%d → %d" % [ui.meal.inspected_power, team.power]
+	var physician: String = "" if team.doctor == team.expert_name else team.doctor
+	var details := "%s毒术 %d　%s医术 %d 折 %d" % [
+		team.expert_name, team.poison, physician, team.medical, team.medical_points]
 	if not team.tool.is_empty():
 		details += "　%s +%d" % [team.tool, team.bonus]
-	write(_view, "Power", "验毒力　%d" % team.power, Ink.JADE)
+	write(_view, "Power", power, Ink.JADE)
 	write(_view, "Training", details, Ink.MUTED)
 
 
@@ -77,34 +84,34 @@ func _finding(dish: Dictionary) -> void:
 	var meal = ui.meal
 	var headline := "未察觉异常"
 	var stamp := "验"
-	var tint := Ink.JADE
-	var fill := Color("17362fa3")
+	var tint := Ink.BLUE
+	var fill := Color("162e4087")
 	var reason := "细察色泽与气味，暂未发现异样。"
-	var advice := "仍由你决定要不要%s。" % dish.verb
+	var advice := "是否%s，仍由你拿主意。" % dish.verb
 	match meal.finding:
 		Checks.Finding.REVEALED:
 			tint = Color("ff9a82")
 			fill = Color("431f20b8")
-			headline = "验出毒物  ·  " + dish.challenge.name
+			headline = ("先前已验出  ·  " if meal.remembered else "验出毒物  ·  ") + dish.challenge.name
 			stamp = "毒"
 			reason = meal.warning()
 			advice = dish.challenge.get("advice", "可佯装饮尽抢得先机，也可婉拒或暗中反制。")
 		Checks.Finding.DOUBTFUL:
 			tint = Ink.GOLD
 			fill = Color("382b18b8")
-			headline = "迹象可疑"
+			headline = "有疑点，尚未辨明"
 			stamp = "疑"
-			reason = "似有古怪，尚难辨明。"
-			advice = "若心存顾虑，可婉拒这一份。"
+			reason = "仔细一闻，气味似有些古怪。"
+			advice = "若心存顾虑，可婉拒这一份，或暂且离开。"
 		_:
 			if not meal.note.is_empty() and meal.note != meal.NO_SIGN:
 				advice = meal.note
 	var panel: PanelContainer = _view.get_node("%Verdict")
 	panel.add_theme_stylebox_override("panel", Ink.box(fill, tint.darkened(0.36), 1, 12))
 	var mark: PanelContainer = _view.get_node("%Mark")
-	mark.add_theme_stylebox_override("panel", Ink.box(tint.darkened(0.58), tint, 1, 6))
+	mark.add_theme_stylebox_override("panel", Ink.box(Color(tint, 0.13), tint, 1, 23))
 	_heading("Stamp", stamp, Color("fff3cd"))
-	_heading("Finding", headline, tint)
+	write(_view, "Finding", headline, tint)
 	write(_view, "Gain", _insight(), Ink.JADE)
 	write(_view, "Details", reason)
 	write(_view, "Advice", advice, tint)
@@ -112,13 +119,11 @@ func _finding(dish: Dictionary) -> void:
 
 func _insight() -> String:
 	if ui.meal.learned_now > 0:
-		for person in ui.meal.team.crew:
-			if person.id == ui.meal.team.expert:
-				return "%s　毒术 +%d" % [person.name, ui.meal.learned_now]
+		return "%s　毒术 +%d" % [ui.meal.team.expert_name, ui.meal.learned_now]
 	return ""
 
 
-func _commands(dish: Dictionary) -> void:
+func _commands() -> void:
 	var bar: HBoxContainer = _view.get_node("%Commands")
 	var actions: Array = ui.actions()
 	for index in actions.size():
@@ -126,14 +131,41 @@ func _commands(dish: Dictionary) -> void:
 		var button_node: Button = bar.get_child(index)
 		action_button(button_node, ui.guard(ui.choose.bind(command)), ui.cursor == index, 21)
 		button_node.name = command
-		button_node.text = "%d　%s" % [index + 1, _caption(command, dish)]
+		_buttons.append(button_node)
+	if "talk" in ui.meal.options():
+		_view.get_node("%Conversation").show()
+		_talk = _view.get_node("%Talk")
+		action_button(_talk, ui.guard(ui.choose.bind("talk")), false, 18)
+
+
+func refresh_selection() -> void:
+	var message: String = ui.meal.supply_note
+	if ui.confirming:
+		message = "这一味仍有疑点。若执意入口，请再确认一次。"
+		controls("暂离", "回车或再点同一项确认　　Esc 撤销", "A 确认入口　　B 撤销")
+	else:
+		controls("暂离", KEYS, PAD)
+	write(_view, "Notice", message, Ink.GOLD)
+	var actions: Array = ui.actions()
+	if _talk:
+		_talk.text = "搁盏叙话    X" if ui.gamepad else "搁盏叙话    F"
+		indicate(_talk, ui.cursor == actions.size())
+	for index in _buttons.size():
+		var button_node := _buttons[index]
+		var label := _caption(actions[index], ui.meal.dish)
+		button_node.text = label if ui.gamepad else "%d　%s" % [index + 1, label]
+		indicate(button_node, index == ui.cursor, ui.confirming)
 
 
 func _caption(command: String, dish: Dictionary) -> String:
-	if command == "consume" and ui.meal.finding == Checks.Finding.DOUBTFUL:
-		return "仍然食用" if dish.verb == "食用" else "仍然饮下"
+	if command == "consume":
+		if ui.meal.finding == Checks.Finding.DOUBTFUL:
+			return ("确认" if ui.confirming else "仍然") + ("食用" if dish.verb == "食用" else "饮下")
+		return dish.verb
 	if command == "feign":
 		return dish.challenge.get("feign", "佯装喝下，暗泼灰盆")
+	if command == "refuse" and ui.meal.finding == Checks.Finding.REVEALED and dish.challenge.has("overturnFlag"):
+		return "只放下自己的碗"
 	if command == "refuse" and dish.verb == "食用":
 		return "婉拒不吃"
 	return TITLES[command]

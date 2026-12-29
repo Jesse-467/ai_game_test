@@ -4,7 +4,7 @@ extends RefCounted
 const Events = preload("res://battle/domain/events.gd")
 const Field = preload("res://battle/domain/field.gd")
 const Tactics = preload("res://battle/domain/tactics.gd")
-const Skills = preload("res://core/skill_math.gd")
+const Impact = preload("res://battle/domain/impact.gd")
 const Conditions = preload("res://battle/domain/conditions.gd")
 const Aid = preload("res://battle/domain/aid.gd")
 const HitEffects = preload("res://battle/domain/hit_effects.gd")
@@ -112,41 +112,21 @@ func _dodge(target: Dictionary, sk: Dictionary) -> void:
 		target.name, response.name, active.name, damage, gained], "blue")
 
 
-func _direct_damage(target: Dictionary, sk: Dictionary, power: int, critical: bool) -> int:
-	var raw := Skills.offense_base(sk, active, power, _field.tuning)
-	raw *= _field.attack_multiplier(active)
-	if active.shieldHp > 0:
-		raw *= 1.0 + sk.get("shieldedBonus", 0.0)
-	if Conditions.poisoned(target):
-		raw *= 1.0 + sk.get("poisonedBonus", 0.0)
-	if sk.id == active.chargeSkill:
-		raw *= active.chargePower
-	var pen: float = sk.get("armorPen", 0) + _field.bonus(active.side, "armorPen") + target.breakRate
-	var defense := maxf(0, target.def * target.defenseScale * (1 - minf(_damage.penetrationCap, pen)))
-	raw *= 1 - defense / (defense + _damage.defenseConstant)
-	raw *= 1 - _field.mitigation(target)
-	raw *= 1.0 + target.dmgTakenPct
-	if critical:
-		raw *= _damage.critMultiplier
-		_aid.restore_qi(active, active.critQi + sk.get("onCritQi", 0))
-	return maxi(_damage.minimum, floori(raw))
-
-
-## 破盾倍率只作用于盾。消耗的盾折回原始威力后，再把未被吸收的部分扣入气血。
 func _impact(target: Dictionary, damage: int, shield_multiplier: float) -> int:
-	var absorbed := mini(target.shieldHp, floori(damage * shield_multiplier))
-	target.shieldHp -= absorbed
-	var blocked := mini(damage, ceili(absorbed / shield_multiplier))
-	if absorbed:
-		_events.message("log", "%s 消耗护盾 %d，抵消 %d 点伤害" % [target.name, absorbed, blocked], "gold")
-	return _tactics.damage(target, damage - blocked)
+	var hit := Impact.new(damage, target.shieldHp, shield_multiplier)
+	target.shieldHp -= hit.absorbed
+	if hit.absorbed:
+		_events.message("log", "%s 消耗护盾 %d，抵消 %d 点伤害" % [target.name, hit.absorbed, hit.blocked], "gold")
+	return _tactics.damage(target, hit.remaining)
 
 
 func _hit(target: Dictionary, sk: Dictionary, level: int, power: int) -> int:
 	var attr: Dictionary = _field.tuning.attributes
 	var chance := clampf(_field.critical_rate(active) + sk.get("critBonus", 0.0), attr.critMin, attr.critMax)
 	var critical := _dice.randf() < chance
-	var full := _direct_damage(target, sk, power, critical)
+	var full := Impact.direct(_field, active, target, sk, power, critical)
+	if critical:
+		_aid.restore_qi(active, active.critQi + sk.get("onCritQi", 0))
 	var shield_before: int = target.shieldHp
 	var damage := _impact(target, full, sk.get("shieldDamage", 1.0))
 	# 原命中仍受本次反震，无论随后是否成功驱散。太虚的追加伤害不再触发反震。

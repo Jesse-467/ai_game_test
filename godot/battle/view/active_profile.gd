@@ -13,6 +13,8 @@ var _unit: Dictionary
 var _rules: Rules
 var _tint := Ink.JADE
 var _image: Texture2D
+var _gamepad := false
+var _reading := false
 
 
 func setup(host, rules: Rules) -> void:
@@ -34,7 +36,7 @@ func refresh(unit: Dictionary, face: Texture2D, reading: bool) -> void:
 	_unit = unit
 	_image = face
 	_tint = Ink.JADE if unit.side == "player" else Ink.RED
-	disabled = unit.hp <= 0 or _rules.phase == "result" or not _rules.selected.is_empty()
+	disabled = unit.hp <= 0 or not _rules.can_inspect()
 	mouse_default_cursor_shape = CURSOR_ARROW if disabled else CURSOR_POINTING_HAND
 	%LifeTitle.add_theme_color_override("font_color", _tint)
 	%Name.add_theme_color_override("font_color", _tint)
@@ -52,11 +54,20 @@ func refresh(unit: Dictionary, face: Texture2D, reading: bool) -> void:
 	queue_redraw()
 
 
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	if not _unit.is_empty():
+		set_reading(_reading)
+
+
 func set_reading(reading: bool) -> void:
+	_reading = reading
 	if _unit.hp <= 0:
 		_label.text = "暂离阵列"
 	elif disabled:
 		_label.text = "择人出招" if _rules.phase == "player" else "交锋中"
+	elif _gamepad:
+		_label.text = "收起详情  B" if reading else "人物详情  X"
 	else:
 		_label.text = "收起详情  I" if reading else "人物详情  I"
 

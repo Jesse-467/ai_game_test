@@ -78,10 +78,15 @@ func _footprint(polygon: PackedVector2Array) -> void:
 	_surface.surface_set_normal(Vector3.UP)
 	var center := _ground(polygon[0]) + Vector3.UP * 0.046
 	var previous := _ground(polygon[1]) + Vector3.UP * 0.046
+	var spans := float(polygon.size() - 2)
 	for k in range(2, polygon.size()):
 		var point := _ground(polygon[k]) + Vector3.UP * 0.046
+		# UV 从火把处收束为零，只在实际警戒线处达到外弧。
+		_surface.surface_set_uv(Vector2.ZERO)
 		_surface.surface_add_vertex(center)
+		_surface.surface_set_uv(Vector2((k - 2) / spans, 1.0))
 		_surface.surface_add_vertex(previous)
+		_surface.surface_set_uv(Vector2((k - 1) / spans, 1.0))
 		_surface.surface_add_vertex(point)
 		previous = point
 	_surface.surface_end()

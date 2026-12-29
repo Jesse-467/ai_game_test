@@ -10,7 +10,8 @@ const Satchel = preload("res://dining/satchel.gd")
 const NUMBERS := [KEY_1, KEY_2, KEY_3, KEY_4]
 const KEYPAD := [KEY_KP_1, KEY_KP_2, KEY_KP_3, KEY_KP_4]
 const DIRECTIONS := {KEY_LEFT: Vector2i.LEFT, KEY_RIGHT: Vector2i.RIGHT,
-		KEY_UP: Vector2i.UP, KEY_DOWN: Vector2i.DOWN}
+		KEY_UP: Vector2i.UP, KEY_DOWN: Vector2i.DOWN, KEY_A: Vector2i.LEFT,
+		KEY_D: Vector2i.RIGHT, KEY_W: Vector2i.UP, KEY_S: Vector2i.DOWN}
 const UI_MOVES := {"ui_left": Vector2i.LEFT, "ui_right": Vector2i.RIGHT,
 		"ui_up": Vector2i.UP, "ui_down": Vector2i.DOWN}
 
@@ -20,16 +21,27 @@ var items: Array[Dictionary] = []
 var selected_item := 0
 var selected_actor := 0
 var cursor := -1
+var gamepad := false
+var confirming := false
 
 var _callback := Callable()
 var _revision := 0
-var _picking := false
+var _table: Table
+var _satchel: Satchel
 
 
 func setup(port) -> void:
 	host = port
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_force_pass_scroll_events = false
 	hide()
+
+
+func set_gamepad(enabled: bool) -> void:
+	if gamepad == enabled:
+		return
+	gamepad = enabled
+	_refresh_selection()
 
 
 func open(id: String, callback: Callable = Callable()) -> void:
@@ -37,22 +49,24 @@ func open(id: String, callback: Callable = Callable()) -> void:
 		return
 	meal = Service.new(id, host.state, host.db, host.stats)
 	_callback = callback
-	_picking = false
-	cursor = -1
 	items.clear()
 	if not meal.available():
 		_close(meal.decide("cancel"))
 		return
 	show()
-	_draw_page()
+	_show_table()
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or not event is InputEventMouseButton:
+	if not is_visible_in_tree() or not event is InputEventMouseButton or not event.pressed:
 		return
 	# 查验会换掉中间选项，药囊的确认键也靠近原先的第三项。双击不能直接代选下一页。
-	if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and event.double_click:
+	if event.button_index == MOUSE_BUTTON_LEFT and event.double_click:
 		get_viewport().set_input_as_handled()
+	elif event.button_index == MOUSE_BUTTON_RIGHT:
+		get_viewport().set_input_as_handled()
+		if not event.double_click:
+			back()
 
 
 func on_key(event: InputEventKey) -> void:
@@ -61,8 +75,14 @@ func on_key(event: InputEventKey) -> void:
 	var key := event.keycode
 	if key == KEY_ESCAPE:
 		back()
+	elif key == KEY_F and not _satchel:
+		choose("talk")
 	elif key == KEY_TAB:
 		_move(Vector2i.UP if event.shift_pressed else Vector2i.DOWN)
+	elif key in [KEY_PAGEUP, KEY_PAGEDOWN] and _satchel:
+		change_group(-1 if key == KEY_PAGEUP else 1)
+	elif key in [KEY_HOME, KEY_END] and _satchel:
+		select_actor(0 if key == KEY_HOME else meal.team.crew.size() - 1)
 	elif DIRECTIONS.has(key):
 		_move(DIRECTIONS[key])
 	elif key in [KEY_ENTER, KEY_KP_ENTER, KEY_E, KEY_SPACE]:
@@ -70,7 +90,7 @@ func on_key(event: InputEventKey) -> void:
 	else:
 		var digit := NUMBERS.find(key) if key in NUMBERS else KEYPAD.find(key)
 		if digit >= 0:
-			if _picking:
+			if _satchel:
 				select_item(digit)
 			elif digit < actions().size():
 				choose(actions()[digit])
@@ -94,25 +114,27 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _move(direction: Vector2i) -> void:
-	if _picking:
+	if _satchel:
 		if direction.y != 0:
 			select_actor(wrapi(selected_actor + direction.y, 0, meal.team.crew.size()))
 		else:
 			select_item(wrapi(selected_item + direction.x, 0, items.size()))
 		return
+	var count := meal.options().size()
 	var index := direction.x + direction.y
 	if cursor < 0:
-		cursor = 0 if index > 0 else actions().size() - 1
+		cursor = 0 if index > 0 else count - 1
 	else:
-		cursor = wrapi(cursor + index, 0, actions().size())
-	_draw_page()
+		cursor = wrapi(cursor + index, 0, count)
+	confirming = false
+	_refresh_selection()
 
 
 func _accept() -> void:
-	if _picking:
+	if _satchel:
 		confirm()
 	elif cursor >= 0:
-		choose(actions()[cursor])
+		choose(meal.options()[cursor])
 	else:
 		# 上一句对白也可用空格或 E 推进。刚换页的第一次确认只定位，不替玩家吃喝。
 		_move(Vector2i.RIGHT)
@@ -123,11 +145,18 @@ func actions() -> Array:
 
 
 func choose(action: String) -> void:
-	if not _at_table() or _picking or action not in actions():
+	if not _at_table() or _satchel or action not in meal.options():
 		return
 	meal.supply_note = ""
-	cursor = -1
 	host.sound("click")
+	# 只有玩家已经查出疑点、仍想入口时才追问，绝不借确认方式暗示未发现的毒。
+	if action == "consume" and meal.finding == Checks.Finding.DOUBTFUL and not confirming:
+		cursor = actions().find(action)
+		confirming = true
+		_refresh_selection()
+		return
+	confirming = false
+	cursor = -1
 	match action:
 		"cancel":
 			_submit(meal.decide("cancel"))
@@ -137,9 +166,7 @@ func choose(action: String) -> void:
 				_save()
 			if meal.finding == Checks.Finding.REVEALED:
 				host.sound("arrayBreak")
-			else:
-				host.sound("heal" if meal.finding == Checks.Finding.CLEAR else "click")
-			_draw_page()
+			_show_table()
 		"apply_poison":
 			_pick()
 		_:
@@ -150,29 +177,41 @@ func back() -> void:
 	if not _at_table():
 		return
 	host.sound("click")
-	if _picking:
-		_picking = false
-		_draw_page()
+	if confirming:
+		confirming = false
+		cursor = -1
+		_refresh_selection()
+	elif _satchel:
+		_show_table()
 	else:
 		_submit(meal.decide("cancel"))
 
 
 func select_actor(index: int) -> void:
-	if _picking and index >= 0 and index < meal.team.crew.size():
+	if _satchel and index >= 0 and index < meal.team.crew.size():
 		selected_actor = index
+		confirming = false
 		host.sound("click")
-		_draw_page()
+		_refresh_selection()
 
 
 func select_item(index: int) -> void:
-	if _picking and index >= 0 and index < items.size():
+	if _satchel and index >= 0 and index < items.size():
 		selected_item = index
+		confirming = false
 		host.sound("click")
-		_draw_page()
+		_refresh_selection()
+
+
+func change_group(delta: int) -> void:
+	if _satchel:
+		var next := _satchel.group_target(delta)
+		if next != selected_actor:
+			select_actor(next)
 
 
 func confirm() -> void:
-	if not _at_table() or not _picking:
+	if not _at_table() or not _satchel:
 		return
 	if selected_actor < 0 or selected_actor >= meal.team.crew.size() \
 			or selected_item < 0 or selected_item >= items.size():
@@ -183,18 +222,22 @@ func confirm() -> void:
 		return
 	var hero_id: String = meal.team.crew[selected_actor].id
 	host.sound("click")
+	if not confirming and meal.supplies.last_limited(host.state, items[selected_item]):
+		confirming = true
+		_refresh_selection()
+		return
 	_submit(meal.decide("apply_poison", items[selected_item].id, hero_id))
 
 
 func _pick() -> void:
 	if not meal.can_counter():
-		host.toast("此处不宜施展奇艺，药囊里一份未少。")
-		_draw_page()
+		meal.supply_note = "此处不宜施展奇艺。已收好药囊，未花费物品。"
+		_show_table()
 		return
 	items = meal.selection()
 	if meal.team.crew.is_empty():
-		host.toast("暂无可同行的侠友。")
-		_draw_page()
+		meal.supply_note = "暂无可同行的侠友。"
+		_show_table()
 		return
 	selected_item = -1
 	for index in items.size():
@@ -204,21 +247,22 @@ func _pick() -> void:
 	if selected_item < 0:
 		# 空囊与药种不合共用同一反馈，不把手上没有的东西列成已持有的选项。
 		meal.supply_note = meal.supplies.missing(host.state, meal.dish)
-		_draw_page()
+		_show_table()
 		return
 	selected_actor = 0
 	for i in range(meal.team.crew.size()):
 		if meal.team.crew[i].id == meal.team.expert:
 			selected_actor = i
 			break
-	_picking = true
-	_draw_page()
+	_clear_page()
+	_satchel = Satchel.new()
+	_satchel.setup(self)
+	_satchel.build()
 
 
 func _submit(result: Dictionary) -> void:
 	if result.is_empty():
-		_picking = false
-		_draw_page()
+		_show_table()
 		return
 	if not result.cancel or result.new_observation:
 		_save()
@@ -244,11 +288,10 @@ func _save() -> void:
 func _close(result: Dictionary) -> void:
 	var done := _callback
 	_callback = Callable()
-	_revision += 1
-	meal = null
-	_picking = false
 	hide()
-	Ink.clear(self)
+	_clear_page()
+	meal = null
+	items.clear()
 	if not result.notice.is_empty():
 		host.toast(result.notice)
 	if done.is_valid():
@@ -264,9 +307,25 @@ func _dispatch(method: Callable, revision: int) -> void:
 		method.call()
 
 
-func _draw_page() -> void:
+## 只有页种与查验结果变化时切换整页。浏览人选、物品和确认提醒仅更新已有控件。
+func _clear_page() -> void:
 	_revision += 1
+	confirming = false
+	cursor = -1
+	_table = null
+	_satchel = null
 	Ink.clear(self)
-	var page = Satchel.new() if _picking else Table.new()
-	page.setup(self)
-	page.build()
+
+
+func _show_table() -> void:
+	_clear_page()
+	_table = Table.new()
+	_table.setup(self)
+	_table.build()
+
+
+func _refresh_selection() -> void:
+	if _satchel:
+		_satchel.refresh_selection()
+	elif _table:
+		_table.refresh_selection()

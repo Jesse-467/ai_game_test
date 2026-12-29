@@ -6,18 +6,21 @@ const Paint = preload("res://battle/view/paint.gd")
 const Trim = preload("res://battle/view/command_trim.gd")
 const Body = preload("res://battle/view/inspection_body.gd")
 const Rules = preload("res://battle/rules.gd")
+const Cursor = preload("res://battle/view/board_cursor.gd")
 
 signal dismissed
+signal viewed(unit: Dictionary)
 
 @onready var _slot: HBoxContainer = %Slot
 @onready var _panel: MarginContainer = %Panel
 @onready var _face: Control = %Face
-@onready var _tabs: HBoxContainer = %Tabs
+@onready var _tabs: Array[Button] = [%Inspect0, %Inspect1, %Inspect2]
 @onready var _scroll: ScrollContainer = %Scroll
 @onready var _body: Body = %Entries
 var _host
 var _rules: Rules
 var _unit: Dictionary
+var _source: Dictionary
 var _page := 0
 var _portrait: Texture2D
 var _tint := Ink.JADE
@@ -31,13 +34,23 @@ func setup(host, rules: Rules) -> void:
 	%Caption.resized.connect(Style.fit_line.bind(%Caption, 23, 16))
 	%Vitals.resized.connect(Style.fit_line.bind(%Vitals, 17, 14))
 	Style.bind_action(%Close, dismissed.emit)
-	for tab: Button in _tabs.get_children():
-		Style.bind_action(tab, _select.bind(tab.get_index()))
+	Style.bind_action(%Previous, _cycle.bind(-1))
+	Style.bind_action(%Following, _cycle.bind(1))
+	for index in _tabs.size():
+		Style.bind_action(_tabs[index], _select.bind(index))
 	_body.setup(host, rules)
 	hide()
 
 
+func set_gamepad(enabled: bool) -> void:
+	%Previous.text = "LB 上一人" if enabled else "Q 上一人"
+	%Following.text = "下一人 RB" if enabled else "下一人 E"
+	%Close.text = "收起  B" if enabled else "收起  Esc"
+
+
 func open(unit: Dictionary) -> void:
+	var page := _page if visible else Body.Page.PERSON
+	_source = unit
 	_unit = _rules.tactics.preview(unit) if _rules.phase == "prep" else unit
 	_portrait = _host.portrait(unit)
 	_tint = Ink.JADE if unit.side == "player" else Ink.RED
@@ -52,19 +65,29 @@ func open(unit: Dictionary) -> void:
 	Style.fit_line(%Vitals, 17, 14)
 	_face.queue_redraw()
 	show()
-	_load(Body.Page.PERSON)
+	_load(page)
+	viewed.emit(unit)
 
 
-func switch_page(reverse: bool) -> void:
-	_select(posmod(_page + (-1 if reverse else 1), _tabs.get_child_count()))
+func _cycle(step: int) -> void:
+	var people := Cursor.living_in_order(_rules.field)
+	var index := people.find(_source)
+	if index >= 0 and people.size() > 1:
+		open(people[posmod(index + step, people.size())])
+		_host.sound("click")
 
 
-func scroll_page(key: int) -> void:
-	_scroll.scroll_vertical += (1 if key == KEY_PAGEDOWN else -1) * maxi(1, int(_scroll.size.y) - 32)
-
-
-func scroll_line(key: int) -> void:
-	_scroll.scroll_vertical += 48 if key == KEY_DOWN else -48
+func on_key(key: Key, reverse: bool) -> void:
+	match key:
+		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_I, KEY_ESCAPE:
+			dismissed.emit()
+		KEY_Q, KEY_E:
+			_cycle(-1 if key == KEY_Q else 1)
+		KEY_LEFT, KEY_RIGHT, KEY_TAB:
+			var previous := key == KEY_LEFT or (key == KEY_TAB and reverse)
+			_select(posmod(_page + (-1 if previous else 1), _tabs.size()))
+		_:
+			Paint.scroll(_scroll.get_v_scroll_bar(), key)
 
 
 func _select(index: int) -> void:
@@ -76,8 +99,8 @@ func _select(index: int) -> void:
 func _load(index: int) -> void:
 	_page = index
 	_scroll.scroll_vertical = 0
-	for tab: Button in _tabs.get_children():
-		Style.style(tab, index == tab.get_index())
+	for i in _tabs.size():
+		Style.style(_tabs[i], i == index)
 	_body.fill(_unit, index)
 
 

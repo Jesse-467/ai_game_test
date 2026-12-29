@@ -24,8 +24,11 @@ static func build(land: District, location: Dictionary) -> void:
 	land.wall(Rect2i(door.x + 2, door.y, court.end.x - door.x - 3, 1))
 	land.paint(Rect2i(door.x - 1, door.y - 2, 3, 3), District.Surface.STONE)
 	land.obstacle(Rect2i(door.x - 1, door.y + 1, 3, 1))
-	land.lamp(door.x - 2, door.y - 1)
-	land.lamp(door.x + 2, door.y - 1)
+	# 灯钩与外墙两端共用门墩占地，不再在墙后另立一根会挡住行人的灯柱。
+	for side: int in [-1, 1]:
+		var wall_tile := door + Vector2i(side * 2, 0)
+		land.landmark("court_light", Rect2i(wall_tile, Vector2i.ONE), false)
+		land.lights.append(Grid.middle(wall_tile) + Vector2.DOWN * Grid.TILE)
 	land.mark("南门", door.x, door.y, "循南门出去，回到涿郡街上。")
 	for x in range(court.position.x + 1, court.end.x, 3):
 		land.tree(x, court.position.y - 2, 11, land.rng.randf_range(3.3, 4.6))

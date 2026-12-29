@@ -173,12 +173,12 @@ func _table(id: String) -> void:
 
 
 func _served(result: Dictionary, id: String) -> void:
-	if not _tables.has(id) or not sites.visible(id):
+	if result.get("cancel", false) or not _tables.has(id) or not sites.visible(id):
 		return
 	if not flow.pending.is_empty() or flow.in_battle:
 		return
 	var event: Dictionary = _tables[id]
-	if has(event.done) or (event.must_drink and result.get("action") != "consume"):
+	if not has(event.settled) or has(event.done) or (event.must_drink and result.get("action") != "consume"):
 		return
 	go(event.scene)
 

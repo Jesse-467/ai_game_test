@@ -69,9 +69,11 @@ func hall_wall(parent: Node3D, origin: Vector3, width: float, height: float) -> 
 			pillar(wall, Vector3(cx + span * 0.5, 0, 0.12), height, 0.13)
 
 
-func pillar(parent: Node3D, foot: Vector3, height: float, radius: float) -> void:
+## 切顶立柱可另指定同一基准下的石座层，收走上层木件后仍看得清门口。
+func pillar(parent: Node3D, foot: Vector3, height: float, radius: float, foundation: Node3D = null) -> void:
 	var base := _branch(parent, foot)
-	_round(base, Vector3.UP * 0.13, radius * 1.32, radius * 1.66, 0.26, "stone_wall")
+	var pedestal := foundation if foundation else parent
+	_round(pedestal, foot + Vector3.UP * 0.13, radius * 1.32, radius * 1.66, 0.26, "stone_wall")
 	_round(base, Vector3.UP * (height + 0.18) * 0.5, radius * 0.88, radius, height - 0.18, "carved")
 	for y: float in [0.27, height * 0.31, height - 0.33]:
 		_round(base, Vector3.UP * y, radius * 1.09, radius * 1.09, 0.047, "gold_trim")
@@ -79,12 +81,13 @@ func pillar(parent: Node3D, foot: Vector3, height: float, radius: float) -> void
 	_timber(base, Vector3(radius * 4.7, 0.12, radius * 3.1), Vector3.UP * (height - 0.05), "cloud_lintel")
 
 
-func facade(parent: Node3D, front: Vector3, width: float, height: float, grand: bool) -> void:
+func facade(parent: Node3D, front: Vector3, width: float, height: float, grand: bool) -> MeshInstance3D:
 	var panel := _branch(parent, front)
 	var door_h := minf(2.15, height * 0.83)
 	var door_w := minf(width * 0.48, 2.15 if grand else 1.62)
 	_timber(panel, Vector3(width, 0.18, 0.28), Vector3.UP * (height - 0.12), "wood_dark")
-	_timber(panel, Vector3(door_w + 0.28, door_h + 0.14, 0.16), Vector3.UP * (door_h * 0.5), "wood_dark")
+	var frame := _timber(panel, Vector3(door_w + 0.28, door_h + 0.14, 0.16),
+		Vector3.UP * (door_h * 0.5), "wood_dark")
 	for s: float in [-1, 1]:
 		var x := door_w * s * 0.25
 		_timber(panel, Vector3(door_w * 0.485, door_h, 0.10), Vector3(x, door_h * 0.5, 0.10), "carved")
@@ -101,18 +104,19 @@ func facade(parent: Node3D, front: Vector3, width: float, height: float, grand: 
 		if grand and width >= 4:
 			lamp(panel, Vector3(s * (door_w * 0.5 + 0.39), height - 0.14, 0.36), 0.87)
 	_timber(panel, Vector3(door_w + 0.35, 0.26, 0.22), Vector3(0, height - 0.16, 0.08), "cloud_lintel")
+	return frame
 
 
-## 掀顶后仍按两侧各自的墙长留一列矮槛，中间通行口沿原门柱内缘。
+## 切顶后只留镶铜低槛，门洞两侧仍能辨认墙根，也看得见紧挨前墙的宝箱。
 func sill(parent: Node3D, base: Vector3, width: float) -> void:
 	var wall := _branch(parent, base)
-	_timber(wall, Vector3(width, 0.14, 0.21), Vector3.UP * 0.07, "wood_dark")
-	_timber(wall, Vector3(width, 0.124, 0.186), Vector3.UP * 0.574, "carved_red")
-	_timber(wall, Vector3(width, 0.027, 0.195), Vector3.UP * 0.639, "bronze")
-	var count := maxi(1, ceili(width / 0.43))
-	for i in range(1, count):
-		var p := Vector3(width * (float(i) / count - 0.5), 0.327, 0)
-		_timber(wall, Vector3(0.074, 0.378, 0.084), p, "wood_warm")
+	_timber(wall, Vector3(width, 0.123, 0.265), Vector3.UP * 0.0615, "wood_dark")
+	_timber(wall, Vector3(width, 0.051, 0.249), Vector3.UP * 0.148, "carved_red")
+	_timber(wall, Vector3(width, 0.018, 0.041), Vector3(0, 0.177, 0.087), "bronze")
+	var count := maxi(1, ceili(width / 1.28))
+	for i in count:
+		var p := Vector3(width * ((i + 0.5) / count - 0.5), 0.11, 0)
+		_timber(wall, Vector3(0.045, 0.159, 0.275), p, "bronze")
 
 
 func inn_table(parent: Node3D, floor_at: Vector3, kind: int) -> void:

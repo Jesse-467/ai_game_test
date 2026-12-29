@@ -87,8 +87,12 @@ func _give_shield(target: Dictionary, shield: int) -> void:
 	_events.float_text(target, "盾 +%d" % shield, "gold")
 
 
+static func recoverable_hp(target: Dictionary, amount: int) -> int:
+	return mini(target.maxHp - target.hp, floori(amount * target.healMultiplier))
+
+
 func _restore_hp(target: Dictionary, amount: int) -> int:
-	var actual := mini(target.maxHp - target.hp, floori(amount * target.healMultiplier))
+	var actual := recoverable_hp(target, amount)
 	target.hp += actual
 	_events.recovery(target, "hp", actual)
 	_events.float_text(target, "+%d" % actual if actual else "气血已满", "jade")

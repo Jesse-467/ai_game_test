@@ -11,6 +11,7 @@ const Props = preload("res://direction/visuals/stage_props.gd")
 const Ink = preload("res://ui/ink.gd")
 
 var entries: Array[Dictionary] = []
+var flash_strength := 1.0
 var _heading: Font
 
 
@@ -65,8 +66,8 @@ func render(c: Control, camera, art, cast: Cast, now: float) -> void:
 	for item in entries:
 		_foreground(c, camera, art, cast, now, item, scale)
 	for item in entries:
-		if item.op == "screen_flash":
-			var alpha: float = item.get("alpha", 0.45) * pow(1.0 - item.p, 2.4)
+		if item.op == "screen_flash" and flash_strength > 0.0:
+			var alpha: float = item.get("alpha", 0.45) * pow(1.0 - item.p, 2.4) * flash_strength
 			var hue := Paint.tone(item.get("color", "white"))
 			c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(hue, alpha))
 

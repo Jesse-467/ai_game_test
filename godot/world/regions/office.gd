@@ -99,7 +99,6 @@ static func _courtyard(m: District) -> void:
 static func _entrance(m: District) -> void:
 	# 门前等候与送粮分居两旁，(47,47) 入口旁留给转身与出入。
 	for x in [44, 50]:
-		_lantern(m, x, 48, x > 47)
 		m.prop("props", 14, x, 44, 1.41, 2.27, 1).flip = x > 47
 	m.prop("market", 4, 55, 46, 3.08, 2.42, 3, 2)
 	m.prop("props", 4, 58, 47, 1.97, 1.54, 1)

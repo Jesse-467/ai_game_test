@@ -5,7 +5,10 @@ extends Control
 const Chart = preload("res://ui/chart.gd")
 const Ink = preload("res://ui/ink.gd")
 const Frame = preload("res://ui/ornament.gd")
+const Grid = preload("res://world/grid.gd")
 const ATLAS = preload("res://ui/scenes/FieldAtlas.tscn")
+const ENTRY = preload("res://ui/scenes/FieldNoteButton.tscn")
+const BEARINGS := ["东侧", "东南侧", "南侧", "西南侧", "西侧", "西北侧", "北侧", "东北侧"]
 
 signal dismissed
 
@@ -15,12 +18,17 @@ var _list: VBoxContainer
 var _scroller: ScrollContainer
 var _heading: Label
 var _flavor: Label
+var _bearing: Label
+var _count: Label
 var _world
 var _note := ""
 var _selected := ""
+var _district := 0
+var _origin := Vector2.ZERO
 var _items: Dictionary = {}
 var _buttons: Dictionary = {}
 var _queued := false
+var _gamepad := false
 
 
 func _ready() -> void:
@@ -37,22 +45,39 @@ func _ready() -> void:
 		_layout.get_node("%" + key).add_theme_font_override("font", Ink.heading())
 	_heading = _layout.get_node("%Heading")
 	_flavor = _layout.get_node("%Flavor")
+	_bearing = _layout.get_node("%Bearing")
+	_count = _layout.get_node("%Count")
 	_scroller = _layout.get_node("%Scroll")
 	_list = _layout.get_node("%Entries")
 	_chart = _layout.get_node("%Body")
 	_chart.inspected.connect(_show_entry)
+	_chart.browsed.connect(_browse)
 	_chart.resized.connect(_schedule)
 	var close: Button = _layout.get_node("%Close")
 	Ink.style_button(close, false)
 	close.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	close.pressed.connect(dismissed.emit)
+	set_gamepad(_gamepad)
 	hide()
+
+
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	if not _layout:
+		return
+	var steps := "用方向键翻阅见闻。" if enabled else "点选图记，或用方向键和图上的滚轮翻阅。"
+	_layout.get_node("%Instruction").text = "白点表示面朝方向，金线标示视野。" + steps
+	_layout.get_node("%Close").text = "合卷　B" if enabled else "合卷　Esc"
 
 
 func open(world, title: String, note: String) -> void:
 	_world = world
 	_note = note
-	_selected = ""
+	# 原地合卷再开时仍停在刚读的一条。跨格或换景后回到脚下最近的见闻。
+	if _district != world.district.get_instance_id() or Grid.cell(_origin) != Grid.cell(world.hero.position):
+		_selected = ""
+	_district = world.district.get_instance_id()
+	_origin = world.hero.position
 	_scroller.scroll_vertical = 0
 	_layout.get_node("%Caption").text = title + " · 随行舆图"
 	show()
@@ -86,6 +111,15 @@ func on_key(event: InputEventKey) -> void:
 	_chart.select_entry(keys[next])
 
 
+func _browse(step: int) -> void:
+	if _queued or not is_visible_in_tree() or _items.size() < 2:
+		return
+	var keys := _items.keys()
+	var next := clampi(keys.find(_selected) + step, 0, keys.size() - 1)
+	if keys[next] != _selected:
+		_chart.select_entry(keys[next])
+
+
 ## 静态容器排版完成后，按实际图面重建一次。隐藏期间的尺寸事件不会重开地图。
 func _schedule() -> void:
 	if _world and is_visible_in_tree() and not _queued:
@@ -102,32 +136,52 @@ func _rebuild() -> void:
 	_buttons.clear()
 	Ink.clear(_list)
 	var first := ""
-	for entry in _chart.records():
+	var entries := _chart.records().duplicate()
+	entries.sort_custom(_closer)
+	for entry in entries:
 		_add_entry(entry)
 		if first.is_empty() or (entry.landmark and entry.info == _note):
 			first = entry.key
-	_layout.get_node("%Count").text = "共 %d 处" % _items.size()
 	if _items.has(_selected):
 		first = _selected
 	if first.is_empty():
 		_selected = ""
+		_count.text = ""
+		_bearing.hide()
 		_heading.add_theme_color_override("font_color", Ink.GOLD)
 		_heading.text = "行迹初记"
-		_flavor.text = "合卷后亲自走过街巷，曾见的地标与人物便会记在这里。"
+		_flavor.text = "附近尚无图记。合卷后沿街走走，所见的人与景自会入图。"
 	else:
 		_chart.select_entry(first)
 
 
+func _closer(a: Dictionary, b: Dictionary) -> bool:
+	var da := _origin.distance_squared_to(a.pos)
+	var db := _origin.distance_squared_to(b.pos)
+	return da < db if da != db else a.key < b.key
+
+
+## 图钉为了避让文字可以移位，方位始终取当前记录的真实脚点，只为近处已知事物题字。
+func _relative_position(point: Vector2) -> String:
+	var offset := point - _origin
+	if offset.length_squared() < Grid.TILE * Grid.TILE:
+		return "就在身旁"
+	var sector := roundi(offset.angle() / TAU * BEARINGS.size())
+	return BEARINGS[posmod(sector, BEARINGS.size())]
+
+
 func _add_entry(entry: Dictionary) -> void:
 	_items[entry.key] = entry
-	var caption := "%s　·　%s" % [entry.type, entry.name]
-	var button := Ink.button(caption, _chart.select_entry.bind(entry.key), false, 17)
-	button.custom_minimum_size = Vector2(160, 46)
-	button.clip_text = true
-	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var button: Button = ENTRY.instantiate()
 	button.name = "Entry_" + entry.key
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.tooltip_text = caption
+	button.tooltip_text = "%s　·　%s" % [entry.type, entry.name]
+	button.get_node("%Mark").landmark = entry.landmark
+	button.get_node("%Name").text = entry.name
+	var category: Label = button.get_node("%Category")
+	category.text = entry.type
+	category.add_theme_color_override("font_color", entry.color)
+	Ink.style_button(button, false)
+	button.pressed.connect(_chart.select_entry.bind(entry.key))
 	_list.add_child(button)
 	_buttons[entry.key] = button
 
@@ -135,16 +189,18 @@ func _add_entry(entry: Dictionary) -> void:
 func _show_entry(id: String) -> void:
 	if _queued or not is_visible_in_tree() or not _items.has(id):
 		return
+	if _selected != id and _buttons.has(_selected):
+		Ink.style_button(_buttons[_selected], false)
 	_selected = id
 	var record: Dictionary = _items[id]
+	_count.text = "%d / %d" % [_items.keys().find(id) + 1, _items.size()]
 	_heading.text = record.name
 	_heading.add_theme_color_override("font_color", record.color)
+	_bearing.text = "%s　·　%s" % [record.type, _relative_position(record.pos)]
+	_bearing.show()
 	_flavor.text = record.info if not record.info.is_empty() else "途经此地，留下一笔。"
-	for key in _buttons:
-		var button: Button = _buttons[key]
-		Ink.style_button(button, id == key)
-		if id == key:
-			_reveal_entry.call_deferred(id)
+	Ink.style_button(_buttons[id], true)
+	_reveal_entry.call_deferred(id)
 
 
 func _reveal_entry(id: String) -> void:

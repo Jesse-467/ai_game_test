@@ -92,6 +92,16 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 7
 
+[node name="Previous" type="Button" parent="Slot/Panel/PortraitAndPages/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Q 上一人"
+tooltip_text = "保留当前页，查看上一人"
+
 [node name="Inspect0" type="Button" parent="Slot/Panel/PortraitAndPages/Tabs"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
@@ -121,6 +131,16 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 20
 text = "物品"
 size_flags_horizontal = 3
+
+[node name="Following" type="Button" parent="Slot/Panel/PortraitAndPages/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 50)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "下一人 E"
+tooltip_text = "保留当前页，查看下一人"
 
 [node name="Scroll" type="ScrollContainer" parent="Slot/Panel/PortraitAndPages"]
 unique_name_in_owner = true

@@ -10,6 +10,8 @@ const WARNED := "FLAG_SUNJIAN_WARNED"
 const DECIDED := "FLAG_T6_DECIDED"
 const NEXT := "FLAG_T6_RUINS_DONE"
 const TRACES := ["ev_t6_map", "ev_t6_arrow", "ev_t3_fragment", "ev_t6_yuan"]
+const REQUIRED := ["ev_t6_yuan", "ev_t6_map", "ev_t6_arrow"]
+const DEFERRED := "t6_temple_question"
 const ERROR := "FLAG_T6_WARN_MISS"
 
 
@@ -80,7 +82,7 @@ func _temple() -> void:
 	], _first_visit)
 	ask("t6_south", "T6_S04", [
 		["sun_jian_t3", "整顿赤帻", "林兄弟，南归的军马已经整好。你还有话要说？"],
-	], [["当面陈证，请孙将军暂缓南归", _show], ["再去太庙四周查探", ""], ["不再多言，送别孙坚", "t6_no_warning"]])
+	], [["{offer}", _show], ["再去太庙四周查探", ""], ["不再多言，送别孙坚", "t6_no_warning"]], {}, _intent)
 	ask("t6_no_warning", "T6_S04", [
 		["su_qingyi", "目送军士牵马", "他一旦离开太庙，咱们就再追不上了。"],
 	], [["仍旧送行", _abstain], ["请他稍候", ""]])
@@ -95,42 +97,68 @@ func _first_visit() -> void:
 	go("t6_south")
 
 
-func _can_warn() -> bool:
-	for id in ["ev_t6_yuan", "ev_t6_map", "ev_t6_arrow"]:
-		if not Evidence.owns(state, id):
-			return false
-	return true
+func _found() -> int:
+	var count := 0
+	for id in REQUIRED:
+		count += int(Evidence.owns(state, id))
+	return count
+
+
+func _intent() -> Dictionary:
+	var found := _found()
+	if found < REQUIRED.size():
+		return {"offer": "清点太庙遗物（%d/%d）" % [found, REQUIRED.size()]}
+	if number(DEFERRED) > 1:
+		return {"offer": "接续方才的话，向孙将军陈证"}
+	return {"offer": "当面陈证，请孙将军暂缓南归"}
 
 
 func _show() -> void:
-	if not _can_warn():
+	var missing := REQUIRED.size() - _found()
+	if missing > 0:
 		flow.save()
-		flow.toast("还缺实据。再到太庙残垣下看看那些暗司遗物。")
+		flow.toast("还少 %d 件物证。离开井台，到四周的残垣下查查。" % missing)
 		return
-	go("t6_trial_1")
+	var turn := clampi(number(DEFERRED), 1, REQUIRED.size())
+	go("t6_trial_%d" % turn)
 
 
 func _abstain() -> void:
+	state.get("storyData", {}).erase(DEFERRED)
 	mark("FLAG_T6_SILENT")
 	complete(DECIDED, "孙坚已经率军南归。西郊营地来了急信。")
 
 
+## 只有答错后主动收卷才留下当前问次。正确答案、台词和奖励仍归原来的逐问台本。
+func _hint(turn: int, line: Array) -> void:
+	ask("t6_hint_%d" % turn, "T6_S04", [line], [
+		["重看凭据，再答此问", "t6_trial_%d" % turn],
+		["收起证物，请将军稍候", _defer.bind(turn)],
+	])
+
+
+func _defer(turn: int) -> void:
+	remember(DEFERRED, turn)
+	flow.save()
+	flow.bubble("林昭　待我理清头绪，再回井边作答。")
+
+
 func _proof() -> void:
 	prove("t6_trial_1", "T6_S04", 1, ["sun_jian_t3", "蹙眉", "袁术与某不和，可他远在后方，如何插手荆州的事？"],
-		TRACES, {"ev_t6_yuan":"t6_reply_1"}, "t6_hint_1", ERROR)
-	say("t6_hint_1", "T6_S04", [["su_qingyi", "低声", "先证明两人暗中有过往来。"]], "t6_trial_1")
+		TRACES, {REQUIRED[0]:"t6_reply_1"}, "t6_hint_1", ERROR)
+	_hint(1, ["su_qingyi", "低声", "先证明两人暗中有过往来。"])
 	say("t6_reply_1", "T6_S04", [
 		["protagonist", "展开荆州密信", "[FLASH:GOLD]袁术先扣军粮，又向刘表通气，要在将军南归途中动手！", "SFX_EVIDENCE_BREAK"],
 	], "t6_trial_2")
 	prove("t6_trial_2", "T6_S04", 2, ["sun_jian_t3", "按住古锭刀", "南归道路不只一条。对方要从何处下手？"],
-		TRACES, {"ev_t6_map":"t6_reply_2"}, "t6_hint_2", ERROR)
-	say("t6_hint_2", "T6_S04", [["mo_heng", "垂眼思索", "哪里有险隘，哪里藏得下伏兵？"]], "t6_trial_2")
+		TRACES, {REQUIRED[1]:"t6_reply_2"}, "t6_hint_2", ERROR)
+	_hint(2, ["mo_heng", "垂眼思索", "哪里有险隘，哪里藏得下伏兵？"])
 	say("t6_reply_2", "T6_S04", [
 		["protagonist", "摊开暗司交给黄祖的图", "[FLASH:GOLD]就在岘山。这里山道狭窄，暗箭、滚石齐下，骑兵进退两难！", "SFX_EVIDENCE_BREAK"],
 	], "t6_trial_3")
 	prove("t6_trial_3", "T6_S04", 3, ["sun_jian_t3", "目光一凛", "两军交锋，无非刀枪箭矢。何以认定还有暗司插手？"],
-		TRACES, {"ev_t6_arrow":"t6_reply_3"}, "t6_hint_3", ERROR)
-	say("t6_hint_3", "T6_S04", [["wu_pu", "抬眼", "让孙将军亲眼见见他们用的兵刃。"]], "t6_trial_3")
+		TRACES, {REQUIRED[2]:"t6_reply_3"}, "t6_hint_3", ERROR)
+	_hint(3, ["wu_pu", "抬眼", "让孙将军亲眼见见他们用的兵刃。"])
 	ask("t6_reply_3", "T6_S04", [
 		["su_qingyi", "亮出铁箭", "[FLASH:GOLD][SHAKE:L]箭簇上不止有毒，箭杆上还留着暗司云纹。", "SFX_EVIDENCE_BREAK"],
 		["sun_jian_t3", "攥住岘山伏击图·重重一揖", "好险！若非{friends}火眼金睛拆穿暗司借刀杀人之计，某这颗头颅怕真要糊涂丢在荆州山沟里！此等救命大恩，孙文台铭记肺腑！"],
@@ -143,6 +171,7 @@ func _witness() -> Dictionary:
 
 
 func _warned() -> void:
+	state.get("storyData", {}).erase(DEFERRED)
 	if not has(WARNED):
 		mark(WARNED)
 		prize(220)
@@ -158,7 +187,10 @@ func _night() -> void:
 		["zhao_yun", "手抚枪缨·目光坦荡", "公孙将军急召乡里义从归幽州，常山众弟兄都在等我回去主持大局……只是，顾师父尚被裴无咎囚于长安郿坞，子龙又怎忍心在最后一战前独自离去？"],
 	], _answer, {}, _recall)
 	ask("t6_choice", "T6_S05", [["protagonist", "举起酒碗", "子龙……"]],
-		[["请子龙同赴长安，救师平怨", "t6_oath"], ["成全子龙的天下宏愿", "t6_farewell"]])
+		[["请子龙同赴长安，救师平怨", "t6_oath"], ["送子龙北归，成全他的天下宏愿", "t6_parting"]])
+	ask("t6_parting", "T6_S05", [
+		["protagonist", "望着北方，酒碗停在半空", "今夜一别，长安一战就要少了子龙的银枪……"],
+	], [["举碗送行，与子龙就此作别", "t6_farewell"], ["放下酒碗，请子龙同赴长安", "t6_oath"]], {"part": "T6_CHOICE"})
 	say("t6_oath", "T6_S05", [
 		["protagonist", "举碗相邀", "长安一战近在眼前，子龙随我救出师父、平此多年宿怨，再赴天下疆场！"],
 		["zhao_yun", "霍然起身·银枪一顿", "[SHAKE:M]先了长安生死旧怨，再赴九州万里疆场！我这就飞鸽传书托乡中副将暂代防务——长安郿坞，赵子龙必陪林兄杀个七进七出！", "SFX_HEAVY_STOMP"],
@@ -224,9 +256,12 @@ func guide() -> Array:
 	if not has(SEAL):
 		return ["t6_seal", "去洛阳太庙与孙坚会合"]
 	if not has(DECIDED):
-		if _can_warn():
-			return ["t6_seal", "太庙井旁 · 回到孙坚身边，当面陈证或送别"]
-		return ["t6_seal", "太庙井旁 · 察看四周遗物，或为孙坚送行"]
+		var found := _found()
+		if found < REQUIRED.size():
+			return ["t6_seal", "太庙遗物 %d/%d · 可继续查探或为孙坚送行" % [found, REQUIRED.size()]]
+		if number(DEFERRED) > 0:
+			return ["t6_seal", "回井边续答孙坚第 %d 问，或为他送行" % number(DEFERRED)]
+		return ["t6_seal", "太庙井旁 · 回到孙坚身边，当面陈证或送别"]
 	if not has(NEXT):
 		return ["t6_night", "西郊营火边，问问赵云的心事"]
 	return []

@@ -52,7 +52,7 @@ func interact(id: String) -> void:
 		"t1_water_vat":
 			_flow.dine(id, _at_vat)
 		"t1_zhangliang":
-			_flow.talk(Lines.BOSS, _flow.fight.bind(BOSS_ID, _won_boss, [], [], _lost_boss))
+			_flow.encounter_intro(Lines.BOSS, _flow.fight.bind(BOSS_ID, _won_boss, [], [], _lost_boss))
 		"t1_priest":
 			_flow.save(ARREST)
 			resume_pending()
@@ -71,7 +71,7 @@ func _report_to_lu() -> void:
 	elif _flow.has_flag("FLAG_T1_BOSS_WON"):
 		_flow.toast("还有线索留在东营残旗旁，请先查验密使遗物。")
 	elif _flow.has_flag("FLAG_T1_NIGHT_ALERT"):
-		var remaining := _standing()
+		var remaining := "、".join(standing(_flow.state.worldFlags))
 		_flow.toast("三处已破，速到东营前哨迎战张梁！" if remaining.is_empty() else
 			"东北林脊尚有%s。可先破敌势，也可直接迎战张梁。" % remaining)
 	elif not _can_march():
@@ -116,11 +116,7 @@ func _sabotage(tactic: Array) -> void:
 	_flow.mark(tactic[0])
 	_flow.bubble(tactic[1])
 	_flow.toast(tactic[2])
-	var all_done := true
-	for item in TACTICS.values():
-		if not _flow.has_flag(item[0]):
-			all_done = false
-	if all_done and not _flow.has_flag("FLAG_T1_FOG_MASTERY"):
+	if standing(_flow.state.worldFlags).is_empty() and not _flow.has_flag("FLAG_T1_FOG_MASTERY"):
 		var state := _flow.state
 		state.exp += 60
 		Rewards.formation_all(state, 3)
@@ -167,9 +163,10 @@ func _alarm_sounded(encounter: Dictionary) -> bool:
 
 
 func _withdraw_scout(encounter: Dictionary) -> void:
-	_alarm_sounded(encounter)
+	var alerted := _alarm_sounded(encounter)
 	# defer_encounter 将巡哨重入格、警报和常驻阵位合成一次保存。
 	_flow.defer_encounter(PATROL_ID)
+	_flow.toast("警锣已响。避开巡哨的火光再走。" if alerted else "先在原地等火把转开，再挪步。")
 
 
 func _won_scout(encounter: Dictionary, growth: Array) -> void:
@@ -182,23 +179,25 @@ func _won_scout(encounter: Dictionary, growth: Array) -> void:
 
 
 func _lost_scout(encounter: Dictionary) -> void:
-	_alarm_sounded(encounter)
+	var alerted := _alarm_sounded(encounter)
 	_flow.relocate(Vector2i(78, 27))
 	_flow.save()
+	_flow.bubble("墨衡　已经惊动营里了！绕开火把，再寻机会。" if alerted else "墨衡　回到坡上了。等巡哨转身再走。")
 
 
-func _standing() -> String:
+## 地图任务、营中复问与败退提点共用同一份剩余目标。
+static func standing(flags: Dictionary) -> PackedStringArray:
 	var names := PackedStringArray()
 	for site in TACTICS:
-		if not _flow.has_flag(TACTICS[site][0]):
+		if not flags.get(TACTICS[site][0], false):
 			names.append(SITES[site])
-	return "、".join(names)
+	return names
 
 
 func _lost_boss(_encounter: Dictionary) -> void:
 	_flow.relocate(Vector2i(78, 27))
 	_flow.save()
-	var remaining := _standing()
+	var remaining := "、".join(standing(_flow.state.worldFlags))
 	if remaining.is_empty():
 		_flow.bubble("墨衡　三处都破了。咱先整备药囊，站稳阵眼再冲！")
 	else:

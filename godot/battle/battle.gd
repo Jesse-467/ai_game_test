@@ -3,6 +3,7 @@ extends Control
 
 const Ink = preload("res://ui/ink.gd")
 const Rules = preload("res://battle/rules.gd")
+const DeploymentHistory = preload("res://battle/deployment_history.gd")
 const Battlefield = preload("res://battle/view/battlefield.gd")
 const STAGE: PackedScene = preload("res://battle/BattleStage.tscn")
 const Cursor = preload("res://battle/view/board_cursor.gd")
@@ -21,7 +22,11 @@ var _speed := 1
 var _wait := 0.0
 var _inspected: Dictionary = {}
 var _selected: Dictionary = {}
-var _guest_seats: Dictionary = {}
+var _deployment: DeploymentHistory
+var _shake := 1.0
+var _flash := 1.0
+var _gamepad := false
+var _just_closed_page := false
 
 
 func setup(host) -> void:
@@ -31,6 +36,23 @@ func setup(host) -> void:
 	set_process_input(false)
 	set_process(false)
 	hide()
+
+
+## 偏好由行程统一下发，场景尚未创建时也可设置；换战不恢复默认强度。
+func set_effect_intensity(shake: float, flash: float) -> void:
+	_shake = clampf(shake, 0.0, 1.0)
+	_flash = clampf(flash, 0.0, 1.0)
+	if _view:
+		_view.board.set_effect_intensity(_shake, _flash)
+
+
+## 只切换提示。输入设备变化不能重置战斗时钟、已选招式或正在查阅的页码。
+func set_gamepad(enabled: bool) -> void:
+	if _gamepad == enabled:
+		return
+	_gamepad = enabled
+	if _view:
+		_view.set_gamepad(enabled)
 
 
 func start(encounter_id: String, party: Array, formations: Array,
@@ -44,16 +66,20 @@ func start(encounter_id: String, party: Array, formations: Array,
 				"usedRevival": false, "alarmRaised": false}, true, [])
 		return
 	_callback = callback
-	_guest_seats = {}
 	var food := Dining.for_battle(_host.state, _host.db, encounter_id)
 	rules = Rules.new(_host.db, encounter_id, party, formations, levels,
 		_host.stats, _host.power, _host.state.worldFlags, _host.state.get("preparations", {}), food)
+	_deployment = DeploymentHistory.new(rules, _host.member)
 	_inspected = rules.units.player[0]
 	_selected = {}
+	_just_closed_page = false
 	_view = STAGE.instantiate() as Battlefield
 	add_child(_view)
 	_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_view.setup(_host, rules)
+	_view.board.set_effect_intensity(_shake, _flash)
+	if _gamepad:
+		_view.set_gamepad(true)
 	_connect_view()
 	score_requested.emit(encounter_id, rules.encounter.get("reconCount", -1))
 	show()
@@ -63,6 +89,8 @@ func start(encounter_id: String, party: Array, formations: Array,
 
 
 func _connect_view() -> void:
+	for page: Control in [_view.inspector, _view.record, _view.guide, _view.prompt]:
+		page.visibility_changed.connect(_on_page_change.bind(page))
 	_view.effects.missile_released.connect(_host.sound)
 	_view.header.retreat_pressed.connect(retreat)
 	_view.header.speed_pressed.connect(_toggle_speed)
@@ -71,8 +99,11 @@ func _connect_view() -> void:
 	_view.header.person_pressed.connect(_inspect_live)
 	_view.guide.dismissed.connect(_toggle_help)
 	_view.record.dismissed.connect(_toggle_record)
+	_view.prompt.dismissed.connect(_dismiss_retreat)
+	_view.prompt.confirmed.connect(_confirm_retreat)
 	_view.center.started.connect(start_combat)
 	_view.center.aligned.connect(auto_align)
+	_view.center.history_requested.connect(_recall_formation)
 	_view.center.preview_chosen.connect(_preview_formation)
 	_view.board.chosen.connect(cell_pressed)
 	_view.board.inspected.connect(_inspect)
@@ -81,6 +112,11 @@ func _connect_view() -> void:
 	_view.center.rest_requested.connect(rest)
 	_view.result.confirmed.connect(confirm_result)
 	_view.result.record_requested.connect(_toggle_record)
+
+
+func _on_page_change(page: Control) -> void:
+	if not page.visible:
+		_just_closed_page = true
 
 
 func _process(delta: float) -> void:
@@ -112,11 +148,38 @@ func _animate(elapsed: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not rules or not is_visible_in_tree():
+	if not rules or not is_visible_in_tree() or not event is InputEventMouseButton or not event.pressed:
 		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+	if event.button_index == MOUSE_BUTTON_LEFT:
+		# 只拦合页后在同处紧跟的双击第二下。普通单击不受延迟。
+		var blocked: bool = _just_closed_page and event.double_click
+		_just_closed_page = false
+		if blocked:
+			get_viewport().set_input_as_handled()
+	elif event.button_index == MOUSE_BUTTON_RIGHT:
 		get_viewport().set_input_as_handled()
 		_cancel()
+
+
+## 输入桥与键盘共用前景层优先级。busy 时只允许查阅或调整演出，不转交出招。
+func control_context() -> String:
+	if not rules or not _view:
+		return "busy"
+	if _view.prompt.visible:
+		return "prompt"
+	if _view.record.visible:
+		return "log"
+	if _view.guide.visible:
+		return "guide"
+	if rules.phase == "result":
+		return "result"
+	if _view.inspector.visible:
+		return "inspect"
+	if rules.phase == "prep":
+		return "prep"
+	if rules.phase == "player":
+		return "target" if rules.aiming() else "turn"
+	return "busy"
 
 
 func on_key(event: InputEventKey) -> void:
@@ -124,36 +187,34 @@ func on_key(event: InputEventKey) -> void:
 		return
 	var key := event.keycode
 	var enter := key in [KEY_ENTER, KEY_KP_ENTER]
-	if _view.record.visible:
-		if enter or key in [KEY_L, KEY_ESCAPE, KEY_SPACE]:
-			_toggle_record()
-		elif key in [KEY_PAGEUP, KEY_PAGEDOWN]:
-			_view.record.scroll_page(key)
-		return
-	if _view.guide.visible:
-		if enter or key in [KEY_ESCAPE, KEY_SPACE, KEY_H]:
-			_toggle_help()
-		elif key in [KEY_TAB, KEY_LEFT, KEY_RIGHT]:
-			_view.guide.switch_page()
-		elif key in [KEY_PAGEUP, KEY_PAGEDOWN]:
-			_view.guide.scroll_page(key)
-		return
+	var context := control_context()
+	match context:
+		"prompt":
+			_view.prompt.on_key(key)
+			return
+		"log":
+			_view.record.on_key(key)
+			return
+		"guide":
+			_view.guide.on_key(key)
+			return
 	if key == KEY_L:
 		_toggle_record()
 		return
-	if rules.phase == "result":
-		if enter:
-			confirm_result()
-		elif key in [KEY_PAGEUP, KEY_PAGEDOWN]:
-			_view.result.scroll_page(key)
+	if context == "result":
+		_view.result.on_key(key)
 		return
-	if _view.inspector.visible and _inspection_key(key, event.shift_pressed):
+	if context == "inspect":
+		if key == KEY_H:
+			_toggle_help()
+		else:
+			_view.inspector.on_key(key, event.shift_pressed)
 		return
 	if key == KEY_I:
-		if rules.selected.is_empty():
-			_view.action_bar.inspect(_view.board.pointed_unit())
-		elif rules.phase == "player":
-			_host.toast("按 Esc 收招，再按 I 查阅人物。")
+		if rules.aiming():
+			_host.toast("按 B 收招，再按 X 查阅人物。" if _gamepad else "按 Esc 收招，再按 I 查阅人物。")
+		else:
+			_inspect_live(_view.board.pointed_unit())
 	elif key == KEY_H:
 		_toggle_help()
 	elif key == KEY_V:
@@ -163,9 +224,12 @@ func on_key(event: InputEventKey) -> void:
 	elif key == KEY_ESCAPE:
 		_cancel()
 	elif key in Cursor.AXES:
+		_view.release_pointer()
 		_view.board.move_cursor(key)
-	elif rules.phase == "prep":
+	elif context == "prep":
 		_deployment_key(key, event.shift_pressed)
+	elif context == "busy":
+		return
 	elif key == KEY_R:
 		rest()
 	elif key >= KEY_1 and key <= KEY_4:
@@ -173,25 +237,14 @@ func on_key(event: InputEventKey) -> void:
 	elif key >= KEY_KP_1 and key <= KEY_KP_4:
 		select_skill(key - KEY_KP_1)
 	elif key == KEY_TAB:
+		_view.release_pointer()
 		_view.board.move_cursor(key, event.shift_pressed)
 	elif enter or key == KEY_SPACE:
 		_view.board.confirm_cursor()
 
 
-func _inspection_key(key: Key, reverse: bool) -> bool:
-	match key:
-		KEY_PAGEUP, KEY_PAGEDOWN:
-			_view.inspector.scroll_page(key)
-		KEY_LEFT, KEY_RIGHT, KEY_TAB:
-			_view.inspector.switch_page(key == KEY_LEFT or (key == KEY_TAB and reverse))
-		KEY_UP, KEY_DOWN:
-			_view.inspector.scroll_line(key)
-		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_I:
-			if _view.action_bar.close_inspection():
-				_host.sound("click")
-		_:
-			return false
-	return true
+func _accepts_orders() -> bool:
+	return rules != null and not _view.covered() and not _view.inspector.visible and rules.phase != "result"
 
 
 func _deployment_key(key: int, reverse: bool) -> void:
@@ -204,9 +257,16 @@ func _deployment_key(key: int, reverse: bool) -> void:
 			_view.center.cycle_formation(reverse)
 		KEY_F:
 			auto_align()
+		KEY_Z:
+			_recall_formation(1 if reverse else -1)
+		KEY_Y:
+			_recall_formation(1)
 
 
 func _cancel() -> void:
+	if _view.prompt.visible:
+		_dismiss_retreat()
+		return
 	if _view.record.visible:
 		_toggle_record()
 		return
@@ -219,6 +279,7 @@ func _cancel() -> void:
 		_host.sound("click")
 		return
 	var dropped := _view.board.cancel_drag() if rules.phase == "prep" else false
+	_view.release_pointer()
 	if dropped or rules.cancel_selection() or (rules.phase == "prep" and not _selected.is_empty()):
 		_selected = {}
 		_view.board.clear_cursor()
@@ -227,7 +288,7 @@ func _cancel() -> void:
 
 
 func _toggle_speed() -> void:
-	if not rules or _view.covered() or rules.phase == "result":
+	if not _accepts_orders():
 		return
 	_speed = 2 if _speed == 1 else 1
 	_view.header.refresh(_speed)
@@ -235,35 +296,35 @@ func _toggle_speed() -> void:
 
 
 func _toggle_help() -> void:
-	if rules and not _view.record.visible and rules.phase != "result":
+	if rules and not _view.prompt.visible and not _view.record.visible and rules.phase != "result":
 		if _view.guide.visible:
 			_view.guide.hide()
 		else:
-			_view.board.cancel_drag()
+			_view.release_pointer()
 			_view.guide.open()
 		_host.sound("click")
 
 
 func _toggle_record() -> void:
-	if not rules or _view.guide.visible:
+	if not rules or _view.guide.visible or _view.prompt.visible:
 		return
 	if _view.record.visible:
 		_view.record.hide()
 	else:
-		_view.board.cancel_drag()
+		_view.release_pointer()
 		_view.record.open()
 	_host.sound("click")
 
 
 func _preview_formation(id: String) -> void:
-	if rules and rules.phase == "prep":
+	if _accepts_orders() and rules.phase == "prep":
 		_view.board.cancel_drag()
 		rules.preview(id)
 		_refresh()
 
 
 func auto_align() -> void:
-	if rules and rules.phase == "prep":
+	if _accepts_orders() and rules.phase == "prep":
 		_view.board.cancel_drag()
 		if rules.auto_align():
 			_selected = {}
@@ -271,22 +332,33 @@ func auto_align() -> void:
 		_refresh()
 
 
+func _recall_formation(step: int) -> void:
+	if not _accepts_orders() or not _deployment.can_step(step):
+		return
+	_view.release_pointer()
+	if _deployment.step_by(step):
+		_selected = {}
+		_view.board.clear_cursor()
+		_refresh()
+		_host.sound("click")
+
+
 func _inspect(unit: Dictionary) -> void:
-	if rules and rules.phase == "prep" and not unit.is_empty() and not _view.action_bar.inspection_open():
+	if _accepts_orders() and rules.phase == "prep" and not unit.is_empty():
 		_inspected = unit
-		_view.board.refresh(_inspected, _selected)
+		_view.board.focus_person(_inspected)
 		_view.action_bar.refresh(_inspected)
 
 
 func _inspect_live(unit: Dictionary) -> void:
-	if not rules or _view.covered() or rules.phase in ["prep", "result"] or not rules.selected.is_empty():
+	if not rules or _view.covered() or not rules.can_inspect():
 		return
 	if not unit.is_empty() and unit.hp > 0:
 		_view.action_bar.inspect(unit)
 
 
 func _move_by_drag(origin: Vector2i, dest: Vector2i, id: String) -> void:
-	if not rules or rules.phase != "prep" or _view.covered():
+	if not _accepts_orders() or rules.phase != "prep":
 		return
 	var unit := rules.field.occupant("player", origin)
 	# 拖拽中若已按 F 重排，源格可能已是另一位队友，不能替新占位者移动。
@@ -301,9 +373,11 @@ func cell_pressed(side: String, row: int, col: int) -> void:
 	if not rules or _view.covered():
 		return
 	var point := Vector2i(col, row)
-	if rules.phase == "prep":
+	if _view.inspector.visible:
+		_inspect_live(rules.field.occupant(side, point))
+	elif rules.phase == "prep":
 		_click_formation(side, point)
-	elif rules.selected.is_empty():
+	elif rules.can_inspect():
 		_inspect_live(rules.field.occupant(side, point))
 	elif rules.phase == "player":
 		rules.cast(side, point)
@@ -319,14 +393,13 @@ func _click_formation(side: String, point: Vector2i) -> void:
 	elif not unit.is_empty():
 		_host.sound("click")
 		_inspected = unit
-		if side == "player":
-			_selected = {} if unit == _selected else unit
+		_selected = unit if side == "player" and unit != _selected else {}
 	_view.board.clear_cursor()
 	_refresh()
 
 
 func start_combat() -> void:
-	if not rules or rules.phase != "prep" or _view.covered():
+	if not _accepts_orders() or rules.phase != "prep":
 		return
 	_view.board.cancel_drag()
 	_selected = {}
@@ -335,7 +408,7 @@ func start_combat() -> void:
 
 
 func select_skill(index: int) -> void:
-	if not rules or rules.phase != "player" or _view.covered():
+	if not _accepts_orders() or rules.phase != "player":
 		return
 	if index < 0 or index >= rules.active.skills.size():
 		return
@@ -345,35 +418,31 @@ func select_skill(index: int) -> void:
 		_refresh()
 	else:
 		var skill: Dictionary = _host.db.SKILLS[id]
-		_host.toast("【%s】需 %d 点真气。可按 R 调息回气。" % [skill.name, skill.cost])
+		_host.toast("【%s】还差 %d 气。按 %s 调息。" % [skill.name, skill.cost - rules.active.qi, "R3" if _gamepad else "R"])
 
 
 func rest() -> void:
-	if rules and not _view.covered() and rules.rest():
+	if _accepts_orders() and rules.rest():
 		_host.sound("click")
 		_refresh()
 
 
 func _refresh() -> void:
 	_wait = rules.wait_ms * 0.001
+	var events := rules.events.take()
+	if rules.phase == "prep":
+		_deployment.record(events)
+		_view.center.set_history(_deployment.can_step(-1), _deployment.can_step(1))
 	var first_loss := rules.phase == "result" and not rules.victory and not _view.result.visible
 	_view.refresh(_inspected, _selected, _speed)
 	if first_loss and Preparations.keep_after_loss(_host.db, rules.encounter.id):
 		_view.result.note_retained(_retained_supplies())
-	var events := rules.events.take()
 	for cue in Cues.batch(events, rules.active):
 		_host.sound(cue)
 	var visible_events: Array[Dictionary] = []
 	for event in events:
 		match event.kind:
-			"placement":
-				# 只记录拖动、点击和一键入阵发出的布阵事件，不记交锋中的震退。
-				var member: Dictionary = _host.member(event.id)
-				if not member.is_empty():
-					member.defaultPos = {"row": event.row, "col": event.col}
-				else:
-					_guest_seats[event.id] = {"row": event.row, "col": event.col}
-			"sound":
+			"placement", "sound":
 				continue
 			"toast":
 				_host.toast(event.text)
@@ -393,7 +462,24 @@ func _retained_supplies() -> PackedStringArray:
 
 
 func retreat() -> void:
-	if rules and rules.phase != "result" and not _view.covered():
+	if not _accepts_orders():
+		return
+	if rules.phase == "prep":
+		_close(false, true, [])
+		return
+	_view.release_pointer()
+	_view.prompt.open(rules)
+	_host.sound("click")
+
+
+func _dismiss_retreat() -> void:
+	if rules and _view.prompt.visible:
+		_view.prompt.hide()
+		_host.sound("click")
+
+
+func _confirm_retreat() -> void:
+	if rules and _view.prompt.visible and rules.phase != "result":
 		_close(false, true, [])
 
 
@@ -407,10 +493,10 @@ func _close(won: bool, retreated: bool, growth: Array) -> void:
 	var callback := _callback
 	_view.board.cancel_drag()
 	var encounter := rules.tactics.report(rules.round_no, won and not retreated)
-	if won and not retreated and not _guest_seats.is_empty():
+	if won and not retreated and not _deployment.guest_seats.is_empty():
 		# 只有剧情确认当场正式入队的人才会采用临时阵位，其他来客不写入存档。
-		encounter.joiningSeats = _guest_seats
-	_guest_seats = {}
+		encounter.joiningSeats = _deployment.guest_seats
+	_deployment = null
 	_callback = Callable()
 	set_process_input(false)
 	set_process(false)

@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://menus/scenes/IndexRoll.tscn" id="1_roll"]
+
+[node name="ChronicleShelf" type="VBoxContainer"]
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Head" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Kind" type="Label" parent="Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "时节索引"
+vertical_alignment = 1
+
+[node name="Depth" type="Label" parent="Head"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+[node name="Contents" parent="." instance=ExtResource("1_roll")]
+unique_name_in_owner = true
+layout_mode = 2

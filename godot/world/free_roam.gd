@@ -144,6 +144,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_HOME:
+		_panning = false
+		_camera.user_zoom = CameraRig3D.DEFAULT_ZOOM
+		return
 	if event is InputEventMouseMotion and event.button_mask & (MOUSE_BUTTON_MASK_MIDDLE | MOUSE_BUTTON_MASK_LEFT):
 		_panning = true
 		var padding := Vector2.ONE * Grid.TILE * 2

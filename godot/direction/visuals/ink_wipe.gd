@@ -8,7 +8,7 @@ const COVER := 0.55
 const REVEAL := 0.65
 
 
-static func render(c: Control, t: float, color: Color) -> void:
+static func render(c: Control, t: float, color: Color, flash_strength: float) -> void:
 	# 墨幕随视口同步扩展。旋转后半宽和半高取矩形在笔锋两轴上的投影。
 	var half := c.size * 0.5
 	var axis := Vector2.from_angle(TILT).abs()
@@ -29,9 +29,10 @@ static func render(c: Control, t: float, color: Color) -> void:
 			c.draw_rect(Rect2(-span, low, span * 2.0, absf(base - boundary) + 2), Color("0b1319"))
 			var direction: float = side if closing else -side
 			_bristles(c, boundary, direction, factor, color, span)
-	if t < 0.71:
+	# 保留遮幕与换场时序，减弱的只是斩屏亮线和电光。
+	if t < 0.71 and flash_strength > 0.0:
 		var width := span * clampf(t * 4, 0, 1)
-		var alpha := clampf((0.71 - t) * 4.5, 0, 1)
+		var alpha := clampf((0.71 - t) * 4.5, 0, 1) * flash_strength
 		for i in range(5):
 			var at := Vector2(0, i * 4 - 9)
 			Paint.streak(c, at - Vector2(width, 0), at + Vector2(width, 0), 15 + 4 * i, Color(color, alpha * 0.2))

@@ -97,6 +97,7 @@ const CUTS := {
 	"T2_OIL_CURTAIN": "oil", "T2_WATCH_HAND": "whistle", "T2_DUTY_BOOK": "ledger",
 	"T4_GEAR": "cogs", "T5_PILL": "hugu_elixir", "T6_GINSENG": "xiliang_elixir",
 	"T7_DARKNESS": "map", "T7_LAMP": "qilin", "T7_SUBSTITUTE": "disguise",
+	"T7_LOCK_1": "lock", "T7_LOCK_2": "lock", "T7_LOCK_3": "lock",
 	"T2_CATCH": "catch", "T2_SCENT": "musk", "T2_BEDDING": "cord",
 	"T2_BOOK": "wet_files", "T2_TAG": "collar", "T2_LOCK": "lock",
 	"T2_HOARD": "stock", "T2_LEDGER": "ledger", "T2_CAULDRON": "cauldron",

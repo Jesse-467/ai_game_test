@@ -35,12 +35,16 @@ func _road() -> void:
 
 
 func _camp() -> void:
+	# 信使脱险后沿官道东北侧空地退守。两场共用风口，主战多进一格。
+	var windward := sites.cell_for("t2_messenger") + Vector2i(6, -5)
 	for i in 3:
 		var hay: String = ["t2_fire_west", "t2_fire_middle", "t2_fire_east"][i]
 		if i == 2:
 			point(hay, [ROAD, "!" + VICTORY], FIRE[i], "t2_oil_curtain")
 		else:
 			point(hay, [ROAD, "!" + VICTORY], FIRE[i], _ignite.bind(i))
+			# 前两处会直接点燃。油桶仍由掀帘后亲自决定，靠近时不泄露内藏之物。
+			sites.verbs(hay, {ROAD: "点火"})
 		sites.notice(hay, "", "grass_rustle")
 	ask("t2_oil_curtain", "T2_S01", [
 		["protagonist", "掀起帐后的草帘", "两只青铜油桶……这蜡封上的云纹，广宗粮仓也有！"],
@@ -52,7 +56,7 @@ func _camp() -> void:
 	say("t2_patrol", "T2_S01", [
 		["road_scout", "举起火把", "[SHAKE:M]什么人藏在草里？追！"],
 	], fight("t2_grass_patrol", PATROL, "", {
-		"fallback": Vector2i(28, 31), "on_withdraw": sites.hold_patrol,
+		"fallback": windward, "on_withdraw": sites.hold_patrol,
 		"waiting": "墨衡　且伏低身子，等那两盏火把转过去再走。"
 	}),
 		{"encounter": "t2_grass_patrol"})
@@ -60,7 +64,7 @@ func _camp() -> void:
 		["cao_cao_t2", "北面马蹄如雷·提剑纵马", "[SHAKE:H][FLASH:GOLD]{charge}", "SFX_HEAVY_STOMP"],
 		["zhao_yun", "挺枪开路", "[FX:spear_thrust][SHAKE:M]城门开了！皇甫将军杀出来了！"],
 	], fight("t2_boss_bocai", VICTORY, "t2_bocai_after", {
-		"guests": ["cao_cao_t2"], "retry": "t2_bocai", "fallback": Vector2i(29, 31), "on_win": _end_patrol,
+		"guests": ["cao_cao_t2"], "retry": "t2_bocai", "fallback": windward + Vector2i.RIGHT, "on_win": _end_patrol,
 		"hint": "曹操　先退到上风口！大火已乱了敌营，整好队列再战。",
 		"unresolved": {
 			FIRE[0]: "曹操　先退到上风口！看这东南风，营里的枯草可比刀剑好使。",
@@ -140,6 +144,8 @@ func _cao() -> void:
 		flow.bubble("曹操　颍川才俊，往日亦多闻之。少侠一路保重！")
 	elif has("CLUE_T2_MAP"):
 		go("t2_map_return")
+	elif has("CLUE_T2_WELL"):
+		flow.bubble("曹操　既见井边有人埋伏，小心行事，取回布防图要紧。")
 	elif has("FLAG_T2_MAP_REQUEST"):
 		flow.bubble("曹操　溃兵往西南枯井去了。")
 	else:
@@ -178,7 +184,9 @@ func guide() -> Array:
 	if not has(ROAD):
 		return ["t2_messenger", "沿官道向东驰援汉军信使"]
 	if not has(VICTORY):
-		return ["", "夜潜草营 · 在东门与曹操夹击波才"]
+		if has(FIRE[0]) and has(FIRE[1]) and has(FIRE[2]):
+			return ["", "三处火起 · 赶往东门与曹操夹击波才"]
+		return ["", "夜潜草营，借风寻连片枯草\n也可直取东门，与曹操夹击波才"]
 	return []
 
 

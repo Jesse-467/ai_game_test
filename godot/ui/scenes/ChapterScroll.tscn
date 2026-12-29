@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://ui/weather.gd" id="1_season"]
+[ext_resource type="Script" path="res://ui/chapter_reader.gd" id="2_reader"]
+[ext_resource type="PackedScene" path="res://ui/scenes/RestartQuestion.tscn" id="3_confirm"]
 
 [sub_resource type="Gradient" id="InkWash"]
 offsets = PackedFloat32Array(0, 0.38, 0.65, 1)
@@ -76,7 +78,7 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 15
 alignment = 1
 
 [node name="Era" type="Label" parent="Margin/Columns/Page"]
@@ -100,10 +102,11 @@ mouse_filter = 2
 
 [node name="Stanzas" type="ScrollContainer" parent="Margin/Columns/Page"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 336)
+custom_minimum_size = Vector2(0, 342)
 layout_mode = 2
 horizontal_scroll_mode = 0
 follow_focus = true
+script = ExtResource("2_reader")
 
 [node name="Body" type="VBoxContainer" parent="Margin/Columns/Page/Stanzas"]
 layout_mode = 2
@@ -117,6 +120,8 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 23
 theme_override_constants/line_spacing = 8
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.026, 0.05, 0.09, 0.7)
 autowrap_mode = 3
 
 [node name="Remains" type="Label" parent="Margin/Columns/Page/Stanzas/Body"]
@@ -126,14 +131,51 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 19
 theme_override_colors/font_color = Color(0.96, 0.76, 0.46, 1)
 theme_override_constants/line_spacing = 5
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.026, 0.05, 0.09, 0.72)
 autowrap_mode = 3
 
-[node name="Imprint" type="Label" parent="Margin/Columns/Page/Stanzas/Body"]
+[node name="Company" type="VBoxContainer" parent="Margin/Columns/Page/Stanzas/Body"]
 unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="Register" type="Label" parent="Margin/Columns/Page/Stanzas/Body/Company"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.81, 0.5, 1)
+theme_override_font_sizes/font_size = 21
+text = "封卷同行"
+
+[node name="Portraits" type="GridContainer" parent="Margin/Columns/Page/Stanzas/Body/Company"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 6
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Farewell" type="Label" parent="Margin/Columns/Page/Stanzas/Body/Company"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.84, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "赵云已辞行，临别所传的七探蛇盘神枪仍在。"
+
+[node name="Imprint" type="Label" parent="Margin/Columns/Page"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.6, 0.89, 0.72, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.026, 0.05, 0.09, 0.72)
 autowrap_mode = 3
 
 [node name="Actions" type="HBoxContainer" parent="Margin/Columns/Page"]
@@ -168,8 +210,29 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 21
 
+[node name="Instructions" type="Label" parent="Margin/Columns/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.87, 0.8, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.026, 0.05, 0.09, 0.83)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+text = "左右选择　　回车确认　　上下翻阅"
+
 [node name="Landscape" type="Control" parent="Margin/Columns"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.05
 mouse_filter = 2
+
+[node name="Confirm" parent="." instance=ExtResource("3_confirm")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,172 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://menus/views/review.gd" id="1_review"]
+
+[node name="MenuReview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_review")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+color = Color(0.018, 0.042, 0.066, 0.77)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Leaf" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(930, 550)
+layout_mode = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Inset" type="MarginContainer" parent="Center/Leaf"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 22
+
+[node name="Layout" type="VBoxContainer" parent="Center/Leaf/Inset"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Summary" type="HBoxContainer" parent="Center/Leaf/Inset/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Art" type="TextureRect" parent="Center/Leaf/Inset/Layout/Summary"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titles" type="VBoxContainer" parent="Center/Leaf/Inset/Layout/Summary"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Category" type="Label" parent="Center/Leaf/Inset/Layout/Summary/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "外功精进"
+
+[node name="Subject" type="Label" parent="Center/Leaf/Inset/Layout/Summary/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 30
+text = "燕赵平剑"
+autowrap_mode = 3
+
+[node name="Cost" type="Label" parent="Center/Leaf/Inset/Layout/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="Center/Leaf/Inset/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spread" type="HBoxContainer" parent="Center/Leaf/Inset/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Choices" type="ScrollContainer" parent="Center/Leaf/Inset/Layout/Spread"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Options" type="VBoxContainer" parent="Center/Leaf/Inset/Layout/Spread/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Details" type="ScrollContainer" parent="Center/Leaf/Inset/Layout/Spread"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Reading" type="VBoxContainer" parent="Center/Leaf/Inset/Layout/Spread/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Rule" type="HSeparator" parent="Center/Leaf/Inset/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="Center/Leaf/Inset/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Hint" type="Label" parent="Center/Leaf/Inset/Layout/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Decline" type="Button" parent="Center/Leaf/Inset/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+focus_mode = 0
+text = "返回  Esc"
+
+[node name="Approve" type="Button" parent="Center/Leaf/Inset/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(238, 48)
+layout_mode = 2
+focus_mode = 0
+text = "确认精进"

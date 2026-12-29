@@ -4,6 +4,7 @@ const Ink = preload("res://ui/ink.gd")
 const Paint = preload("res://battle/view/paint.gd")
 const Style = preload("res://battle/view/command_style.gd")
 const Rules = preload("res://battle/rules.gd")
+const Field = preload("res://battle/domain/field.gd")
 const Portrait = preload("res://battle/view/turn_portrait.gd")
 
 signal speed_pressed
@@ -20,9 +21,12 @@ signal person_pressed(unit: Dictionary)
 @onready var _speed: Button = %Speed
 var _host
 var _rules: Rules
+var opening: Array = []
 var _order: Array = []
 var _faces := {}
 var _pressed_id := ""
+var _gamepad := false
+var _multiplier := 1
 
 
 func setup(host, battle_rules: Rules) -> void:
@@ -50,32 +54,62 @@ func _fit(widget: Control, text: String, px: int, width: float) -> void:
 	widget.add_theme_font_size_override("font_size", px)
 
 
+func set_reading(reading: bool) -> void:
+	for button: Button in [%Retreat, _speed]:
+		button.disabled = reading
+		button.mouse_default_cursor_shape = CURSOR_ARROW if reading else CURSOR_POINTING_HAND
+
+
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	%Record.text = "战报  Y" if enabled else "战报"
+	%Record.tooltip_text = "查看完整战报" if enabled else "L  查看完整战报"
+	_speed.tooltip_text = "L3  切换演出速度" if enabled else "V  切换演出速度"
+	%Retreat.tooltip_text = "按 View 查看撤回按法" if enabled else "Shift + Esc  撤回，不结算本次战果"
+	if _rules.phase != "result":
+		refresh(_multiplier)
+
+
 func _remember_press(index: int) -> void:
 	_pressed_id = _order[index].id if index < _order.size() else ""
 
 
+func release_pointer() -> void:
+	_pressed_id = ""
+
+
 func _inspect(index: int) -> void:
 	# 阵亡、援军、换轮都可能让这枚头像易主。按下和松开必须是同一人。
-	if index < _order.size() and _order[index].id == _pressed_id and _rules.selected.is_empty():
-		person_pressed.emit(_order[index])
+	if index < _order.size() and _order[index].id == _pressed_id and _rules.can_inspect():
+		# 首轮顺序中的人物是投影，检视仍应取原人物，避免药效被应用两次。
+		var unit: Dictionary = _order[index]
+		person_pressed.emit(_rules.field.occupant(unit.side, Field.coord(unit)))
 	_pressed_id = ""
 
 
 func refresh(speed: int) -> void:
-	_speed.text = "%d× 倍速" % speed
-	%Guide.tooltip_text = Paint.clean(_rules.encounter.subtitle) + "\nH  战前局势与布阵要诀"
+	_multiplier = speed
+	_speed.text = "%d×  L3" % speed if _gamepad else "%d× 倍速" % speed
+	%Guide.tooltip_text = Paint.clean(_rules.encounter.subtitle) + "\n战前局势与布阵要诀"
 	var prep := _rules.phase == "prep"
-	_badges.visible = prep
-	_turns.visible = not prep
+	%Guide.text = "阵诀" if not _gamepad or prep else "阵诀 Menu"
+	%Guide.add_theme_font_size_override("font_size", 14 if _gamepad and not prep else 17)
+	if not _gamepad:
+		%Guide.tooltip_text += "  [H]"
+	_badges.visible = prep and not _rules.tactics.banners.is_empty()
+	_turns.visible = not _badges.visible
+	if _turns.visible:
+		_update_order()
 	_notice.hide()
 	if prep:
-		var note := "战前布阵"
+		var note := "A 换位  ·  LB / RB 选阵" if _gamepad else "战前布阵"
+		if not opening.is_empty():
+			note += "  ·  先手 " + str(opening[0].name)
 		if not _rules.tactics.medicines.is_empty():
 			note += "    ·    " + "、".join(_rules.tactics.medicines)
 		_status.text = note
 		_status.add_theme_color_override("font_color", Ink.TEXT)
 	else:
-		_update_order()
 		_action()
 		_objective()
 	Style.fit_line(_status, 17)
@@ -83,7 +117,8 @@ func refresh(speed: int) -> void:
 
 
 func _update_order() -> void:
-	_order = _rules.round_order()
+	var prep := _rules.phase == "prep"
+	_order = opening if prep else _rules.round_order()
 	for area: Portrait in _turns.get_children():
 		var index := area.get_index()
 		area.visible = index < _order.size()
@@ -93,7 +128,7 @@ func _update_order() -> void:
 		if not _faces.has(u.id):
 			_faces[u.id] = _host.portrait(u)
 		area.refresh(_faces[u.id], u, _rules.field.speed(u), u == _rules.active,
-				u in _rules.order, _rules.selected.is_empty())
+				u in _rules.order, _rules.can_inspect(), index + 1 if prep else 0)
 
 
 func _prepare_badges() -> void:
@@ -159,7 +194,7 @@ func _action() -> void:
 	elif not _rules.selected.is_empty():
 		line += "   ·   " + str(_host.db.SKILLS[_rules.selected].name)
 	elif _rules.phase == "player":
-		line += "   ·   待令" if _rules.has_affordable_skill() else "   ·   真气不足，调息 [R]"
+		line += "   ·   待令" if _rules.has_affordable_skill() else "   ·   真气不足，调息 [%s]" % ("R3" if _gamepad else "R")
 	elif _rules.phase == "enemy":
 		line += "   ·   敌方行动"
 	_status.text = line

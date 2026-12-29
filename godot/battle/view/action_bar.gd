@@ -9,6 +9,7 @@ const Inspector = preload("res://battle/view/unit_inspection.gd")
 
 signal skill_chosen(index: int)
 signal preview(skill: Dictionary)
+signal inspection_changed(unit: Dictionary)
 
 @onready var _profile: Profile = %Profile
 @onready var _spare: Note = %Spare
@@ -26,6 +27,7 @@ var _selected := -1
 var _pressed_index := -1
 var _pressed_control: Button
 var _key_reading := false
+var _gamepad := false
 
 
 func setup(host, battle_rules: Rules, inspection: Inspector, slot: HBoxContainer) -> void:
@@ -50,6 +52,16 @@ func setup(host, battle_rules: Rules, inspection: Inspector, slot: HBoxContainer
 	_inspection = inspection
 	_inspection.setup(host, battle_rules)
 	_inspection.dismissed.connect(_dismiss)
+	_inspection.viewed.connect(_reading)
+
+
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	_profile.set_gamepad(enabled)
+	for card in _cards:
+		card.set_gamepad(enabled)
+	if not _unit.is_empty():
+		_update_notes()
 
 
 func refresh(unit: Dictionary) -> void:
@@ -98,7 +110,6 @@ func _choose(index: int) -> void:
 		return
 	_pressed_control = null
 	if _can_act() and not _cards[index].disabled:
-		close_inspection()
 		_pressed_index = index
 		skill_chosen.emit(index)
 		_pressed_index = -1
@@ -115,12 +126,19 @@ func _toggle_profile() -> void:
 
 
 func inspect(unit: Dictionary) -> void:
-	if not _rules or unit.is_empty() or unit.hp <= 0 or _rules.phase == "result" or not _rules.selected.is_empty():
+	if not _rules or unit.is_empty() or unit.hp <= 0 or not _rules.can_inspect():
 		return
-	_clear_skim()
+	release_pointer()
 	_inspection.open(unit)
-	_profile.set_reading(true)
+
+
+func _reading(unit: Dictionary) -> void:
+	var reading := not unit.is_empty()
+	_profile.set_reading(reading)
+	for index in _count:
+		_cards[index].set_reading(reading)
 	_update_notes()
+	inspection_changed.emit(unit)
 
 
 func inspection_open() -> bool:
@@ -131,13 +149,20 @@ func close_inspection() -> bool:
 	if not inspection_open():
 		return false
 	_inspection.hide()
-	_profile.set_reading(false)
+	_reading({})
 	return true
 
 
 func _dismiss() -> void:
 	if close_inspection():
 		_host.sound("click")
+
+
+func release_pointer() -> void:
+	_pressed_control = null
+	_clear_skim()
+	if not _unit.is_empty():
+		_update_notes()
 
 
 func _clear_skim() -> void:
@@ -165,6 +190,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _skim(index: int, entered: bool) -> void:
+	if _gamepad or inspection_open():
+		return
 	if not entered and _hovered != index:
 		return
 	if entered and (index >= _count or not is_visible_in_tree()):
@@ -210,15 +237,20 @@ func _explain(index: int) -> void:
 
 
 func _advice() -> void:
-	if _rules.resting:
+	if inspection_open():
+		var pair := "LB / RB" if _gamepad else "Q / E"
+		_spare.advise("交锋暂停", "%s 换人，左右键翻页。\n收起人物札记后继续。" % pair, Ink.GOLD)
+	elif _rules.resting:
 		_spare.advise("调息", "收敛心神，回复真气。", Ink.BLUE)
 	elif _count == 1 and _unit.side == "enemy":
 		_spare.explain(_cards[0].data)
 	elif _rules.phase == "prep":
-		_spare.advise("观阵", "点头像查看人物。\n悬停招式，可看招法与作用范围。", Ink.GOLD)
+		var note := "方向键选人，X 查看人物。\nA 换位，LB / RB 选阵，RT 入阵。" if _gamepad else "点头像查看人物。\n悬停招式，可看招法与作用范围。"
+		_spare.advise("观阵", note, Ink.GOLD)
 	elif _unit.side == "enemy":
 		_spare.advise("敌方行动", "留意对手所用的招式与身上的状态。", Ink.RED)
 	elif not _rules.has_affordable_skill():
-		_spare.advise("真气不足", "可点阵间调息，或按 R，用这次行动回复真气。", Ink.GOLD)
+		_spare.advise("真气不足", "按 %s 调息，用这次行动回复真气。" % ("R3" if _gamepad else "R"), Ink.GOLD)
 	else:
-		_spare.advise("轮到你出招", "先选招式，再点人物出手。\n尚未选招时，点人物可查看详情。", Ink.JADE)
+		var advice := "按招牌上的肩键或扳机选招。\n方向键换人，A 出手，B 收招。" if _gamepad else "先选招式，再点人物出手。\n尚未选招时，点人物可查看详情。"
+		_spare.advise("轮到你出招", advice, Ink.JADE)

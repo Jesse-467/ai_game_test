@@ -8,6 +8,8 @@ var _faces: Array[Rect2] = []
 var _doors: Array[Rect2] = []
 var _preferred: Array[Rect2] = []
 var _ink: Array[Rect2] = []
+const RAISE := [0.0, 0.56, 1.12]
+const FOCUSED_RAISE := [0.0, 0.56, 1.12, 1.68, 2.24]
 
 
 func begin(canvas: Control, hud: Array[Control], line_height: float) -> void:
@@ -58,18 +60,29 @@ func keep(box: Rect2, tail := false) -> void:
 
 
 ## 名签可以略向上让位，不能越过相邻的人头去寻找空处。
-func above(head: Vector2, extent: Vector2) -> Rect2:
+func above(head: Vector2, extent: Vector2, selected := false) -> Rect2:
 	if extent.x > frame.size.x or extent.y > frame.size.y:
 		return Rect2()
-	var x := clampf(head.x - extent.x * 0.5, frame.position.x, frame.end.x - extent.x)
-	if absf(x + extent.x * 0.5 - head.x) > minf(extent.x * 0.34, _line * 1.15):
+	var natural := head.x - extent.x * 0.5
+	var x := clampf(natural, frame.position.x, frame.end.x - extent.x)
+	var margin := minf(extent.x * 0.34, _line * 1.15)
+	if absf(x - natural) > margin:
 		return Rect2()
 	var y := head.y - extent.y - ceilf(_line * 0.22)
-	for lift in [0.0, 0.56, 1.12]:
+	var levels := FOCUSED_RAISE if selected else RAISE
+	for lift: float in levels:
 		var rect := Rect2(Vector2(x, y - _line * lift).round(), extent)
 		if frame.encloses(rect) and not _blocked(rect):
 			keep(rect)
 			return rect
+		if not selected:
+			continue
+		# 有意选中的人名可略作横向避让，本人头顶仍须落在文字下方。
+		for side: float in [-1.0, 1.0]:
+			rect.position.x = roundf(natural + side * margin)
+			if frame.encloses(rect) and not _blocked(rect):
+				keep(rect)
+				return rect
 	return Rect2()
 
 

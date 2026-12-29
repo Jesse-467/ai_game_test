@@ -68,12 +68,26 @@ layout_mode = 2
 mouse_filter = 2
 show_percentage = false
 
-[node name="Affinity" type="Label" parent="."]
-unique_name_in_owner = true
+[node name="BondRow" type="HBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Affinity" type="Label" parent="BondRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Origins" type="Button" parent="BondRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 44)
+layout_mode = 2
+focus_mode = 0
+text = "看根基"
 
 [node name="Perk" type="Label" parent="."]
 unique_name_in_owner = true

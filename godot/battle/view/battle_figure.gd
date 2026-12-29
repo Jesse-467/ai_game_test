@@ -22,6 +22,8 @@ enum Motion { ADVANCE, ANCHOR, DISTANT, SUPPORT, THRUST, CLEAVE }
 
 var id: String
 var sprite: Texture2D
+var shake_scale := 1.0
+var flash_scale := 1.0
 var _gesture: Texture2D
 var _poses: Array[Texture2D] = []
 var _special := {}
@@ -242,7 +244,8 @@ func _stride() -> float:
 func _kick() -> Vector2:
 	var push := smoothstep(0.0, 0.084, _hit) * (1.0 - smoothstep(0.104, RECOIL, _hit))
 	var t := minf(1.0, _hit / _vibration)
-	var tremor := cos(t * TAU * _cycles) * (1.0 - t * t)
+	# 无震动时保留有方向的后仰与回稳，不影响击退换格。
+	var tremor := cos(t * TAU * _cycles) * (1.0 - t * t) * shake_scale
 	var rise := -7.0 * sin(PI * minf(1.0, _hit / 0.24))
 	return Vector2(-_direction * (21.0 * push + 8.0 * tremor), rise)
 
@@ -305,7 +308,7 @@ func draw(canvas: Control, feet: Vector2, charging: String, alert: bool, light: 
 		var tint_edge := Color(light.r * 3.7, light.g * 3.7, light.b * 3.7, light.a * 0.78)
 		for axis in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			canvas.draw_texture_rect(texture, Rect2(rect.position + axis * shift, rect.size), false, tint_edge)
-	var tint := Color.WHITE.lerp(Color(2.1, 1.47, 1.19), 1.0 - smoothstep(0, 0.15, _hit))
+	var tint := Color.WHITE.lerp(Color(2.1, 1.47, 1.19), flash_scale * (1.0 - smoothstep(0, 0.15, _hit)))
 	canvas.draw_texture_rect(texture, rect, false, Color(tint, opacity))
 	canvas.draw_set_transform(Vector2.ZERO)
 

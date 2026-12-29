@@ -144,7 +144,6 @@ static func _north_gardens(m: District) -> void:
 
 static func _front_court(m: District) -> void:
 	for x: int in [44, 50]:
-		_gate_light(m, x, 50)
 		m.prop("furnishings", 7, x, 45, 1.74, 1.95, 1)
 	_tree(m, 42, 48, 3, 3.95)
 	_tree(m, 52, 49, 3, 4.05)

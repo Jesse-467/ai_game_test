@@ -19,6 +19,8 @@ var dish: Dictionary
 var team: Dictionary
 var inspected := false
 var finding := Checks.Finding.CLEAR
+var inspected_power := 0
+var remembered := false
 var learned_now := 0
 var note := ""
 var supply_note := ""
@@ -85,6 +87,12 @@ func actions() -> Array:
 			return ORDINARY
 
 
+## 三令顺序不变。可不饮而叙的宴席另有一项，搁盏会赴宴，暂离则把决定留在桌上。
+func options() -> Array:
+	var commands := actions()
+	return commands + ["talk"] if dish.get("talkOnly", false) else commands
+
+
 func selection() -> Array[Dictionary]:
 	var held: Array[Dictionary] = []
 	for id in _db.ITEMS:
@@ -123,14 +131,15 @@ func inspect() -> bool:
 	var challenge: Dictionary = dish.get("challenge", {})
 	var rules: Dictionary = _db.DINING.checks
 	inspected = true
+	inspected_power = team.power
 	learned_now = 0
-	finding = Checks.finding(team.power, challenge.get("concealment", 0), rules.suspicion)
+	finding = Checks.finding(inspected_power, challenge.get("concealment", 0), rules.suspicion)
 	note = NO_SIGN
 	if challenge.is_empty():
 		note = dish.get("inspectionLine", NO_SIGN)
 		return false
-	var learned: bool = _state.worldFlags.get(challenge.known, false)
-	if learned:
+	remembered = _state.worldFlags.get(challenge.known, false)
+	if remembered:
 		finding = Checks.Finding.REVEALED
 	if finding == Checks.Finding.DOUBTFUL:
 		note = "似有古怪，一时难辨。要婉拒这一盏吗？"
@@ -140,7 +149,7 @@ func inspect() -> bool:
 	if expert.is_empty():
 		return false
 	note = "%s辨出【%s】。%s" % [expert.name, challenge.name, warning()]
-	if learned:
+	if remembered:
 		return false
 	var previous := int(expert.arts.get("poison", 0))
 	expert.arts.poison = mini(Limits.TRAINING, previous + int(rules.recognitionGain))
@@ -157,9 +166,11 @@ func decide(action: String, item_id: String = "", hero_id: String = "") -> Dicti
 		return {}
 	if action == "cancel":
 		return _result("cancel")
-	if not available() or action not in actions():
+	if not available() or action not in options():
 		return {}
 	match action:
+		"talk":
+			return _result("talk", "你搁下酒盏，留在席间叙话。")
 		"consume":
 			return _eat()
 		"feign":
@@ -174,7 +185,9 @@ func decide(action: String, item_id: String = "", hero_id: String = "") -> Dicti
 				return {}
 			if site == Effects.WEST:
 				_west(false, true, false)
-				return _result("refuse", "你辞谢这杯酒。双方各自戒备，无人占先。")
+				return _result("refuse", "你辞谢这杯酒。布商收起酒盏，向门外递了个眼色。")
+			if dish.challenge.has("overturnFlag"):
+				return _result("refuse", "你放下了自己的碗。粥棚前的队伍仍在往前挪。")
 			return _result("refuse", "你摆摆手，把碗盏放回原处。")
 		"overturn":
 			if finding == Checks.Finding.REVEALED and dish.challenge.has("overturnFlag"):
@@ -182,6 +195,12 @@ func decide(action: String, item_id: String = "", hero_id: String = "") -> Dicti
 				return _result("overturn", "你掀翻粥锅，拦下了正要领粥的乡亲。")
 		"apply_poison":
 			return _counter(item_id, hero_id)
+	return {}
+
+
+## 不成立的操作只更新提示。保留查验时的所见和专属应答，不能让失败原因覆盖它们。
+func _decline(message: String) -> Dictionary:
+	supply_note = message
 	return {}
 
 
@@ -193,8 +212,7 @@ func _eat() -> Dictionary:
 		return _order()
 	if dish.has("stock"):
 		if _state.worldFlags.get(dish.get("gift", ""), false):
-			note = "同样的效用仍在，先把这一份收好。"
-			return {}
+			return _decline("同样的效用仍在，先把这一份收好。")
 		if not Stock.spend(_state, dish.stock):
 			return _result("cancel", "行囊中已无此物。")
 	if dish.has("share") and Stock.count(_state, dish.share) >= 2:
@@ -218,11 +236,9 @@ func _order() -> Dictionary:
 	if price_tag.is_empty():
 		return _result("cancel", "此酒眼下无货。")
 	if _state.silver < price_tag.price:
-		note = "银钱不足，还差 %d 文。" % (price_tag.price - _state.silver)
-		return {}
+		return _decline("银钱不足，还差 %d 文。" % (price_tag.price - _state.silver))
 	if price_tag.expGain > Limits.QUANTITY - _state.exp:
-		note = "修为已满，先去精进武学吧。"
-		return {}
+		return _decline("修为已满，先去精进武学吧。")
 	_state.silver -= price_tag.price
 	_state.exp += price_tag.expGain
 	return _result("consume", "付出 %d 文，余 %d 文。酒意微醺，修为 +%d。" % [
@@ -231,24 +247,19 @@ func _order() -> Dictionary:
 
 func _counter(item_id: String, hero_id: String) -> Dictionary:
 	if not can_counter():
-		note = "此处无人与你争斗。已收好药囊，物品未减。"
-		return {}
+		return _decline("此处无人与你争斗。已收好药囊，物品未减。")
 	if not _db.ITEMS.get(item_id, {}).has("effect"):
-		note = "请重新选择随身物品。"
-		return {}
+		return _decline("请重新选择随身物品。")
 	if not accepts(item_id):
-		note = "此物在这里派不上用场，已收回药囊。"
-		return {}
+		return _decline("此物在这里派不上用场，已收回药囊。")
 	var actor := _specialist(hero_id)
 	if actor.is_empty() or _member(hero_id).is_empty():
-		note = "这位同伴已离开，请另选一人。"
-		return {}
+		return _decline("这位同伴已离开，请另选一人。")
 	var item: Dictionary = _db.ITEMS[item_id]
 	var score := Checks.skill_score(actor, item, _db.DINING.checks)
 	var alert := score < Checks.opposition(dish, _db)
 	if not Stock.spend(_state, item_id):
-		note = "药囊中已无此物。"
-		return {}
+		return _decline("药囊中已无此物。")
 	if not dish.get("encounters", {}).is_empty():
 		_stage_effect(item_id, actor.poison, alert)
 	if dish.has("counterFlag"):
@@ -277,12 +288,23 @@ func _report(item: Dictionary, alert: bool) -> Dictionary:
 	elif dish.get("encounters", {}).is_empty():
 		message += dish.get("counterNotice", "守卫已无心顾及旁人。")
 	else:
-		message += "交锋时对手将陷入【%s】%d 轮。" % [item.effect.name, item.effect.durationTurns]
+		message += "计成。交锋时%s将陷入【%s】%d 轮。" % [
+				_recipients(), item.effect.name, item.effect.durationTurns]
 	var result := _result("apply_poison", message, alert)
 	result.item_id = item.id
 	result.remaining = remaining
 	result.status = "" if alert else item.effect.status
 	return result
+
+
+## 计成后只交代受影响的人数。水缸等跨战物件不预告后续战事、身份或人数。
+func _recipients() -> String:
+	var encounters: Dictionary = dish.get("encounters", {})
+	if encounters.size() == 1:
+		var targets: Array = encounters.values().front()
+		if not targets.is_empty():
+			return "取用的 %d 人" % targets.size()
+	return "取用者"
 
 
 func _west(spotted: bool, refused: bool, countered: bool) -> void:

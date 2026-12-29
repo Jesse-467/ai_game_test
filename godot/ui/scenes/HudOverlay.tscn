@@ -1,9 +1,12 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://ui/camp_wind.gd" id="1_gust"]
 
 [ext_resource type="Script" path="res://ui/icon_button.gd" id="2_seal"]
 [ext_resource type="PackedScene" path="res://ui/scenes/HudMember.tscn" id="3_party"]
+[ext_resource type="Script" path="res://ui/minimap_mask.gd" id="4_window"]
+[ext_resource type="Script" path="res://ui/chart.gd" id="5_chart"]
+[ext_resource type="Script" path="res://ui/hud_prompt.gd" id="6_prompt"]
 
 [node name="HudOverlay" type="Control"]
 layout_mode = 3
@@ -52,6 +55,40 @@ theme_override_constants/separation = 4
 unique_name_in_owner = true
 custom_minimum_size = Vector2(174, 174)
 layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Window" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/MinimapCol/MinimapSlot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_window")
+
+[node name="PocketChart" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/MinimapCol/MinimapSlot/Window"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+tooltip_text = "查看附近舆图　Tab"
+script = ExtResource("5_chart")
+
+[node name="MinimapRing" type="Control" parent="RootMargin/RootVBox/TopRow/LeftCluster/MinimapCol/MinimapSlot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="SiteLabel" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/MinimapCol"]
@@ -61,6 +98,7 @@ layout_mode = 2
 mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="InfoCol" type="VBoxContainer" parent="RootMargin/RootVBox/TopRow/LeftCluster"]
 layout_mode = 2
@@ -184,12 +222,6 @@ mouse_filter = 2
 script = ExtResource("1_gust")
 emblem = 1
 
-[node name="FieldStatus" type="Label" parent="RootMargin/RootVBox/TopRow/LeftCluster/InfoCol"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-mouse_filter = 2
-
 [node name="TopSpacer" type="Control" parent="RootMargin/RootVBox/TopRow"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -243,11 +275,20 @@ ignore_texture_size = true
 script = ExtResource("2_seal")
 seal_index = 3
 
+[node name="Hud_history" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "对话回顾　Y"
+ignore_texture_size = true
+script = ExtResource("2_seal")
+seal_index = 12
+
 [node name="Hud_arena" type="TextureButton" parent="RootMargin/RootVBox/TopRow/RightCol/ToolBar"]
 custom_minimum_size = Vector2(51, 51)
 layout_mode = 2
 size_flags_vertical = 4
-tooltip_text = "燕赵演武"
+tooltip_text = "燕赵演武　P"
 ignore_texture_size = true
 script = ExtResource("2_seal")
 seal_index = 4
@@ -285,6 +326,16 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 2
 
+[node name="FieldStatus" type="Label" parent="RootMargin/RootVBox/TopRow/RightCol/QuestHeader"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="TaskTitle" type="Label" parent="RootMargin/RootVBox/TopRow/RightCol/QuestHeader"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 40)
@@ -305,8 +356,20 @@ seal_index = 11
 
 [node name="QuestLabel" type="Label" parent="RootMargin/RootVBox/TopRow/RightCol"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(400, 96)
+custom_minimum_size = Vector2(448, 0)
 layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="QuestNote" type="Label" parent="RootMargin/RootVBox/TopRow/RightCol"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(448, 0)
+layout_mode = 2
+size_flags_horizontal = 8
 mouse_filter = 2
 horizontal_alignment = 2
 vertical_alignment = 0
@@ -321,10 +384,31 @@ mouse_filter = 2
 layout_mode = 2
 mouse_filter = 2
 
-[node name="InteractPrompt" type="Label" parent="RootMargin/RootVBox/PromptRow"]
+[node name="Nearby" type="HBoxContainer" parent="RootMargin/RootVBox/PromptRow"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(360, 42)
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+script = ExtResource("6_prompt")
+
+[node name="InteractPrompt" type="Label" parent="RootMargin/RootVBox/PromptRow/Nearby"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NearbyName" type="Label" parent="RootMargin/RootVBox/PromptRow/Nearby"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="CycleHint" type="Label" parent="RootMargin/RootVBox/PromptRow/Nearby"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 horizontal_alignment = 1
@@ -338,12 +422,13 @@ alignment = 0
 
 [node name="ControlsHint" type="Label" parent="RootMargin/RootVBox/BottomRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(490, 36)
+custom_minimum_size = Vector2(536, 36)
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 2
-text = "WASD  行走　·　E  交谈　·　Tab  舆图　·　滚轮  缩放"
+text = "WASD  行走　·　E  交互　·　Tab  舆图　·　滚轮  缩放　·　H  指南"
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="BottomSpacer" type="Control" parent="RootMargin/RootVBox/BottomRow"]
 layout_mode = 2

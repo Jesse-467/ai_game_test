@@ -5,8 +5,13 @@ const REACHED := "FLAG_T4_COURT_REACHED"
 const WON := "FLAG_T4_EXECUTION_DOWN"
 const DONE := "FLAG_T4_COURT_DONE"
 const SAVED := "FLAG_XUSHU_FREE"
-const BOLTS := ["FLAG_T4_BOLT_W", "FLAG_T4_BOLT_E", "FLAG_T4_BOLT_N", "FLAG_T4_BOLT_S"]
-const PLATFORMS := ["t4_bolt_w", "t4_bolt_e", "t4_bolt_n", "t4_bolt_s"]
+const TRAPS_OFF := "FLAG_T4_XUSHU_TRAPS_OFF"
+const BOLTS := {
+	"t4_bolt_w": "FLAG_T4_BOLT_W",
+	"t4_bolt_e": "FLAG_T4_BOLT_E",
+	"t4_bolt_n": "FLAG_T4_BOLT_N",
+	"t4_bolt_s": "FLAG_T4_BOLT_S",
+}
 
 
 func install() -> void:
@@ -32,8 +37,8 @@ func _prepare() -> void:
 		["t4_intercede", "翻开案卷", "郡守已下令调兵。阁下凭什么要求复核？"],
 		["ev_t4_seal", "ev_t4_urgent", "ev_t2_plea", "ev_t4_trace"],
 		{"ev_t4_seal":"t4_seal_review", "ev_t2_plea":"t4_gentry_review"}, "t4_review_hint")
-	say("t4_review_hint", "T4_S03", [["su_qingyi", "低声", "要让郡守听进话，须借尚书台或颍川名士的威望。"]],
-		"t4_review")
+	ask("t4_review_hint", "T4_S03", [["su_qingyi", "低声", "要让郡守听进话，须借尚书台或颍川名士的威望。"]],
+		[["再呈凭据", "t4_review"], ["暂别长史，稍后再来", ""]])
 	say("t4_seal_review", "T4_S03", [
 		["protagonist", "呈上卢植转交的密印", "尚书台有印为凭。既有疑情，还请郡守复核案卷。"],
 		["t4_intercede", "慌忙起身", "[EMOTE:!][FLASH:GOLD]既是尚书台的文书，正规郡兵就不必调去法场了！", "SFX_EVIDENCE_BREAK"],
@@ -58,36 +63,40 @@ func _visit() -> void:
 func _crossbows() -> void:
 	# 四处位置都可作为首次发现。认出机关后，其余三架在现场直接拆弩。
 	var known := {}
-	for flag in BOLTS:
+	for flag in BOLTS.values():
 		known[flag] = "拆弩"
-	for i in PLATFORMS.size():
-		var site: String = PLATFORMS[i]
-		point(site, [REACHED, "!" + WON, "!" + DONE], BOLTS[i], _inspect_bolt.bind(i))
+	for site: String in BOLTS:
+		point(site, [REACHED, "!" + WON, "!" + DONE], BOLTS[site], _inspect_bolt.bind(site))
 		sites.verbs(site, known)
 		ask(site, "T4_S03", [
 			["mo_heng", "俯身察看台下的铜扣", "底下扣着连弩的机簧。暗司在法场藏了弩！"],
-		], [["请墨衡拆掉这架暗弩", _bolt.bind(i)], ["先别碰它", ""]])
+		], [["请墨衡拆掉这架暗弩", _bolt.bind(site)], ["先别碰它", ""]])
 
 
-func _inspect_bolt(index: int) -> void:
-	for flag in BOLTS:
-		if has(flag):
-			_bolt(index)
-			return
-	go(PLATFORMS[index])
-
-
-func _bolt(index: int) -> void:
-	mark(BOLTS[index])
+func _disarmed() -> int:
 	var total := 0
-	for key in BOLTS:
-		total += int(has(key))
+	for site in BOLTS:
+		total += int(has(BOLTS[site]))
+	return total
+
+
+func _inspect_bolt(site: String) -> void:
+	if _disarmed() == 0:
+		go(site)
+	else:
+		_bolt(site)
+
+
+func _bolt(site: String) -> void:
+	mark(BOLTS[site])
+	var total := _disarmed()
 	flow.sound("SFX_CHEST_CLICK")
 	if total == BOLTS.size():
-		discover("FLAG_T4_XUSHU_TRAPS_OFF", "墨衡　最后一架也拆了。高台暗弩再也射不出箭！")
+		discover(TRAPS_OFF, "墨衡　最后一架也拆了。高台暗弩再也射不出箭！")
 	else:
 		flow.save()
-		flow.bubble("墨衡　这架连弩的弓弦松了。台下还有同样的铜扣。")
+		var left := BOLTS.size() - total
+		flow.bubble("墨衡　还有 %d 架连着机簧，登台时当心！" % left)
 
 
 func _hidden_case() -> void:
@@ -98,18 +107,19 @@ func _hidden_case() -> void:
 func _verdict() -> void:
 	ask("t4_choose", "T4_S04", [
 		["su_qingyi", "望着囚衣染尘的旧友", "五年前在城西土屋里，他收剑时那副神情，我还记得。"],
-		["protagonist", "指尖抵住剑格", "监斩的果然是暗司。要救元直，便须动剑了。"],
-	], [["出手救徐庶", "t4_rescue"], ["先退回巷中筹备", _wait], ["顾全同行者，不劫法场", "t4_forbear"]])
+		["protagonist", "{watch}", "监斩的果然是暗司。要救元直，便须动剑了。"],
+	], [["出手救徐庶", "t4_rescue"], ["先退回巷中筹备", _wait], ["顾全同行者，不劫法场", "t4_forbear"]], {}, _watch)
 	ask("t4_forbear", "T4_S04", [
 		["su_qingyi", "攥住袖口", "若现在走，今后便无法与元直同行了。师弟，你可想清楚了？"],
-	], [["回身救人", "t4_rescue"], ["收剑离去", _leave]])
+	], [["回身救人", "t4_rescue"], ["收剑离去", _leave], ["暂退巷中，容我再想想", _wait]])
 	say("t4_rescue", "T4_S04", [
 		["su_qingyi", "鬼头刀高举·银针打飞钢刀", "[SHAKE:M][FX:arrow_volley]元直，低头！"],
 		["shi_a_perm", "与林昭、赵云、典韦跃上高台", "[FX:slash_arc]闪开！", "SFX_SWORD_DRAW"],
 		["t4_execution", "狞笑掀开官袍", "[SHAKE:H][EMOTE:💢]果然把林昭钓来了！结阵杀光他们！"],
 	], fight("t4_xushu_rescue", WON, _break_shackles, {
-		"retry": "t4_execution", "fallback": Vector2i(47, 48),
+		"retry": "t4_execution", "fallback": sites.cell_for("t4_court_watch") + Vector2i.UP * 6,
 		"hint": "萧七　先撤到暗巷整备，元直还在等咱们。",
+		"waiting": "萧七　茶寮的动静惊了监斩官。整备妥当，再往高台去。",
 		"unresolved": {
 			"FLAG_T4_XUSHU_POLITICAL": "萧七　郡府能调的兵太多，得想想谁能让郡守收回成命。",
 			"FLAG_T4_XUSHU_TRAPS_OFF": "萧七　先退到暗巷。高台下还有机簧轻响。"
@@ -123,9 +133,24 @@ func _verdict() -> void:
 	], _join)
 
 
+## 只提已着手的事，登台前不揭穿未查明的机关和茶寮。
+func _watch() -> Dictionary:
+	var notes := PackedStringArray()
+	if has("FLAG_T4_XUSHU_POLITICAL"):
+		notes.append("郡兵撤援")
+	if has("FLAG_T4_XUSHU_POISONED"):
+		notes.append("茶中已投药")
+	if has(TRAPS_OFF):
+		notes.append("暗弩已停")
+	elif _disarmed() > 0:
+		notes.append("暗弩仍在")
+	return {"watch": "指尖抵住剑格" if notes.is_empty() else " · ".join(notes)}
+
+
 func _wait() -> void:
 	sites.hold("t4_execution")
 	flow.save()
+	flow.bubble("林昭　先退下高台。待会儿从巷里折回来。")
 
 
 func _leave() -> void:
@@ -149,6 +174,10 @@ func guide() -> Array:
 	if not has(REACHED):
 		return ["t4_court_watch", "星夜赶往颍川郡城，向郭嘉问明案情"]
 	if not has(WON) and not has(DONE):
+		if place == "yingchuan_court":
+			var count := _disarmed()
+			if count > 0 and not has(TRAPS_OFF):
+				return ["", "暗弩已拆 %d/%d，登台前仍可探查" % [count, BOLTS.size()]]
 		return ["", "夜探法场四周，赶在午时行刑前到菜市口高台", "yingchuan_court"]
 	if has(WON) and not has(DONE):
 		return ["t4_chain", "亲手砸开镣铐，扶徐庶离开法场"]

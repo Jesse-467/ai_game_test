@@ -16,8 +16,9 @@ func _ready() -> void:
 	_portrait.draw.connect(_border)
 
 
-func refresh(face: Texture2D, unit: Dictionary, speed: int, current: bool, waiting: bool, inspect: bool) -> void:
-	var remaining := current or waiting
+func refresh(face: Texture2D, unit: Dictionary, speed: int, current: bool, waiting: bool, inspect: bool,
+		opening_rank := 0) -> void:
+	var remaining := current or waiting or opening_rank > 0
 	_current = current
 	_tone = Ink.JADE if unit.side == "player" else Ink.RED
 	if not remaining:
@@ -27,6 +28,8 @@ func refresh(face: Texture2D, unit: Dictionary, speed: int, current: bool, waiti
 	_speed.text = str(speed)
 	_speed.add_theme_color_override("font_color", Ink.GOLD if current else _tone)
 	var status := "正在行动" if current else ("待行动" if waiting else "本轮已过")
+	if opening_rank > 0:
+		status = "首轮第 %d 位" % opening_rank
 	tooltip_text = "%s · %s · 轻功 %d · %s" % [unit.name, Paint.station(unit), speed, status]
 	disabled = not inspect
 	mouse_default_cursor_shape = CURSOR_HELP if inspect else CURSOR_ARROW

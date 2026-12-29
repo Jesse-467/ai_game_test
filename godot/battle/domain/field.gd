@@ -316,6 +316,24 @@ func move_player(unit: Dictionary, dest: Vector2i) -> bool:
 	return true
 
 
+## 布阵历史中的一次换位可能牵涉五人。先查齐整套格位，再一次性落子判阵。
+## 不广播中间状态，也不重复发放落位事件。
+func restore_deployment(seats: Dictionary, diagram: String) -> bool:
+	if seats.size() != units.player.size() or (not diagram.is_empty() and diagram not in unlocked):
+		return false
+	var occupied := {}
+	for unit in units.player:
+		var point: Vector2i = seats.get(unit.id, Vector2i(-1, -1))
+		if not inside(point) or occupied.has(point):
+			return false
+		occupied[point] = true
+	for unit in units.player:
+		_move(unit, seats[unit.id])
+	preview_id = diagram
+	refresh_formations()
+	return true
+
+
 func auto_align() -> bool:
 	var form := preview_formation()
 	if form.is_empty():
@@ -380,13 +398,17 @@ static func dodge_rate(unit: Dictionary) -> float:
 
 
 func initiative() -> Array:
-	var all: Array = units.player + units.enemy
-	var alive: Array = all.filter(func(u): return u.hp > 0)
+	return initiative_for(units.player + units.enemy, priority_side)
+
+
+## 布阵传首轮投影，实战传实际单位。仅对存活者的新列表排序，不重排棋盘与队员名册。
+func initiative_for(roster: Array, priority: String) -> Array:
+	var alive: Array = roster.filter(func(u): return u.hp > 0)
 	alive.sort_custom(func(a, b):
-		if not priority_side.is_empty() and a.side != b.side:
-			return a.side == priority_side
+		if not priority.is_empty() and a.side != b.side:
+			return a.side == priority
 		if speed(a) == speed(b):
-			return all.find(a) < all.find(b)
+			return roster.find(a) < roster.find(b)
 		return speed(a) > speed(b)
 	)
 	return alive

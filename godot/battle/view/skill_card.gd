@@ -7,6 +7,7 @@ const Style = preload("res://battle/view/command_style.gd")
 const Readout = preload("res://battle/view/skill_readout.gd")
 const Rules = preload("res://battle/rules.gd")
 const RANKS := ["一重", "二重", "三重", "四重", "五重"]
+const GAMEPAD := ["LB", "RB", "LT", "RT"]
 
 signal skimmed(index: int, entered: bool)
 
@@ -19,6 +20,7 @@ var data: Readout
 var selected := false
 var _index := -1
 var _hotkey := false
+var _gamepad := false
 var _poor := false
 var _tint := Ink.TEXT
 var _scope_color := Ink.TEXT
@@ -43,15 +45,14 @@ func refresh(host, rules: Rules, unit: Dictionary, skill: Dictionary) -> void:
 	selected = rules.phase != "prep" and (rules.selected == skill.id or
 			(unit.charging and unit.chargeSkill == skill.id))
 	_poor = _hotkey and data.shortfall > 0
-	disabled = not _hotkey or _poor
-	mouse_default_cursor_shape = CURSOR_HELP if disabled else CURSOR_POINTING_HAND
+	set_reading(false)
 	_tint = data.rarity.lerp(Color("aab1b0"), 0.88) if _poor else data.rarity
 	var ally: bool = skill.targetSide == "ally"
 	_scope_color = Ink.JADE if ally else Ink.RED
 	_caption.text = skill.name
 	Style.headline(_caption, host.heading_font, _tint)
 	Style.fit_line(_caption, 24, 16)
-	_shortcut.text = str(_index + 1) if _hotkey else data.grade.left(1)
+	_show_key()
 	_shortcut.add_theme_color_override("font_color", Ink.TEXT if selected else _tint)
 	%Missing.visible = _poor
 	%Missing.text = "差 %d 气" % data.shortfall
@@ -73,6 +74,26 @@ func refresh(host, rules: Rules, unit: Dictionary, skill: Dictionary) -> void:
 	for decoration in [_emblem, _pips, _shortcut, _scope]:
 		decoration.queue_redraw()
 	queue_redraw()
+
+
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	if data:
+		_show_key()
+
+
+func _show_key() -> void:
+	var key: String = GAMEPAD[_index] if _gamepad else str(_index + 1)
+	_shortcut.text = key if _hotkey else data.grade.left(1)
+	_shortcut.add_theme_font_size_override("font_size", 14 if _gamepad and _hotkey else 17)
+
+
+func set_reading(reading: bool) -> void:
+	disabled = reading or not _hotkey or _poor
+	mouse_default_cursor_shape = CURSOR_HELP if disabled else CURSOR_POINTING_HAND
+	if reading:
+		mouse_default_cursor_shape = CURSOR_ARROW
+	tooltip_text = "先收起人物札记，再选择招式。" if reading else ""
 
 
 func _on_hover(entered: bool) -> void:

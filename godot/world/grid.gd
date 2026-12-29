@@ -19,6 +19,15 @@ static func facing(motion: Vector2, previous: int) -> int:
 	return Facing.SOUTH if motion.y > 0.0 else Facing.NORTH
 
 
+## 斜向行走时贴近两轴的分界，浮点舍入和摇杆细微偏差不应使人物来回翻面。
+## 只保留与当前运动同向、且仍接近主轴的上一朝向。转身与沿墙滑步仍立即响应。
+static func steady_facing(motion: Vector2, previous: int) -> int:
+	var main := maxf(absf(motion.x), absf(motion.y))
+	if previous >= 0 and previous < BEARINGS.size() and motion.dot(BEARINGS[previous]) >= main * 0.90:
+		return previous
+	return facing(motion, previous)
+
+
 static func cell(point: Vector2) -> Vector2i:
 	return Vector2i((point / TILE).floor())
 

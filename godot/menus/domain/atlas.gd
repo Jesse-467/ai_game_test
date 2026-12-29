@@ -105,9 +105,20 @@ func past(state: Dictionary) -> Array[String]:
 	var result: Array[String] = []
 	if not can_unroll(state):
 		return result
+	var by_season := {}
 	for id in state.get("exploration", {}):
-		if id != state.currentMapId and not current(state, id) and not last_visit(state, id).is_empty():
-			result.append(id)
+		if id == state.currentMapId or current(state, id):
+			continue
+		var visit := last_visit(state, id)
+		if visit.is_empty():
+			continue
+		if not by_season.has(visit):
+			by_season[visit] = []
+		by_season[visit].append(id)
+	var eras := _seasons.keys()
+	eras.reverse()
+	for season in eras:
+		result.append_array(by_season.get(season, []))
 	return result
 
 

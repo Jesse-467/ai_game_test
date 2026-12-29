@@ -11,6 +11,10 @@ const Grid = preload("res://world/grid.gd")
 const District = preload("res://world/district.gd")
 const Space3D = preload("res://world/view3d/space3d.gd")
 const Materials = preload("res://world/view3d/pixel_materials.gd")
+const WALL_BAY := 5
+const WALL_HIGH := 2.30
+const WALL_FOOT := 0.15
+const COPING_LIP := 0.09
 
 const SURFACE = District.Surface
 const DIRECTIONS := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
@@ -163,7 +167,8 @@ func sync(wind: bool) -> void:
 		entry.span.sync(entry.record.broken)
 
 
-func advance(delta: float) -> void:
+func advance(delta: float, walker: Vector2) -> void:
+	_reeds.brush_past(walker)
 	if _fish:
 		_fish.advance(delta)
 	for entry in _responsive:
@@ -173,27 +178,53 @@ func advance(delta: float) -> void:
 func _build_walls(district: District, mats: Materials) -> void:
 	if district.walls.is_empty():
 		return
-	var wall_mat := mats.material("stone_wall")
-	var cap_mat := mats.material("snow_coping" if district.winter else "stone_coping")
+	# 长墙的石缝与积雪跨段连续。只在真正挡住人物的一跨淡出，墙根仍标明实体边界。
+	var wall := mats.material("stone_wall").duplicate() as StandardMaterial3D
+	var top := mats.material("snow_coping" if district.winter else "stone_coping").duplicate() as StandardMaterial3D
+	wall.uv1_world_triplanar = true
+	top.uv1_world_triplanar = true
+	var foot := wall.duplicate() as StandardMaterial3D
+	foot.albedo_color = Color("b4aba0")
 	for rect: Rect2i in district.walls:
+		_wall_span(rect, wall, top, foot)
+
+
+func _wall_span(rect: Rect2i, wall: Material, top: Material, foot: Material) -> void:
+	if not rect.has_area():
+		return
+	var horizontal := rect.size.x >= rect.size.y
+	var axis := Vector3.RIGHT if horizontal else Vector3.BACK
+	var across := Vector3.BACK if horizontal else Vector3.RIGHT
+	var length := maxi(rect.size.x, rect.size.y)
+	var width := mini(rect.size.x, rect.size.y)
+	var origin := Space3D.rect_center(rect)
+	_wall_block(self, origin + Vector3.UP * (WALL_FOOT * 0.5),
+		Vector3(rect.size.x, WALL_FOOT, rect.size.y), foot)
+	var bays := ceili(float(length) / WALL_BAY)
+	var span := float(length) / bays
+	for i in bays:
 		var section := Node3D.new()
 		section.set_meta(&"curtain", true)
+		section.position = origin + axis * ((i + 0.5) * span - length * 0.5)
 		add_child(section)
-		var inst := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(float(rect.size.x), 2.3, float(rect.size.y))
-		inst.mesh = box
-		inst.material_override = wall_mat
-		inst.position = Space3D.rect_center(rect, 1.15)
-		section.add_child(inst)
+		var base := axis * span + across * width
+		_wall_block(section, Vector3.UP * ((WALL_HIGH + WALL_FOOT) * 0.5),
+			base + Vector3.UP * (WALL_HIGH - WALL_FOOT), wall)
+		var start := COPING_LIP if i == 0 else 0.0
+		var end := COPING_LIP if i == bays - 1 else 0.0
+		var edge := across * (2.0 * COPING_LIP) + axis * (start + end)
+		_wall_block(section, Vector3.UP * (WALL_HIGH + 0.08) + axis * ((end - start) * 0.5),
+			base + edge + Vector3.UP * 0.24, top)
 
-		var cap := MeshInstance3D.new()
-		var cap_box := BoxMesh.new()
-		cap_box.size = Vector3(float(rect.size.x) + 0.18, 0.24, float(rect.size.y) + 0.18)
-		cap.mesh = cap_box
-		cap.material_override = cap_mat
-		cap.position = Space3D.rect_center(rect, 2.38)
-		section.add_child(cap)
+
+static func _wall_block(parent: Node3D, center: Vector3, extent: Vector3, surface: Material) -> void:
+	var part := MeshInstance3D.new()
+	var shape := BoxMesh.new()
+	shape.size = extent
+	part.mesh = shape
+	part.material_override = surface
+	part.position = center
+	parent.add_child(part)
 
 
 static func _add_quad_top(st: SurfaceTool, tile: Vector2i, levels: Vector4) -> void:

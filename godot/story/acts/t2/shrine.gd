@@ -9,6 +9,8 @@ const GATE := "FLAG_T2_GATE_RAISED"
 const DECODED := "FLAG_T2_DECODED"
 const DONE := "FLAG_T2_YINGCHUAN_CLEARED"
 const BARREL := "ev_t2_bronze_dispatch"
+const TOUCHED := "FLAG_T2_TOUCHED_DISPATCH"
+const JUDGE := "t2_boss_yingchuan"
 
 
 func install() -> void:
@@ -81,7 +83,7 @@ func _workshop() -> void:
 	point("t2_shrine_lamp", OPEN, LAMP, "t2_lamp")
 	point("t2_shrine_case", LAMP, "CLUE_T2_SHRINE_CASE", _case)
 	point("t2_shrine_cabinet", LAMP, "FLAG_T2_SHRINE_SECRET_ELIXIR", "t2_draught")
-	point("t2_shrine_tea", [OPEN, "!" + WON], "FLAG_T2_SHRINE_TEA_SETTLED", guarded_meal("t2_shrine_tea", "t2_judge"))
+	point("t2_shrine_tea", [OPEN, "!" + WON], "FLAG_T2_SHRINE_TEA_SETTLED", guarded_meal("t2_shrine_tea", _tea_alarm))
 	ask("t2_guards", "T2_S19", [["mo_heng", "隔门望向炉火", "打盹的两个是南宗学徒。得先让他们发不出声。"]],
 		[["借炉火声掩护，绕到背后制住二人", complete.bind("FLAG_T2_APPRENTICES")],
 		["与典韦一左一右抢上，击倒二人", complete.bind("FLAG_T2_APPRENTICES")]])
@@ -90,11 +92,11 @@ func _workshop() -> void:
 	ask("t2_lamp", "T2_S19", [["protagonist", "拂去蛛网", "灯油早已烧干了，底座却向左偏着。"]],
 		[["旋正壁灯", complete.bind(LAMP, "墙后传来轻响，露出一条窄缝。")], ["松开手", ""]])
 	ask("t2_draught", "T2_S19", [["wu_pu", "与苏清漪细辨瓶签", "玄阳壮骨丹、冰心通神丸……竟是暗司重金炼制的顶级秘药。"]],
-		[["众人分服两味秘药", "t2_tonic"], ["暂不取用", ""]])
+		[["众人分服两味秘药（本季有效）", "t2_tonic"], ["暂不取用", ""]])
 	say("t2_tonic", "T2_S19", [
 		["dian_wei", "与赵云同试臂力", "好家伙，浑身使不完的劲！"],
 		["su_qingyi", "与吴普相视点头", "四肢百骸暖意周流，提气也更轻快了。"],
-	], complete.bind("FLAG_T2_SHRINE_SECRET_ELIXIR"))
+	], complete.bind("FLAG_T2_SHRINE_SECRET_ELIXIR", "两味秘药已服下，本季交锋有效。药效可在行囊的丹药录中查看。"))
 
 
 func _case() -> void:
@@ -113,31 +115,40 @@ func _archive() -> void:
 	point("t2_roster", OPEN, "CLUE_T2_ROSTER", "t2_roll")
 	point("t2_red_ink", OPEN, "CLUE_T2_RED_INK", "t2_vermilion")
 	point("t2_dispatch", ["CLUE_T2_ROSTER", "CLUE_T2_RED_INK"], "CLUE_T2_DISPATCH", _seize)
+	sites.verbs("t2_dispatch", {WON: "拾取", TOUCHED: "再战"})
 	say("t2_roll", "T2_S19", [
 		["protagonist", "翻开建宁党锢抄没名册", "羽林郎将裴无咎，替党人直言，满门三十二口一夜惨遭屠戮……满朝清流竟噤若寒蝉，无人敢言！"],
-	], complete.bind("CLUE_T2_ROSTER"))
+	], complete.bind("CLUE_T2_ROSTER", "建宁党锢抄没名册已收入证物袋。"))
 	say("t2_vermilion", "T2_S19", [
 		["narrator", "阁主亲笔朱批", "汉室腐朽入骨，顾沉舟妄想以一剑救世，愚不可及！唯有借太平之火、瘟疫之乱、阉宦之贪，将这四百年朽木烧成白地，方能以铁血重铸新序！凡阻道者，无论清流旧友，一律诛之！——无咎"],
 		["protagonist", "呼吸骤紧", "裴无咎……师父当年并肩守卫宫禁的羽林同袍！他不是为了钱财替十常侍当狗，他是想把整个大汉亲手烧干净！"],
-	], complete.bind("CLUE_T2_RED_INK"))
+	], complete.bind("CLUE_T2_RED_INK", "收好裴无咎的朱批手书。"))
 	say("t2_seize", "T2_S19", [
 		["protagonist", "伸手取下火漆信筒", "「十万火急，发往广宗」……"],
 		["mo_heng", "铁闸轰然砸落·暗格火把齐亮", "[SHAKE:H][FLASH:RED]小心！铁闸落锁，有人来了！", "gate_chain"],
 	], "t2_judge")
+	var duel := _judge_duel()
+	ask("t2_judge_again", "T2_S20", [
+		["protagonist", "望向案头火漆急筒", "判官还守在这里，须得先破他的七星阵。"],
+	], [["拔剑再战", duel], ["重听判官所言", "t2_judge"], ["再探秘窟", ""]])
 	say("t2_judge", "T2_S20", [
 		["t2_judge", "铜面下传出金属般的冷笑", "顾沉舟那老顽固养出来的两条小狼，居然真把长社火油、万盛药行和书院暗桩全掀了？可惜——阁主早已算准你们会摸进这座旧祠堂！"],
 		["mo_heng", "盯紧两尊玄铁机关傀", "{machines}"],
 		["su_qingyi", "指尖银芒大盛·眉宇澄澈", "十年前党锢害我全家、今日又在长社投毒断药！不管你们阁主有什么苦衷，拿天下百姓当柴薪的人——绝不姑息！"],
 		["t2_judge", "双刺交叉·七处血红阵眼齐亮", "[SHAKE:H][FLASH:RED][FX:slash_arc]废话少说！南宗铁傀{stance}，毒刺绕后——结【七星绝杀阵】，把顾沉舟的徒弟永远留在地底下！"],
-	], fight("t2_boss_yingchuan", WON, _after_judge, {
-		"fallback": Vector2i(47, 46),
+	], duel, {"encounter": JUDGE, "prelude_ms": 440}, _boss_words)
+
+
+func _judge_duel() -> Callable:
+	return fight(JUDGE, WON, _after_judge, {
+		"fallback": sites.cell_for("t2_dart_tiles") + Vector2i.DOWN,
 		"hint": "墨衡　先撤到前廊，站稳了再进正厅。",
 		"unresolved": {
 			"FLAG_T2_SHRINE_DARTS_OFF": "墨衡　前廊青砖上的小孔和那些箭槽，像是连在一处的。",
 			"FLAG_T2_SHRINE_FURNACE_BROKEN": "墨衡　铁傀每动一步，西面就传来一阵闷响。去瞧瞧。",
 			"FLAG_T2_SHRINE_LAMP": "墨衡　这祠里年深日久，有些地方却没沾上灰。再细看看。"
 		}
-	}), {"encounter": "t2_boss_yingchuan", "prelude_ms": 440}, _boss_words)
+	})
 
 
 func _boss_words() -> Dictionary:
@@ -150,19 +161,30 @@ func _boss_words() -> Dictionary:
 func _seize() -> void:
 	if has(WON):
 		_take_dispatch()
+	elif has(TOUCHED):
+		go("t2_judge_again")
 	else:
-		mark("FLAG_T2_TOUCHED_DISPATCH")
+		mark(TOUCHED)
 		go("t2_seize")
+
+
+func _tea_alarm() -> void:
+	# 即便曾从正案前撤退，这次交战也始于茶案。战后须回正案自行取筒。
+	flags.erase(TOUCHED)
+	go("t2_judge")
 
 
 func _after_judge() -> void:
 	flow.add_item("poison_five_venom")
 	flow.toast("从判官身上收得五毒蚀骨露一份。")
-	if has("FLAG_T2_TOUCHED_DISPATCH"):
+	if has(TOUCHED):
 		_take_dispatch()
 	else:
 		flow.save()
-		flow.bubble("墨衡　判官已倒，案头的几处卷宗还得瞧仔细了。")
+		if has("CLUE_T2_ROSTER") and has("CLUE_T2_RED_INK"):
+			flow.bubble("墨衡　判官已倒，快回档案室取那只青铜信筒。")
+		else:
+			flow.bubble("墨衡　判官已倒，案头的几处卷宗还得瞧仔细了。")
 
 
 func _take_dispatch() -> void:
@@ -223,6 +245,10 @@ func can_open(item: String) -> bool:
 	return item == BARREL and place == MAP and has(GATE) and not has(DECODED) and grounds.temple_court.has_point(position)
 
 
+func status_line() -> String:
+	return "宗祠前院 · 可拆急筒" if can_open(BARREL) else ""
+
+
 func open_item(_item: String) -> void:
 	go("t2_wax")
 
@@ -255,12 +281,19 @@ func guide() -> Array:
 		return ["t2_guo_jia", "携三件铁证回颍川书院，与荀彧、郭嘉会商"]
 	if not has(OPEN):
 		return ["", "查探城西宗祠，追查十年前的血案", MAP]
-	if has("FLAG_T2_TOUCHED_DISPATCH") and not has(WON):
-		return ["t2_dispatch", "整备后回档案室正案，夺取火漆急筒"]
+	var preparations := "" if has(WON) else flow.recon_note(JUDGE, "秘窟已备")
+	var prefix := preparations + "\n" if not preparations.is_empty() else ""
+	if has(TOUCHED) and not has(WON):
+		return ["t2_dispatch", prefix + "整备后回档案室正案，夺取火漆急筒"]
 	if not has("CLUE_T2_ROSTER") or not has("CLUE_T2_RED_INK"):
-		return ["", "探查秘窟，翻阅案头卷宗，寻找暗司往来的凭据"]
+		var search := "探查秘窟，翻阅档案室案头的卷宗"
+		if has("CLUE_T2_ROSTER"):
+			search = "西案已查，再去东案看看"
+		elif has("CLUE_T2_RED_INK"):
+			search = "东案已查，再去西案看看"
+		return ["", prefix + search]
 	if not has("CLUE_T2_DISPATCH"):
-		return ["t2_dispatch", "查看档案室正案上的青铜信筒"]
+		return ["t2_dispatch", prefix + "查看档案室正案上的青铜信筒"]
 	if not has(GATE):
 		return ["t2_iron_gate", "回前廊，打开铁闸"]
 	if not has(DECODED):

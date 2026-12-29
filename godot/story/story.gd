@@ -9,6 +9,7 @@ const FirstAct = preload("res://story/first_act.gd")
 const Journal = preload("res://story/journal.gd")
 const MapRules = preload("res://story/map_rules.gd")
 const TriggerAreas = preload("res://story/trigger_areas.gd")
+const InnPlan = preload("res://world/regions/inn_plan.gd")
 const Journey = preload("res://story/acts/journey.gd")
 const Seasons = preload("res://core/seasons.gd")
 
@@ -151,7 +152,7 @@ func allows_step(cell: Vector2i) -> bool:
 			and _flow.state.currentSeason == "T0" \
 			and _flow.state.currentMapId == "zhuojun_inn" \
 			and int(_flow.state.t0Stage) <= 1 \
-			and cell.x < 40:
+			and cell.x < InnPlan.SIDE.position.x:
 		return false
 	if _areas != null and _areas.retreating():
 		return _areas.toward_inn(cell)

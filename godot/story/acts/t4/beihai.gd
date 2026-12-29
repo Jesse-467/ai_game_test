@@ -69,9 +69,9 @@ func _switch() -> void:
 	], {})
 	pages.register_proof("t4_switch", switch_scene, ["ev_t4_memorial", "ev_t4_beihai"],
 		{"ev_t4_beihai": _swap}, "", "t4_check_seal")
-	say("t4_check_seal", "T4_S05", [
+	ask("t4_check_seal", "T4_S05", [
 		["xiao_qi", "一指青州印记", "这是刺史的恶状，刚从案头截下来的。再看一眼封缄。"],
-	], "t4_switch")
+	], [["重看两卷封缄", "t4_switch"], ["收好文书，等巡卒走远", ""]])
 	say("t4_forest", "T4_S05", [
 		["t4_wood", "松林间骤然勒马", "[EMOTE:!][SHAKE:M]有人调了章表！拦住那背弓的！", "distant_hoof"],
 		["t4_archer", "与林昭背靠背·引弓", "[SHAKE:H]林兄，身后的追兵交给慈！", "", ARCHER_SHOT],
@@ -92,10 +92,16 @@ func spotted() -> bool:
 	if place != "luoyang" or not has(READY) or has(SUBSTITUTED) or has("FLAG_T4_COUP") or sites.patrol_held():
 		return false
 	flow.sound("SFX_ALERT")
-	flow.relocate(Vector2i(29, 24))
+	var desk := sites.cell_for("t4_post")
+	flow.relocate(Vector2i(desk.x - 1, grounds.post.end.y))
 	sites.hold_patrol()
 	flow.save()
-	flow.bubble("萧七　巡卒过来了。先退回墙后，等他们走远。")
+	if has(DISGUISED):
+		flow.bubble("萧七　这身行头没露馅。等巡卒走远再回案头。")
+	elif has(MEMORIAL):
+		flow.bubble("萧七　文书收好了。避开巡卒，来后廊找我。")
+	else:
+		flow.bubble("萧七　巡卒过来了。先退回墙后，等他们走远。")
 	return true
 
 

@@ -27,7 +27,11 @@ func next_price(state: Dictionary, skill_id: String) -> int:
 
 
 func has_recovery(hero: Dictionary) -> bool:
-	for id in hero.equippedSkills:
+	return recovers_qi(hero.equippedSkills)
+
+
+func recovers_qi(loadout: Array) -> bool:
+	for id in loadout:
 		var move: Dictionary = _db.SKILLS.get(id, {})
 		if move.get("cost", 1) == 0 and move.get("qiGain", 0) > 0:
 			return true
@@ -49,6 +53,29 @@ static func personal(state: Dictionary, skill_id: String) -> bool:
 	return skill_id in PrivateSkills.EXCLUSIVE or skill_id not in state.unlockedSkills
 
 
+## 筛选只看当前人物能修习的招式，携带页还原战场快捷键顺序。
+func sections(state: Dictionary, hero: Dictionary) -> Dictionary:
+	var learned := repertoire(state, hero.id)
+	var groups := {"all": learned, "ready": [], "offense": [], "support": [], "gain": [], "private": [], "study": []}
+	for id in hero.equippedSkills:
+		if id in learned:
+			groups.ready.append(id)
+	for id in learned:
+		var skill: Dictionary = _db.SKILLS[id]
+		if skill.targetSide == "enemy":
+			groups.offense.append(id)
+		else:
+			groups.support.append(id)
+		if skill.cost == 0 and skill.qiGain > 0:
+			groups.gain.append(id)
+		if personal(state, id):
+			groups["private"].append(id)
+		var price := next_price(state, id)
+		if price > 0 and state.exp >= price:
+			groups.study.append(id)
+	return groups
+
+
 func equip_skill(state: Dictionary, hero_id: String, skill_id: String, wear: bool) -> Outcome:
 	var hero := Party.find(state, hero_id)
 	if hero.is_empty() or skill_id not in repertoire(state, hero_id):
@@ -64,7 +91,34 @@ func equip_skill(state: Dictionary, hero_id: String, skill_id: String, wear: boo
 		if loadout.size() <= 1:
 			return Outcome.new(false, "至少需保留一门外功招式。")
 		loadout.erase(skill_id)
-	return Outcome.new(true, "", "click")
+	var verb := "带上" if wear else "卸下"
+	return Outcome.new(true, "%s%s【%s】。" % [hero.name, verb, _db.SKILLS[skill_id].name], "click")
+
+
+## 招位下标就是战斗快捷键。移动已携带的招式时对调，满栏添新招时只改指定的一位。
+static func arranged(current: Array, id: String, slot: int) -> Array:
+	if slot < 0 or slot >= current.size() or current.size() > MAX_EQUIPPED or current[slot] == id:
+		return []
+	var source := current.find(id)
+	if source < 0 and current.size() != MAX_EQUIPPED:
+		return []
+	var next := current.duplicate()
+	if source >= 0:
+		next[source] = current[slot]
+	next[slot] = id
+	return next
+
+
+func arrange(state: Dictionary, hero_id: String, id: String, slot: int, expected: Array) -> Outcome:
+	var hero := Party.find(state, hero_id)
+	if hero.is_empty() or hero.equippedSkills != expected or id not in repertoire(state, hero_id):
+		return Outcome.new()
+	var next := arranged(hero.equippedSkills, id, slot)
+	if next.is_empty():
+		return Outcome.new()
+	hero.equippedSkills = next
+	var notice := "%s的第 %d 招已改为【%s】。" % [hero.name, slot + 1, _db.SKILLS[id].name]
+	return Outcome.new(true, notice, "click")
 
 
 func deepen(state: Dictionary, hero_id: String, skill_id: String, expected_level: int) -> Outcome:

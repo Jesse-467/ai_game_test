@@ -57,6 +57,15 @@ func available_targets(caster: Dictionary, skill: Dictionary) -> Array:
 	return field.available_targets(caster, skill)
 
 
+## 出招后 selected 仍供动作和特效读取，只有等待己方确认时才占用选人操作。
+func aiming() -> bool:
+	return phase == "player" and not selected.is_empty()
+
+
+func can_inspect() -> bool:
+	return phase != "result" and not aiming()
+
+
 ## 本轮次序在轮初锁定。回合中破阵只改变实时面板与下一轮排队，阵亡者从头像栏移除。
 func round_order() -> Array:
 	return _round_order.filter(func(u): return u.hp > 0)

@@ -24,6 +24,8 @@ signal record_requested
 var _host
 var _rules: Rules
 var _growth: Array
+var _gamepad := false
+var _destination := ""
 var _rewards: Array = []
 
 
@@ -44,6 +46,15 @@ func setup(host, battle_rules: Rules) -> void:
 	else:
 		%Caption.text = "惜败撤退"
 		_advice()
+	_destination = _confirm.text
+	set_gamepad(_gamepad)
+
+
+func set_gamepad(enabled: bool) -> void:
+	_gamepad = enabled
+	%ViewRecord.text = "战报   [Y]" if enabled else "战报   [L]"
+	if not _destination.is_empty():
+		_confirm.text = _destination + ("  [A]" if enabled else "")
 
 
 func _won() -> void:
@@ -138,7 +149,7 @@ func _collect_rewards() -> void:
 
 func _advice() -> void:
 	var tips := [
-		["精进", "打开武学行囊 [C]，提升外功重数、打通经脉或换上护甲。"],
+		["精进", "可在武学行囊里提升外功重数、打通经脉或换上护甲。"],
 		["布阵", "战前一键入阵可让体质高者领前，先破敌人的阵眼。"],
 		["应变", "稳如山岳者难以击退，可用穿透、破甲或毒术破局。"]
 	]
@@ -200,8 +211,11 @@ func note_retained(names: PackedStringArray) -> void:
 		_entries.next().line("战备", "、".join(names) + "仍可留待下次交锋。", Ink.JADE)
 
 
-func scroll_page(key: int) -> void:
-	_scroll.scroll_vertical += (1 if key == KEY_PAGEDOWN else -1) * maxi(1, int(_scroll.size.y) - 32)
+func on_key(key: Key) -> void:
+	if key in [KEY_ENTER, KEY_KP_ENTER]:
+		confirmed.emit()
+	else:
+		Paint.scroll(_scroll.get_v_scroll_bar(), key)
 
 
 func _draw() -> void:

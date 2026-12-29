@@ -1,13 +1,18 @@
 extends "res://story/acts/section.gd"
 ## 宵禁区与相国府共用巡哨。第一处遇袭要交锋，第二处失手只退回墙外，不能借失败越墙。
 const CLEAR := "FLAG_T5_CURFEW_CLEAR"
-const STUDENTS := ["FLAG_T5_STUDENT_ONE", "FLAG_T5_STUDENT_TWO", "FLAG_T5_STUDENT_THREE"]
+const STUDENTS := {
+	"t5_student_one": "FLAG_T5_STUDENT_ONE",
+	"t5_student_two": "FLAG_T5_STUDENT_TWO",
+	"t5_student_three": "FLAG_T5_STUDENT_THREE",
+}
 const RESCUE := "FLAG_T5_STUDENTS_SAFE"
 const MET := "FLAG_T5_GAOSHUN_MET"
 const OPEN := "FLAG_T5_EAVES_OPEN"
 const HEARD := "FLAG_T5_MEIWU_NEWS"
 const ESCAPED := "FLAG_T5_LEFT_MANSION"
 const DEPART := "FLAG_T5_ESCORT_CAO"
+const TOKEN := "ev_t4_traitor"
 
 
 func install() -> void:
@@ -40,29 +45,40 @@ func _history() -> void:
 
 
 func _rescue() -> void:
-	for i in STUDENTS.size():
-		point(["t5_student_one", "t5_student_two", "t5_student_three"][i], "", STUDENTS[i], _help.bind(i))
+	for id: String in STUDENTS:
+		point(id, "", STUDENTS[id], _help.bind(id))
 	point("t5_riders", RESCUE, CLEAR, "t5_patrol", 4.0)
+	var gate: Dictionary = flow.db.MAPS.luoyang.spawn
 	say("t5_patrol", "T5_S00", [
 		["t5_riders", "举起火把勒住马", "[EMOTE:!@adversary][SHAKE:M]宵禁令下，还有人敢在朱雀坊走动！"],
 		["protagonist", "横剑拦住骑兵", "[FX:slash_arc]一群手无寸铁的读书人，你们也要举刀？！"],
 	], fight("t5_curfew_patrol", CLEAR, _patrol_down, {
-		"retry": "t5_riders", "fallback": Vector2i(47, 60), "on_withdraw": sites.hold_patrol,
+		"retry": "t5_riders", "fallback": Vector2i(gate.x, gate.y) + Vector2i.UP * 2, "on_withdraw": sites.hold_patrol,
+		"hint": "赵云　先退回南门，等这拨巡骑过去再动身。",
 		"waiting": "萧七　先别作声，等这拨巡骑过去。"
 	}),
 		{"encounter": "t5_curfew_patrol"})
 
 
-func _help(i: int) -> void:
-	mark(STUDENTS[i])
-	if has(STUDENTS[0]) and has(STUDENTS[1]) and has(STUDENTS[2]):
+func _rescued() -> int:
+	var total := 0
+	for id in STUDENTS:
+		total += int(has(STUDENTS[id]))
+	return total
+
+
+func _help(id: String) -> void:
+	mark(STUDENTS[id])
+	if _rescued() == STUDENTS.size():
 		mark(RESCUE)
 	flow.save()
-	flow.bubble([
-		"太学生　同窗们都在……多谢少侠！" if has(RESCUE) else "太学生　还有同窗躲在隔壁，求少侠别落下人！",
-		"苏清漪　这处擦伤已经包好了，扶着墙慢慢走。",
-		"太学生　这些简牍是先生亲手校过的，我得带着。",
-	][i])
+	match id:
+		"t5_student_one":
+			flow.bubble("太学生　同窗们都在……多谢少侠！" if has(RESCUE) else "太学生　还有同窗躲在隔壁，求少侠别落下人！")
+		"t5_student_two":
+			flow.bubble("苏清漪　这处擦伤已经包好了，扶着墙慢慢走。")
+		"t5_student_three":
+			flow.bubble("太学生　这些简牍是先生亲手校过的，我得带着。")
 	if has(RESCUE):
 		flow.toast("三人都已救出。沿西街走，从西南营口出去。" if has(CLEAR) else "学子都齐了，长街上还有巡骑！")
 
@@ -94,9 +110,7 @@ func _mansion() -> void:
 	point("t5_kitchen", [OPEN, "!" + HEARD], "FLAG_T5_KITCHEN_SETTLED", meal.bind("t5_kitchen", _kitchen))
 	point("t5_window", OPEN, HEARD, "t5_talk")
 	point("t5_leave", HEARD, ESCAPED, "t5_flee")
-	ask("t5_mark", "T5_S02", [
-		["xiao_qi", "拂开墙上积尘", "这暗记缺了半边。我的旧令牌还在。"],
-	], [["将萧七的旧令牌贴上残纹", _token], ["先藏回墙下", ""]])
+	_wall_mark()
 	ask("t5_climb", "T5_S02", [
 		["mo_heng", "将飞爪交给萧七", "朝旧檐挂。轻些，院里还有狗。"],
 	], [["扣紧飞爪，沿墙潜入偏院", complete.bind(OPEN, "避开火光，靠近书房外窗。")], ["暂缓", ""]])
@@ -115,7 +129,30 @@ func _message() -> Dictionary:
 	return {"change": "别去旧茶坊了！" if has("CLUE_T5_LU") else ""}
 
 
+## 借已有凭据比对，不消耗信物。旧行程若未收录随身令牌，保留萧七直接取牌的入口。
+func _wall_mark() -> void:
+	ask("t5_mark", "T5_S02", [
+		["xiao_qi", "拂开墙上积尘", "这暗记缺了半边。我的旧令牌还在。"],
+	], [["取信物，比对墙上的残纹", _compare], ["先藏回墙下", ""]])
+	var scene := _scene("t5_compare", "T5_S02", [
+		["protagonist", "借月光细看墙痕", "边缘的凹槽只容得下一枚令符。哪件信物背面的纹路能合上？"],
+	], {})
+	pages.register_proof("t5_compare", scene, ["bronze_token", "ev_t4_trace", TOKEN, "ev_t4_seal"],
+		{TOKEN: _token}, "", "t5_mismatch")
+	ask("t5_mismatch", "T5_S02", [
+		["xiao_qi", "摇头示意", "纹路断在这儿了。想想咱们初见时，我从哪儿逃出来的。"],
+	], [["换一件比对", "t5_compare"], ["收好信物，先避一避", ""]])
+
+
+func _compare() -> void:
+	if Evidence.owns(state, TOKEN):
+		go("t5_compare")
+	else:
+		_token()
+
+
 func _token() -> void:
+	flow.sound("SFX_TOKEN_CLICK")
 	discover("CLUE_T5_WALL", "萧七　这道暗记与我的旧令牌合得上。叫墨衡备好飞爪。")
 
 
@@ -142,9 +179,10 @@ func recover() -> bool:
 
 func _outside() -> void:
 	flow.sound("dog_bark")
-	flow.relocate(Vector2i(60, 36))
+	flow.relocate(sites.cell_for("t5_token") + Vector2i(-3, 2))
+	sites.hold_patrol()
 	flow.save()
-	flow.bubble("萧七　狗叫起来了，退回墙外，等下一拨巡卒走过去。")
+	flow.bubble("萧七　飞爪还挂在原处。等巡卒走远，从旧檐口进去。")
 
 
 func spotted() -> bool:
@@ -189,8 +227,8 @@ func _escort() -> void:
 
 func guide() -> Array:
 	if not has(RESCUE):
-		var found := int(has(STUDENTS[0])) + int(has(STUDENTS[1])) + int(has(STUDENTS[2]))
-		return ["", "洛阳宵禁 · 在朱雀坊废宅寻找太学生 %d / 3" % found]
+		var watch := "巡骑已退" if has(CLEAR) else "洛阳宵禁"
+		return ["", "%s · 朱雀坊废宅救人 %d/%d" % [watch, _rescued(), STUDENTS.size()]]
 	if not has(CLEAR):
 		return ["t5_riders", "击退朱雀坊抢掠的巡骑"]
 	if not has(MET):
@@ -200,9 +238,11 @@ func guide() -> Array:
 	if not has(OPEN):
 		return ["t5_climb", "借飞爪进入相国府偏院"]
 	if not has(HEARD):
-		return ["", "避开巡逻与犬吠，潜至书房窗外"]
+		if has("FLAG_T5_KITCHEN_POISONED"):
+			return ["", "护卫已醉倒，潜至书房窗外听动静"]
+		return ["", "沿飞爪入院，避开巡卒潜至书房窗外"]
 	if not has(ESCAPED):
-		return ["t5_leave", "沿后墙飞爪撤出偏院"]
+		return ["t5_leave", "回到后墙内侧，收起飞爪撤出偏院"]
 	if not has(DEPART):
 		return ["t5_cao", "到城南破庙接应曹操"]
 	return []

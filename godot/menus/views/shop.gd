@@ -3,6 +3,8 @@ extends "res://menus/views/folio.gd"
 
 const Inventory = preload("res://menus/domain/inventory.gd")
 const Stock = preload("res://dining/stock.gd")
+const Review = preload("res://menus/views/review.gd")
+const GearReview = preload("res://menus/views/gear_review.gd")
 const GREETINGS := {
 	"inn_shop": "客官，旅途风紧，添件衣裳再动身。想悟剑，也可尝尝咱燕赵的烧刀子。",
 	"jisheng_shop": "一份止血散，够同行的人用一场。已有的就留在身边，用过了再来。",
@@ -15,27 +17,54 @@ const GREETINGS := {
 	"changan_shop": "过关中一路风尘，旧甲要补，随身药囊也该添一添。"
 }
 const APOTHECARIES := ["medic_shop", "jisheng_shop"]
+const SHELVES := {"all": "全店", "available": "可购", "gear": "装备", "remedy": "药物", "other": "杂货"}
+
+var _fitting := GearReview.new()
+var _bag_button: Button
+var _bag_label := ""
+var _has_equipment := false
 
 
 func build() -> void:
+	_fitting.setup(ui)
 	var shop: Dictionary = db.SHOPS[ui.shop_id]
 	frame(shop.title, "市", Regions.display_name(db.MAPS[state.currentMapId], state), true)
 	_vendor(shop)
-	var offers: Array = ui.market.stock(state, ui.shop_id)
-	var flat := offers.size() <= 3
+	var groups: Dictionary = ui.market.shelves(state, ui.shop_id)
+	_has_equipment = not groups.gear.is_empty()
+	var flat: bool = groups.all.size() <= 3
+	if not flat or ui.shop_filter != "all":
+		_filters(groups)
+	var offers: Array = groups[ui.shop_filter]
 	var shelf := grid(list, 1 if flat else 2)
-	for entry in offers:
-		var product: Dictionary = ui.market.product(entry)
-		if not product.is_empty():
-			_product(shelf, product)
-	if ui.shop_id in APOTHECARIES and offers.size() == 1:
+	for product in offers:
+		_product(shelf, product)
+	if offers.is_empty():
+		body_text(list, "这一栏眼下没有合适的货品。翻回「全店」可看标价、余量和已备物品。", 18, Ink.MUTED)
+	if ui.shop_id in APOTHECARIES and groups.all.size() == 1:
 		_receipt()
 	if ui.shop_id == "shadow_shop":
 		_carried()
 	if ui.shop_id == "chenliu_shop":
 		_wine()
-	foot("购入的物品归全队共用。点左侧整理行囊，按 Esc 回到店中。")
 	seal_page()
+
+
+func set_gamepad(enabled: bool) -> void:
+	super.set_gamepad(enabled)
+	_bag_button.text = _bag_label + ("　X" if enabled else "　C")
+	var hint := "按 X 整理行囊，按 B 回铺。" if enabled else "按 C 整理行囊，按 Esc 回到店中。"
+	var tip := "买前可让同伴试穿，旧物自动回囊。" if _has_equipment else "点选货品可先看花费，确认后才付款。"
+	foot(tip + hint)
+
+
+func _filters(groups: Dictionary) -> void:
+	var strip := row(tools)
+	for key in SHELVES:
+		if groups[key].is_empty() and key not in ["all", "available", ui.shop_filter]:
+			continue
+		var caption := "%s　%d" % [SHELVES[key], groups[key].size()]
+		button(strip, "stock_" + key, caption, ui.filter_shop.bind(key), key == ui.shop_filter)
 
 
 func _vendor(vendor: Dictionary) -> void:
@@ -57,18 +86,18 @@ func _vendor(vendor: Dictionary) -> void:
 	var seller := Ink.title(npc.get("name", "掌柜"), 29, Ink.GOLD, CENTER)
 	side.add_child(seller)
 	body_text(side, GREETINGS.get(ui.shop_id, "客官，请慢慢挑。"), 18)
-	var bag_label := "整理行囊"
+	_bag_label = "整理行囊"
 	var detail := "行囊中可穿戴　%d 件" % state.inventory.size()
 	if ui.shop_id in APOTHECARIES:
 		var ready: int = ui.market.preparations(state).size()
 		detail = "已备药品　%d 种" % ready
 		if ready > 0:
-			bag_label = "查看备药"
+			_bag_label = "查看备药"
 	elif ui.shop_id == "shadow_shop":
-		bag_label = "查看药囊"
+		_bag_label = "查看药囊"
 		detail = "席间择用，每次一份"
 	text_line(side, detail, 17, Ink.JADE, CENTER)
-	button(side, "shop_bag", bag_label + "　C", ui.view_bag)
+	_bag_button = button(side, "shop_bag", _bag_label, ui.view_bag)
 
 
 func _product(parent: Control, item: Dictionary) -> void:
@@ -82,13 +111,16 @@ func _product(parent: Control, item: Dictionary) -> void:
 	var area := actions(leaf)
 	var affordable: bool = state.silver >= item.price
 	text_line(area, "%d 文" % item.price, 19, Ink.GOLD if affordable or held else Ink.RED)
-	var action: Callable = ui.action(ui.market.purchase.bind(ui.shop_id, item.id))
+	var action: Callable = ui.review_action(_order.bind(ui.shop_id, item))
 	if item.has("dining"):
 		action = ui.order_action(item.dining)
+	if equipment and not held:
+		var trial: Callable = ui.review_action(_fitting.fitting.bind(item, -1, ui.shop_id))
+		button(area, "trial_" + item.id, "试穿", trial)
 	var caption := _purchase_label(item, held)
 	var buy := button(area, "buy_" + item.id, caption, Callable() if held else action, not held and affordable)
 	if equipment and not held:
-		buy.tooltip_text = _comparison(item)
+		buy.tooltip_text = "只收入行囊。若想买下后直接换装，先点试穿。"
 	elif item.has("preparation"):
 		buy.tooltip_text = "开战自动服用，布阵时撤回保留。"
 
@@ -135,12 +167,27 @@ func _purchase_label(item: Dictionary, held: bool) -> String:
 	return "购入行囊" if item.has("slot") else "购入并研读"
 
 
-func _comparison(item: Dictionary) -> String:
-	var lines := PackedStringArray(["穿戴后主要变化"])
-	for hero in state.party:
-		var preview: String = ui.compare.wear(hero, item.slot, item.id)
-		lines.append("【%s】%s" % [hero.name, "　".join(preview.split("\n").slice(0, 2))])
-	return "\n".join(lines)
+func _order(page: Review, vendor: String, item: Dictionary) -> void:
+	var extra := "" if item.get("amount", 1) == 1 else " ×%d" % item.amount
+	page.head(db.SHOPS[vendor].title, item.name + extra, host.icon_for(item.id))
+	page.expense(state.silver, item.price, "文")
+	page.line(_terms(item), Ink.JADE, 20)
+	page.line(ui.market.description(item))
+	var refusal: String = ui.market.limit(state, item)
+	if not refusal.is_empty():
+		page.line(refusal, Ink.RED)
+		page.commit("暂不可购", Callable())
+		return
+	if item.has("slot"):
+		page.line("买来先收入行囊。若想直接换装，返回后选「试穿」。", Ink.BLUE)
+	elif item.has("preparation"):
+		page.line("不同药物可以同场生效。燕赵演武也会用去战备，布阵时撤回可保留。", Ink.BLUE)
+	elif item.get("type") == "item":
+		var count := Stock.count(state, item.id)
+		page.line("随身数量　%d  →  %d" % [count, count + item.get("amount", 1)], Ink.BLUE)
+	elif item.has("expGain"):
+		page.line("全队修为　%d  →  %d" % [state.exp, state.exp + item.expGain], Ink.BLUE)
+	page.commit(_purchase_label(item, false), ui.market.purchase.bind(vendor, item.id))
 
 
 func _receipt() -> void:

@@ -8,7 +8,12 @@ const Trials = preload("res://story/content/trials.gd")
 const EvidenceTrial = preload("res://story/evidence_trial.gd")
 const MO := "mo_joined"
 const DEFEND := "granary_defence"
-const CORE_CLUES := ["CLUE_GZ_FIRE_POT", "CLUE_GZ_COOK", "CLUE_GZ_WAX_NOTE"]
+# 只列三处主证。董明靴底的蜡渣属于额外观察，不占搜查进度。
+const CORE_CLUES := {
+	"t1_fire_pot": ["CLUE_GZ_FIRE_POT", "焦罐机括", "仓前灰烬"],
+	"t1_cook": ["CLUE_GZ_COOK", "老孙证词", "西侧灶台"],
+	"t1_wax_note": ["CLUE_GZ_WAX_NOTE", "后栅密条", "仓后木栅"],
+}
 
 var _flow: Flow
 var _trial: EvidenceTrial
@@ -35,11 +40,11 @@ func interact(id: String) -> void:
 			_workshop()
 		"t1_fire_pot":
 			var detail := "这和墨兄方才演示的手艺正相反。" if _flow.has_flag("CLUE_MOHENG_CRAFT_KNOWN") else ""
-			_flow.talk(Lines.POT, _take.bind(0), {"craft": detail})
+			_flow.talk(Lines.POT, _take.bind(id), {"craft": detail})
 		"t1_cook":
-			_flow.talk(Lines.COOK, _take.bind(1))
+			_flow.talk(Lines.COOK, _take.bind(id))
 		"t1_wax_note":
-			_flow.talk(Lines.NOTE, _take.bind(2))
+			_flow.talk(Lines.NOTE, _take.bind(id))
 
 
 func _won_drill(encounter: Dictionary, growth: Array) -> void:
@@ -78,9 +83,13 @@ func _workshop() -> void:
 	elif _flow.has_flag("FLAG_T1_DONG_EXPOSED"):
 		_defend()
 	else:
-		var count := _count_clues()
-		var action := "证物齐备，当众指认真凶！" if count == CORE_CLUES.size() else "核对手中的证物（%d / 3）" % count
-		_flow.offer(Lines.ACCUSE, [_accuse, _observe], {"accusation": action})
+		var missing := outstanding(_flow.state.worldFlags)
+		var action := "证物齐备，当众指认真凶！" if missing.is_empty() else "核对手中的证物（%s）" % progress(missing)
+		var prompt: Dictionary = Lines.ACCUSE.duplicate()
+		if _flow.has_flag("CLUE_GZ_BOOT"):
+			prompt.choices = Lines.ACCUSE.choices.duplicate()
+			prompt.choices[1] = "【复核】回想董明靴沿的蜡渣"
+		_flow.offer(prompt, [_accuse, _observe], {"accusation": action})
 
 
 func _meet_lu() -> void:
@@ -109,28 +118,43 @@ func _open_inquiry() -> void:
 	_flow.toast("查验焦罐、盘问伙夫、绕到仓后。证物齐备后与董明对质。")
 
 
-func _take(index: int) -> void:
-	_flow.mark(CORE_CLUES[index])
+func _take(id: String) -> void:
+	var clue: Array = CORE_CLUES[id]
+	if _flow.has_flag(clue[0]):
+		return
+	_flow.mark(clue[0])
 	_flow.save()
-	var count := _count_clues()
-	_flow.toast("粮仓铁证 %d / 3　%s" % [count, "可当众指认董明。" if count == CORE_CLUES.size() else "已存入证物袋。"])
+	var missing := outstanding(_flow.state.worldFlags)
+	var next := "可与董明对质。" if missing.is_empty() else "已收入证物袋。"
+	_flow.toast("西仓 %s　%s · %s" % [progress(missing), clue[1], next])
 
 
-func _count_clues() -> int:
-	var count := 0
-	for clue in CORE_CLUES:
-		if _flow.has_flag(clue):
-			count += 1
-	return count
+static func outstanding(flags: Dictionary) -> PackedStringArray:
+	var missing := PackedStringArray()
+	for id in CORE_CLUES:
+		if not flags.get(CORE_CLUES[id][0], false):
+			missing.append(id)
+	return missing
+
+
+static func progress(missing: PackedStringArray) -> String:
+	return "%d/%d" % [CORE_CLUES.size() - missing.size(), CORE_CLUES.size()]
 
 
 func _observe() -> void:
+	if _flow.has_flag("CLUE_GZ_BOOT"):
+		_flow.bubble("林昭　左靴沿上那几粒黄蜡，已记在证物袋里。")
+		return
 	_flow.discover("CLUE_GZ_BOOT", "林昭　他左脚战靴边缘还沾着几粒没蹭干净的黄色中原蜜蜡渣！")
 
 
 func _accuse() -> void:
-	if _count_clues() < CORE_CLUES.size():
-		_flow.toast("三处铁证还未集齐。别忘了陶罐、伙夫和粮仓背后的木栅。")
+	var missing := outstanding(_flow.state.worldFlags)
+	if not missing.is_empty():
+		var places := PackedStringArray()
+		for id in missing:
+			places.append(CORE_CLUES[id][2])
+		_flow.toast("西仓 %s　还须察看%s。" % [progress(missing), "、".join(places)])
 		return
 	_trial.start()
 

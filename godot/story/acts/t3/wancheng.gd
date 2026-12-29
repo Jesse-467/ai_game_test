@@ -89,21 +89,26 @@ func _moat() -> void:
 	ask("t3_scale", "T3_S09", [
 		["sun_jian_t3", "左手攀云梯·右手举刀", "[SHAKE:M]江东孙文台在此！林兄弟、赵兄弟，随某撕开这帮贼子的阵脚！"],
 	], [
-		["与孙坚同阵攻城", _climb.bind(true)],
+		["与孙坚同阵攻城{reserve}", _climb.bind(true)],
 		["由孙坚策应，照原先的队形攻城", _climb.bind(false)],
 		["先退回壕边整备", _withdraw],
-	])
+	], {}, _seat_change)
 	say("t3_breach", "T3_S09", [
 		["t3_han_zhong", "城上鼓声如雷", "[SHAKE:H]守住女墙！放箭！"],
 		["zhao_yun", "银枪破空·挑开箭矢", "[FX:spear_thrust][FLASH:WHITE]林兄，随我上！"],
 	], fight("t3_boss_wancheng", WON, _conquer, {
-		"guests": _guests, "retry": "t3_han_zhong", "fallback": Vector2i(54, 42),
+		"guests": _guests, "retry": "t3_han_zhong", "fallback": sites.cell_for("t3_sun_jian") + Vector2i(-8, -6),
 		"hint": "墨衡　城防已乱，咱们先整队，再跟孙将军上城！",
 		"unresolved": {
 			"FLAG_T3_WANCHENG_OIL_OFF": "墨衡　城头滚油源源不断，去外濠查查来处。",
 			"FLAG_T3_WANCHENG_ARROWS_BURNED": "墨衡　箭雨太密！趁天黑到东墙外看看。"
 		}
 	}), {"encounter": "t3_boss_wancheng"})
+
+
+func _seat_change() -> Dictionary:
+	var reserve := flow.guest_reserve("sun_jian_t3")
+	return {"reserve": "（%s暂歇）" % reserve if not reserve.is_empty() else ""}
 
 
 func _token() -> void:
@@ -185,6 +190,9 @@ func guide() -> Array:
 			return ["t3_sun_jian", "南下宛城，往城外汉军营中探听军情"]
 		return ["t3_sun_jian", "南下宛城，往江东营中拜会孙坚"]
 	if not has(WON):
+		var prep := flow.recon_note("t3_boss_wancheng", "已破城防")
+		if not prep.is_empty():
+			return ["", "%s\n可再探外濠，或与孙坚攀城" % prep, "wancheng"]
 		return ["", "夜探宛城外濠，拂晓与孙坚攀城", "wancheng"]
 	if not has("CLUE_T3_BURNT"):
 		return ["t3_burnt_letter", "搜查城头妖师的衣襟"]

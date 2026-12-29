@@ -12,6 +12,8 @@ const CURED := "FLAG_T2_PLAGUE_CURED"
 const TRUTH := "FLAG_T2_QINGYI_TRUTH"
 const SWORD_MET := "FLAG_T2_QIYUE_MET"
 const LESSON := "FLAG_T2_SWORD_LESSON"
+const DECOY := "milky"
+const NOTE := "herb_note_"
 const SWORD_PRIZE := "t2_sword_prize"
 const SWORD_DISPEL := "t2_sword_prize_dispel"
 const LESSON_GIFT := "这枚我早年佩戴的明镜破法玉归你了，再传你两句破法真诀！"
@@ -65,7 +67,7 @@ func _physician() -> void:
 	elif _herbs_ready():
 		flow.bubble("华佗　诸位辛苦了！请将辨好的三味奇草投入大药锅。")
 	else:
-		flow.bubble("华佗　请随吴普进谷。紫背天葵、寒溪青黛、九节石菖蒲，缺一不可。")
+		flow.bubble("华佗　" + _needed_herbs())
 
 
 func _warehouse() -> void:
@@ -93,7 +95,7 @@ func _warehouse() -> void:
 		["t2_drug_master", "火把骤亮·踹门堵路", "[EMOTE:💢][SHAKE:H]好大的胆子敢闯暗司药库！一个别放跑，全埋后院！", "SFX_HEAVY_STOMP"],
 		["dian_wei", "双戟横拦", "[FX:slash_arc]好啊，正要找你算账！"],
 	], fight("t2_herb_hoarder", WON, _after_guards, {
-		"retry": "t2_drug_master", "fallback": Vector2i(68, 53),
+		"retry": "t2_drug_master", "fallback": sites.cell_for("t2_herb_soup") + Vector2i(1, -1),
 		"on_win": _stash, "hint": "苏清漪　先借后廊掩护，稳住阵脚。"
 	}), {"encounter": "t2_herb_hoarder"})
 	ask("t2_load_cart", "T2_S14", [
@@ -119,6 +121,10 @@ func _after_guards() -> void:
 	flow.save()
 	if has("CLUE_T2_HOARD") and has("CLUE_T2_LEDGER"):
 		flow.bubble("赵云　药材都在南库，快去装车！")
+	elif has("CLUE_T2_HOARD"):
+		flow.bubble("墨衡　药材找到了，账房里的底册还得查清。")
+	elif has("CLUE_T2_LEDGER"):
+		flow.bubble("苏清漪　密账在手，快到南库核一核药材。")
 	else:
 		flow.bubble("苏清漪　监工已伏，库房和账房还得亲自查清。")
 
@@ -144,10 +150,14 @@ func _valley() -> void:
 	for i in GRASSES.size():
 		var row: Array = GRASSES[i]
 		var key: String = "t2_herb_" + row[0]
+		var leaf: String = "t2_fieldbook_" + row[0]
 		point(key, HERBS, row[1], key)
 		ask(key, "T2_S15", [["protagonist", row[2], row[3]]], [
-			["采摘", _identify.bind(i, true)], ["弃置不采", _identify.bind(i, false)]
+			["采摘", _identify.bind(i, true)], ["弃置不采", _identify.bind(i, false)],
+			["翻开采药札，比对药方与形貌", leaf],
+			["只记下形貌，先去别处看看", _record_plant.bind(i)],
 		])
+		say(leaf, "T2_S15", [["narrator", "采药札", "{notes}"]], key, {}, _notes.bind(i))
 	point("t2_cauldron", HERBS, CURED, _cook)
 	point("t2_moss_box", "", "CLUE_T2_MORTAR", _open_box)
 	ask("t2_cauldron", "T2_S15", [
@@ -161,9 +171,39 @@ func _valley() -> void:
 	], _cure)
 
 
+## 临时草札仅保留亲见记录。原方可回看，未辨明的草丛只载形貌，无真名或地点预告。
+func _notes(index: int) -> Dictionary:
+	var formula := PackedStringArray()
+	var observed := PackedStringArray()
+	for plant in GRASSES:
+		if plant[0] != DECOY:
+			formula.append(plant[4])
+		if has(plant[1]):
+			var disposition := "已弃" if plant[0] == DECOY else "入篓"
+			observed.append("%s　%s · %s" % [plant[2], plant[4], disposition])
+		elif number(NOTE + plant[0]) > 0 and plant[0] != GRASSES[index][0]:
+			observed.append("%s　%s" % [plant[2], plant[3]])
+	var page := PackedStringArray(["华佗嘱采　" + "、".join(formula), "眼前所见　" + GRASSES[index][3]])
+	page.append_array(observed)
+	return {"notes": "\n".join(page)}
+
+
+func _record_plant(index: int) -> void:
+	var plant: Array = GRASSES[index]
+	if not has(plant[1]):
+		remember(NOTE + plant[0], 1)
+	flow.save()
+	flow.toast("已将%s的形貌记在采药札上，可在别处比对。" % plant[2])
+
+
 func _identify(index: int, take: bool) -> void:
 	var plant: Array = GRASSES[index]
-	if index == 2:
+	var note: String = NOTE + plant[0]
+	if take == (plant[0] != DECOY):
+		state.get("storyData", {}).erase(note)
+	else:
+		remember(note, 1)
+	if plant[0] == DECOY:
 		if take:
 			flow.save()
 			flow.bubble("吴普　且慢！此草茎节不清，白汁腥臭，哪里是菖蒲？再仔细辨认。")
@@ -174,17 +214,33 @@ func _identify(index: int, take: bool) -> void:
 	else:
 		flow.save()
 		flow.bubble("吴普　且记下此处，拿不准时再来瞧瞧。")
+	if _herbs_ready():
+		flow.toast("四处草丛已辨清，三味药齐了。回长社疫棚煎药。")
 
 
 func _herbs_ready() -> bool:
-	return has("CLUE_T2_VIOLET") and has("CLUE_T2_BLUE") and has("CLUE_T2_SWEET") and has("CLUE_T2_MILKY")
+	for plant in GRASSES:
+		if not has(plant[1]):
+			return false
+	return true
+
+
+## 只复述华佗已经开过的药名。植物的所在、长相与真伪仍须入谷亲自分辨。
+func _needed_herbs() -> String:
+	var missing := PackedStringArray()
+	for plant in GRASSES:
+		if plant[0] != DECOY and not has(plant[1]):
+			missing.append(plant[4])
+	if missing.is_empty():
+		return "药篓虽已满，谷里仍有一处草丛没辨清。须防形似之物混入。"
+	return "还缺%s。须进谷细辨。" % "、".join(missing)
 
 
 func _cook() -> void:
 	if _herbs_ready():
 		go("t2_cauldron")
 	else:
-		flow.bubble("吴普　谷里四处草丛都要辨清，切莫把形似的毒草混进来。")
+		flow.bubble("吴普　" + _needed_herbs())
 
 
 func _open_box() -> void:
@@ -203,21 +259,36 @@ func _cure() -> void:
 
 
 func _stela() -> void:
-	point("t2_qi_yue", "", LESSON, complete.bind(SWORD_MET, "", "t2_sword_teacher"), 4.0)
+	point("t2_qi_yue", "", LESSON, _challenge, 4.0)
 	sites.notice("t2_qi_yue", "", "sword_distant", 13.0)
+	var duel := fight("t2_side_broken_sword", LESSON, SWORD_PRIZE,
+		{"retry": "t2_qi_yue", "victory_lines": {"brokeQiYueMirror": SWORD_DISPEL}})
+	ask("t2_sword_again", "T2_SIDE_01", [
+		["protagonist", "望向碑亭", "重剑在手，前辈还在等我破招。"],
+	], [["提剑再试", duel], ["重听前辈指点", "t2_sword_teacher"], ["暂退整备", _step_back]])
 	say("t2_sword_teacher", "T2_SIDE_01", [
 		["t2_iron_sword", "缓缓转身·空荡右袖随风飘动", "[EMOTE:!][SHAKE:L]{valley}……咦，你腰间剑气里竟带着几分颍川书院《散灵破势》的影子？", "SFX_SWORD_DRAW"],
 		["protagonist", "抱拳肃然", "晚辈林昭，偶然闯入惊扰前辈清修。方才听闻水帘外有剑鸣如钟，特来拜见。"],
 		["t2_iron_sword", "左手重剑重重一顿", "[SHAKE:M][FLASH:WHITE]光学会两招破势皮毛就敢闯乱世？昔年我在西域护商，便是靠一身铁钟反震与重剑硬吃三百马贼！"],
 		["t2_iron_sword", "青金光起·重剑横劈", "[SHAKE:H][FX:slash_arc]今日两具木傀助阵——你若破不开我这层金钟反震，趁早回山躲清净去！"],
-	], fight("t2_side_broken_sword", LESSON, SWORD_PRIZE,
-		{"retry": "t2_qi_yue", "victory_lines": {"brokeQiYueMirror": SWORD_DISPEL}}),
-		{"encounter": "t2_side_broken_sword", "prelude_ms": 470}, _valley_news)
+	], duel, {"encounter": "t2_side_broken_sword", "prelude_ms": 470}, _valley_news)
 	for id: String in [SWORD_PRIZE, SWORD_DISPEL]:
 		var words := LESSON_PRAISE + LESSON_GIFT if id == SWORD_DISPEL else LESSON_GIFT
 		say(id, "T2_SIDE_01", [
 			["t2_iron_sword", "抚剑长叹大笑", words],
 		], _refine, {"part": "T2_SWORD_PRIZE"})
+
+
+func _challenge() -> void:
+	if has(SWORD_MET):
+		go("t2_sword_again")
+	else:
+		complete(SWORD_MET, "", "t2_sword_teacher")
+
+
+func _step_back() -> void:
+	sites.hold("t2_qi_yue")
+	flow.save()
 
 
 func _valley_news() -> Dictionary:
@@ -327,9 +398,13 @@ func guide() -> Array:
 	if not has(HERBS):
 		return ["t2_hua_tuo", "推车回长社疫棚，将药材交给华佗"]
 	if not _herbs_ready():
-		var n := int(has("CLUE_T2_VIOLET")) + int(has("CLUE_T2_BLUE")) + int(has("CLUE_T2_SWEET"))
-		var examined := n + int(has("CLUE_T2_MILKY"))
-		return ["", "百草谷 · 已辨 %d / 4 处草丛，已采 %d / 3 味奇草" % [examined, n], VALLEY]
+		var examined := 0
+		var gathered := 0
+		for plant in GRASSES:
+			if has(plant[1]):
+				examined += 1
+				gathered += int(plant[0] != DECOY)
+		return ["", "百草谷 · 已辨 %d/4　已采 %d/3\n察看草丛时可翻阅采药札" % [examined, gathered], VALLEY]
 	if not has(CURED):
 		return ["t2_cauldron", "回长社疫棚，亲手煎药"]
 	if not has("FLAG_T2_QINGYI_FAINT"):

@@ -8,8 +8,8 @@ enum Finding { CLEAR, DOUBTFUL, REVEALED }
 static func party(state: Dictionary, db: Dictionary, project: Callable) -> Dictionary:
 	var rules: Dictionary = db.DINING.checks
 	var crew: Array[Dictionary] = []
-	var result := {"power": 0, "poison": 0, "medical": 0, "tool": "", "bonus": 0,
-			"expert": "", "crew": crew}
+	var result := {"power": 0, "poison": 0, "medical": 0, "medical_points": 0,
+			"tool": "", "bonus": 0, "expert": "", "expert_name": "", "doctor": "", "crew": crew}
 	for hero in state.party:
 		var training: Dictionary = hero.duplicate()
 		training.erase("bond")
@@ -19,8 +19,12 @@ static func party(state: Dictionary, db: Dictionary, project: Callable) -> Dicti
 		crew.append({"id": hero.id, "name": hero.name, "poison": poison, "insight": insight})
 		if result.expert == "" or poison > result.poison:
 			result.expert = hero.id
+			result.expert_name = hero.name
 			result.poison = poison
-		result.medical = maxi(result.medical, sheet.arts.get("medical", 0))
+		var medical: int = sheet.arts.get("medical", 0)
+		if medical > result.medical:
+			result.medical = medical
+			result.doctor = hero.name
 		if rules.innateTools.has(hero.id):
 			var innate: Dictionary = rules.innateTools[hero.id]
 			_tool(result, innate.name, innate.bonus)
@@ -28,7 +32,8 @@ static func party(state: Dictionary, db: Dictionary, project: Callable) -> Dicti
 			if id != null and db.EQUIPMENT.has(id):
 				var gear: Dictionary = db.EQUIPMENT[id]
 				_tool(result, gear.name, gear.stats.get("detectBonus", 0))
-	result.power = result.poison + _points(result.medical, rules.medicalPct) + result.bonus
+	result.medical_points = _points(result.medical, rules.medicalPct)
+	result.power = result.poison + result.medical_points + result.bonus
 	return result
 
 
