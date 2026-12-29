@@ -1,6 +1,5 @@
 extends RefCounted
-## The frontmost panel gets first refusal. Keyboard and toolbar commands
-## converge here so no shortcut can bypass a pending choice or battle.
+## 设备提示与按键分发共用最前层的判定，确认或结算期间不会把快捷键送到背后。
 const MENUS := {KEY_C: "cultivation", KEY_M: "map", KEY_J: "chronicle", KEY_B: "casebook"}
 const HOTKEYS := {
 	KEY_ESCAPE: "options", KEY_F5: "save", KEY_TAB: "local_map", KEY_T: "quest",
@@ -8,73 +7,53 @@ const HOTKEYS := {
 }
 
 var _game
+var _views: Array
 
 
 func _init(campaign) -> void:
 	_game = campaign
+	_views = [campaign.reader, campaign.battle, campaign.dining, campaign.dialogue,
+		campaign.chapter, campaign.options, campaign.chart, campaign.menus]
+
+
+func _front():
+	if _game.director.busy:
+		return _game.director
+	for view in _views:
+		if view.visible:
+			return view
+	return _game.world
 
 
 func context() -> String:
-	if _game.director.busy:
+	var view = _front()
+	if view == _game.director:
 		return "staging"
-	if _game.reader.visible:
+	if view == _game.world:
+		return "walk"
+	if view == _game.reader:
 		return "reader"
-	if _game.battle.visible:
-		return _game.battle.control_context()
-	if _game.dining.visible:
-		return _game.dining.control_context()
-	if _game.dialogue.visible:
-		return _game.dialogue.control_context()
-	if _game.chapter.visible:
-		return _game.chapter.control_context()
-	if _game.options.visible:
+	if view == _game.options:
 		return "options"
-	if _game.chart.visible:
+	if view == _game.chart:
 		return "atlas"
-	if _game.menus.visible:
-		var menus = _game.menus
-		if menus.blocks_shortcuts():
-			return "review"
-		if menus.riding:
-			return "riding"
-		match menus.kind:
-			"cultivation": return "roster"
-			"shop": return "shop"
-		return "pages"
-	return "walk"
+	return view.control_context()
 
 
 func route(event: InputEventKey) -> void:
-	if _game.reader.visible:
-		_game.reader.on_key(event)
-	elif _game.battle.visible:
-		_game.battle.on_key(event)
-	elif _game.dining.visible:
-		_game.dining.on_key(event)
-	elif _game.dialogue.visible:
-		if event.keycode == KEY_Y:
-			_game.command("history")
-		else:
-			_game.dialogue.on_key(event)
-	elif _game.chapter.visible:
-		_game.chapter.on_key(event)
-	elif _game.options.visible:
-		if event.keycode == KEY_ESCAPE:
-			_game.options.hide()
-		else:
-			_game.options.on_key(event)
-	elif _game.chart.visible:
-		if event.keycode in [KEY_ESCAPE, KEY_TAB]:
-			_game.chart.hide()
-		else:
-			_game.chart.on_key(event)
-	elif MENUS.has(event.keycode) and _shortcut_enabled(event.keycode):
+	var view = _front()
+	if view == _game.director:
+		return
+	if view == _game.dialogue and event.keycode == KEY_Y:
+		_game.command("history")
+	elif view == _game.chart and event.keycode in [KEY_ESCAPE, KEY_TAB]:
+		_game.chart.hide()
+	elif view == _game.menus and event.keycode == KEY_ESCAPE:
+		_game.menus.dismiss()
+	elif view in [_game.world, _game.menus] and MENUS.has(event.keycode) and _shortcut_enabled(event.keycode):
 		_menu(MENUS[event.keycode])
-	elif _game.menus.visible:
-		if event.keycode == KEY_ESCAPE:
-			_game.menus.dismiss()
-		else:
-			_game.menus.on_key(event)
+	elif view != _game.world:
+		view.on_key(event)
 	elif event.keycode in [KEY_E, KEY_SPACE]:
 		_game.world.interact_nearby()
 	elif event.keycode == KEY_Q:
@@ -93,8 +72,12 @@ func _shortcut_enabled(key: int) -> bool:
 
 func _menu(section: String) -> void:
 	var menus = _game.menus
-	if menus.kind == "chronicle" and section == "casebook" and menus.chronicle_tab == "casebook":
-		menus.dismiss()
+	if menus.kind == "chronicle" and section in ["casebook", "chronicle"]:
+		var evidence: bool = menus.chronicle_tab == "casebook"
+		if evidence == (section == "casebook"):
+			menus.dismiss()
+		else:
+			menus.switch_tab("casebook" if section == "casebook" else menus.last_journal_tab)
 	elif menus.kind == section:
 		menus.dismiss()
 	else:

@@ -31,6 +31,7 @@ var shop_id := ""
 var hero_id := "protagonist"
 var training_tab := "skills"
 var chronicle_tab := "timeline"
+var last_journal_tab := "timeline"
 var evidence_id := ""
 var evidence_filter := "all"
 var pinned_evidence := ""
@@ -79,6 +80,17 @@ func blocks_shortcuts() -> bool:
 	return _review != null
 
 
+func control_context() -> String:
+	if blocks_shortcuts():
+		return "review"
+	if riding:
+		return "riding"
+	match kind:
+		"cultivation": return "roster"
+		"shop": return "shop"
+	return "pages"
+
+
 ## 设备切换只更新文案。原选择、试穿人、弹窗上下文和卷动位置都保留。
 func set_gamepad(enabled: bool) -> void:
 	if _page and _page.has_method("set_gamepad"):
@@ -115,6 +127,8 @@ func open(section: String, vendor: String = "") -> void:
 	if section == "casebook":
 		section = "chronicle"
 		chronicle_tab = "casebook"
+	elif section == "chronicle":
+		chronicle_tab = last_journal_tab
 	elif section == "lineup":
 		section = "cultivation"
 		training_tab = "lineup"
@@ -404,6 +418,8 @@ func switch_tab(id: String) -> void:
 		training_tab = id
 	elif kind == "chronicle" and Chronicle.TABS.has(id):
 		chronicle_tab = id
+		if id != "casebook":
+			last_journal_tab = id
 	else:
 		return
 	host.sound("click")
