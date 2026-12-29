@@ -1,6 +1,10 @@
 # 05 · Godot 工程与维护指南
 
-> **当前工程（2026-12-20）：已切换至路线 A（HD-2D 3D 场景 + 2D 纸片人 + 静态 `.tscn` 容器 UI）。** 详细视觉与 UI 规范见[09_HD2D视觉架构与UI重构技术规范](09_HD2D视觉架构与UI重构技术规范.md)，本次构建记录见[04_制作人迭代日志](04_制作人迭代日志.md)。
+> **当前工程延续路线 A（HD-2D 3D 场景 + 2D 纸片人 + 静态 `.tscn` 容器 UI）。** 视觉与 UI 规范见[技术规范](09_HD2D视觉架构与UI重构技术规范.md)，本轮工作见[八幕操作与体验迭代](engineering/八幕操作与体验迭代.md)和[制作人迭代日志](04_制作人迭代日志.md)。
+
+键鼠与手柄共用[操作分发](../godot/app/input_router.gd)。[手柄](../godot/app/controls/handset.gd)按前景画面和物理输入读取[按键表](../godot/app/controls/bindings.gd)，只把操作交给现有页面。F1 和 View 的[按键一览](../godot/ui/scenes/ControlSheet.tscn)也从此表生成。手柄行走只把方向、力度交给 Traveler，不能下发目的地。
+
+[行旅偏好](../godot/app/preferences.gd)保存在 `user://preferences.cfg`，不写到行程里。[灯下回想](../godot/ui/travel_reader.gd)使用[当前会话的记录](../godot/app/travel_log.gd)，只接已经揭示的原话、已确认的选项和正式提示。合卷不触发回应。录图模式在创建音频服务、读取玩家偏好和行程前分流。卷首可在 `-- --artwork` 后附 `--plate=行旅设置`、`--plate=按键一览` 或 `--plate=行旅指南` 取正式页面附图。
 
 12 月 17 日版覆盖《剑鸣燕赵》《黄巾初起》和燕赵演武场。后续六幕现依制作人新指令接入原生工程。以[交付清单](07_T0_T1完整版产品交付清单_PRD.md)及其引用的最新分册为准。制作人负责剧情、战斗与数值设计，工程按表实现。若新旧表冲突，先在相应模块记录具体差异，已核定的取值在[填表说明](08_战斗策划填表说明.md)维护。新增章节按 [逐场剧本](story/) 与 [数值分册](balance/) 并行维护。开发范围、资源和未验证项见[八幕工程台账](engineering/八幕工程台账.md)。
 
@@ -14,7 +18,7 @@
 
 | 目的 | 入口与操作 |
 | --- | --- |
-| 玩 Windows 版 | 打开 [12 月 21 日修订版](../release/Windows-20261221/汉末游侠传.exe)。游戏数据已嵌入，发行时保留同级 `licenses` 目录。此次仅单独导出，未验证。[12 月 20 日原程序](../release/Windows/汉末游侠传.exe)及压缩包未覆盖。 |
+| 玩 Windows 版 | 打开 [12 月 29 日体验版](../release/Windows-20261229/汉末游侠传.exe)，或解压[随附许可的压缩包](../release/汉末游侠传-Windows-x64-20261229.zip)。保留同级 `licenses` 目录。[12 月 21 日版](../release/Windows-20261221/汉末游侠传.exe)单独留存。 |
 | 进入编辑器 | 本机标准版引擎在 `D:\GoDot\godot.exe`。在项目管理器导入 [godot/project.godot](../godot/project.godot)，等首次资源导入完成后打开 [main.tscn](../godot/main.tscn)。工作区根目录保留早期 HTML。 |
 | 从头游玩或续读 | 编辑器按 F5 从主场景运行，选「踏入江湖」或有存档时选「再续前缘」。正常游戏内的 F5 是手动存档。 |
 | 看地图与走动 | 打开 [Zhuojun.tscn](../godot/world/regions/Zhuojun.tscn)、[Changshan.tscn](../godot/world/regions/Changshan.tscn) 或 [Guangzong.tscn](../godot/world/regions/Guangzong.tscn)。F6 进入 HD-2D [自由漫游](../godot/world/free_roam.gd)，正北朝向 WASD / 方向键直接对应画面上下左右，滚轮缩放，鼠标拖动平移观察，重新行走即恢复跟随。此入口展示 3D 场景与活动人群，不启动任务或读写剧情存档。 |

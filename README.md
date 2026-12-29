@@ -9,7 +9,7 @@
 
 | 用途 | 操作 |
 | --- | --- |
-| 玩 Windows 版 | 打开[12 月 21 日修订版](release/Windows-20261221/汉末游侠传.exe)，保留同级 `licenses` 目录。此版仅导出，未作验证。[12 月 20 日归档](release/汉末游侠传-Windows-x64.zip)不含此次修订。键位、战斗和存档见[玩家操作手册](docs/玩家操作手册.md)。 |
+| 玩 Windows 版 | 本机打开[12 月 29 日体验版](release/Windows-20261229/汉末游侠传.exe)或解压[完整游戏包](release/汉末游侠传-Windows-x64-20261229.zip)，保留同级 `licenses` 目录。发行包不进 Git。按 F1 或手柄 View 查当前操作，更多见[玩家操作手册](docs/玩家操作手册.md)。 |
 | 从工程进入剧情 | 用 Godot 4.8 标准版导入 [godot/project.godot](godot/project.godot)。编辑器内按 **F5** 运行[主场景](godot/main.tscn)，在卷首选择「踏入江湖」或「再续前缘」。游戏内自由行走时 **F5** 用于保存。 |
 | 单独查看地区 | 打开[地区场景](godot/world/regions/)，在根节点选择时节与观察地标，按 **F6** 漫游。此模式不触发剧情，也不读写行程。 |
 
