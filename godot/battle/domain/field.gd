@@ -357,8 +357,10 @@ func auto_align() -> bool:
 	var used := {}
 	for i in range(ranked.size()):
 		var point := coord(slots[i]) if i < slots.size() else _extra_slot(used, form.id)
-		_move(ranked[i], point)
-		_events.remember(ranked[i])
+		# 未移动者保留原队伍站位。重复入阵不能把临时补位写回名册或截断重做。
+		if coord(ranked[i]) != point:
+			_move(ranked[i], point)
+			_events.remember(ranked[i])
 		used[point] = true
 	refresh_formations()
 	_events.message("sound", "arrayActivate")

@@ -30,6 +30,12 @@ func figure(id: String, sprite: Sprite3D) -> void:
 	figures[id] = minf(figures.get(id, INF), sprite_depth(sprite))
 
 
+func occlude(sprite: Sprite3D) -> void:
+	# 主角、同行者、家禽与巡哨没有可点的地点编号，但不透明像素仍挡住身后实物。
+	if sprite.modulate.a >= 0.5:
+		limit = minf(limit, sprite_depth(sprite))
+
+
 ## 演员是沿 XY 平面直立的 Sprite3D。读本帧材质裁切、脚底偏移和朝向，
 ## 让斗笠、衣摆等超出中央躯干的部分可点击，透明边缘仍能点到背后的人。
 func sprite_depth(sprite: Sprite3D) -> float:

@@ -111,6 +111,14 @@ func can_recall() -> bool:
 	return _ready_for_input() and _complete
 
 
+func control_context() -> String:
+	if not _complete:
+		return "revealing"
+	if _showing_clues:
+		return "proof"
+	return "dialogue" if _buttons.is_empty() else "reply"
+
+
 func _ready_for_input() -> bool:
 	return is_visible_in_tree() and can_process() and not _busy()
 

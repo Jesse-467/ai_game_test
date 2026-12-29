@@ -391,10 +391,12 @@ func _update_search_fence() -> void:
 
 
 func sample_figures(ray: PointerRay) -> void:
-	ray.limit = ray.sprite_depth(_hero_sprite)
+	ray.occlude(_hero_sprite)
 	for i in _pool_used:
 		var slot := _pool[i]
-		if not slot.site.is_empty():
+		if slot.site.is_empty():
+			ray.occlude(slot.sprite)
+		else:
 			ray.figure(slot.site, slot.sprite)
 
 

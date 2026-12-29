@@ -36,6 +36,12 @@ static func roles(actors: Array[Dictionary], moves: Dictionary) -> PackedStringA
 			var skill: Dictionary = moves[id]
 			if ROLES.has(skill.scaling.mode):
 				roles_in_use[ROLES[skill.scaling.mode]] = true
+			# 反震可附在机关盾上，心法反震与命中补盾也能提供实体盾量。
+			var mirror: Dictionary = skill.get("reflect", {})
+			if not mirror.is_empty():
+				roles_in_use["反震"] = true
+			if mirror.get("flatShield", 0) > 0 or mirror.get("conShield", 0) > 0 or skill.get("onHitShield", 0) > 0:
+				roles_in_use["护盾"] = true
 			if skill.get("cleanse", false):
 				roles_in_use["净化"] = true
 			if skill.get("applyStatus", {}).get("type") == "stun":

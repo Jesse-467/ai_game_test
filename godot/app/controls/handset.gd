@@ -138,8 +138,8 @@ func refresh_axes() -> void:
 	# 键位表或失焦时的松键由系统接收，恢复后以实物状态重新设闩。
 	if device == -1:
 		return
-	_left = _trigger(JOY_AXIS_TRIGGER_LEFT) > RELEASE
-	_right = _trigger(JOY_AXIS_TRIGGER_RIGHT) > RELEASE
+	_left = _trigger(JOY_AXIS_TRIGGER_LEFT) >= PRESS
+	_right = _trigger(JOY_AXIS_TRIGGER_RIGHT) >= PRESS
 	_wait_center = _direction().length() > DEAD_ZONE
 	_axis = KEY_NONE
 

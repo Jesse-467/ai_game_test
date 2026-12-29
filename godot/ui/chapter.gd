@@ -296,6 +296,14 @@ func _hint() -> void:
 	hint.text = line
 
 
+func control_context() -> String:
+	if _question.visible:
+		return "chapter_confirm"
+	if _modal == Mode.EPILOGUE:
+		return "company" if _reader.company_open() else "ending"
+	return "ride_scroll" if _modal == Mode.RIDE else "chapter"
+
+
 func on_key(event: InputEventKey) -> void:
 	if not is_visible_in_tree() or not event.pressed or event.echo:
 		return

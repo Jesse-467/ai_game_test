@@ -78,16 +78,31 @@ static func rows(context: String) -> Array:
 		"options": return OPTION_ROWS + [SAVE, RECALL, [JOY_BUTTON_LEFT_STICK, KEY_H, "行旅指南"]]
 		"reader": return [CLOSE, PREV, NEXT, UP, DOWN, [JOY_BUTTON_X, KEY_HOME, "卷首"], [JOY_BUTTON_Y, KEY_END, "卷末"]]
 		"atlas": return [CLOSE, [JOY_BUTTON_LEFT_SHOULDER, KEY_LEFT, "上一处"], [JOY_BUTTON_RIGHT_SHOULDER, KEY_RIGHT, "下一处"], UP, DOWN]
-		"dialogue": return [
-			[JOY_BUTTON_A, KEY_ENTER, "展开、继续或确认"], [JOY_BUTTON_B, KEY_ESCAPE, "撤销选中"],
-			[JOY_BUTTON_X, KEY_F, "举证时留作比照"], RECALL, PREV, NEXT, UP, DOWN
+		"revealing": return [[JOY_BUTTON_A, KEY_ENTER, "展开本句"]]
+		"dialogue": return [[JOY_BUTTON_A, KEY_ENTER, "继续"], RECALL]
+		"reply", "proof":
+			var choice: Array = [
+				OK, [JOY_BUTTON_B, KEY_ESCAPE, "撤销选中"], RECALL, PREV, NEXT,
+				[LT, KEY_PAGEUP, "第一项"], [RT, KEY_PAGEDOWN, "最后一项"]
+			]
+			if context == "proof":
+				choice.append([JOY_BUTTON_X, KEY_F, "留作比照"])
+			return choice
+		"ride_scroll": return [[JOY_BUTTON_A, KEY_ENTER, "展开或继续"], UP, DOWN]
+		"company": return [CLOSE, UP, DOWN]
+		"ending": return [OK, PREV, NEXT, UP, DOWN]
+		"chapter": return [
+			[JOY_BUTTON_A, KEY_ENTER, "展卷或确认"], [JOY_BUTTON_B, KEY_ESCAPE, "启程前暂留"],
+			PREV, NEXT, UP, DOWN, [JOY_BUTTON_START, KEY_F5, "启程前存档"]
 		]
-		"chapter": return [[JOY_BUTTON_A, KEY_ENTER, "展卷或确认"], [JOY_BUTTON_B, KEY_ESCAPE, "启程前暂留"], PREV, NEXT, [JOY_BUTTON_START, KEY_F5, "启程前存档"]]
 		"title": return [OK, [JOY_BUTTON_B, KEY_ESCAPE, "取消选中"], PREV, NEXT]
 		"roster": return STANDARD + [UP, DOWN, [JOY_BUTTON_X, KEY_Q, "上一位同伴"], [JOY_BUTTON_Y, KEY_E, "下一位同伴"]]
 		"shop": return STANDARD + [UP, DOWN, [JOY_BUTTON_X, KEY_C, "整理行囊"]]
 		"pages", "review": return STANDARD + [UP, DOWN]
-		"dining": return STANDARD + [UP, DOWN, [JOY_BUTTON_X, KEY_F, "可叙话时搁盏"]]
+		"dining": return STANDARD
+		"banquet": return STANDARD + [[JOY_BUTTON_X, KEY_F, "搁盏叙话"]]
+		"satchel": return [OK, BACK, PREV, NEXT, [LT, KEY_PAGEUP, "上一组"], [RT, KEY_PAGEDOWN, "下一组"]]
+		"meal_confirm": return [OK, [JOY_BUTTON_B, KEY_ESCAPE, "撤销决定"]]
 		"riding": return [[JOY_BUTTON_B, KEY_ESCAPE, "中止行脚"]]
 		"prep": return PREPARING
 		"turn", "target": return SKILLS + IN_TURN

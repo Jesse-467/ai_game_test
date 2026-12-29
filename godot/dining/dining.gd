@@ -69,6 +69,14 @@ func _input(event: InputEvent) -> void:
 			back()
 
 
+func control_context() -> String:
+	if confirming:
+		return "meal_confirm"
+	if _satchel:
+		return "satchel"
+	return "banquet" if meal and meal.dish.get("talkOnly", false) else "dining"
+
+
 func on_key(event: InputEventKey) -> void:
 	if not is_visible_in_tree() or not event.pressed or event.echo:
 		return

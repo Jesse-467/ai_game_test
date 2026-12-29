@@ -120,7 +120,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(174, 48)
 focus_mode = 0
 mouse_default_cursor_shape = 2
-text = "重做布阵　X"
+text = "重做布阵"
 
 [node name="Retreat" type="Button" parent="Center/Panel/Margin/Paper/Footer"]
 unique_name_in_owner = true
@@ -128,7 +128,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(174, 48)
 focus_mode = 0
 mouse_default_cursor_shape = 2
-text = "撤回　Y"
+text = "撤回休整"
 
 [node name="Dismiss" type="Button" parent="Center/Panel/Margin/Paper/Footer"]
 unique_name_in_owner = true

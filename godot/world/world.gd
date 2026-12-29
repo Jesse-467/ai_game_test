@@ -317,6 +317,8 @@ func _update_surroundings() -> void:
 	var distance := 260.0 * 260.0
 	nearest = Regions.display_region(_location, _state)
 	for site in district.marks:
+		if not exploration.seen(site.cell):
+			continue
 		var squared := hero.position.distance_squared_to(Grid.middle(site.cell))
 		if squared < distance and exploration.in_sight(hero.position, Grid.middle(site.cell)):
 			distance = squared

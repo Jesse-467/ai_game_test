@@ -6,7 +6,10 @@ const PAIR := preload("res://ui/scenes/ControlPair.tscn")
 const TITLES := {
 	"title": "卷首", "title_options": "卷首设置", "confirm": "重启行程",
 	"walk": "走街访人", "options": "小憩片刻", "reader": "翻阅读本", "atlas": "随行舆图",
-	"dialogue": "交谈与举证", "chapter": "时节与终卷", "dining": "席间与药囊",
+	"revealing": "听人说话", "dialogue": "交谈", "proof": "举证与比照", "reply": "作答",
+	"chapter": "时节更替", "chapter_confirm": "行卷确认", "ride_scroll": "启程途中",
+	"company": "同行留影", "ending": "终卷", "dining": "席间", "satchel": "药囊",
+	"banquet": "同席叙话", "meal_confirm": "临席确认",
 	"roster": "武学行囊", "shop": "市肆", "pages": "翻阅卷册", "review": "查看变更",
 	"riding": "异地行脚", "prep": "临阵整队", "turn": "轮到我方", "target": "选择目标",
 	"busy": "交锋中", "inspect": "人物札记", "log": "战报", "guide": "战斗说明",
@@ -16,6 +19,8 @@ const TITLES := {
 signal returned(context: String, key: int)
 var _context := ""
 var _returning := false
+var _actions: Array[Button] = []
+var _action := 0
 
 
 func _ready() -> void:
@@ -47,14 +52,21 @@ func present(context: String, crest: Texture2D) -> void:
 	%Detail.text = _detail(context)
 	%Retreat.visible = context in ["prep", "turn", "target", "busy"]
 	%Redo.visible = context == "prep"
-	%Notes.text = "Shift + Esc 撤回" if %Retreat.visible else "F1 或 View　·　查看当前按键"
-	if %Redo.visible:
-		%Notes.text += "　·　Y 重做布阵"
-	%Retreat.text = "撤回 · 手柄 Y"
-	%Redo.text = "重做 · 手柄 X"
+	%Notes.text = "上表为合页后的操作。左右选择下方动作，回车或 A 确认。" if %Retreat.visible else "合页后可使用上表中的操作。"
+	_actions.clear()
+	for button: Button in [%Redo, %Retreat, %Dismiss]:
+		if button.visible:
+			_actions.append(button)
+	_highlight(_actions.size() - 1)
 	show()
 	set_process_input(true)
 	get_tree().paused = true
+
+
+func _highlight(index: int) -> void:
+	_action = posmod(index, _actions.size())
+	for i in _actions.size():
+		Ink.style_button(_actions[i], i == _action)
 
 
 func _detail(context: String) -> String:
@@ -67,8 +79,16 @@ func _detail(context: String) -> String:
 			return "方向键或左摇杆选择目标。再按同一招可收招。按下左杆 L3 切倍速，按下右杆 R3 立即调息，用去这次行动。"
 		"staging":
 			return "合页后继续观看。等人物站定、说完当前一句，再选下一步。"
-		"dialogue":
-			return "用方向键或左摇杆挑选。举证时先选物，留作比照不会出示。等这一句展完即可回顾。"
+		"proof":
+			return "用方向键或左摇杆挑选证物。留作比照不会出示。取消时先撤掉选中，再收起比照。"
+		"dialogue", "revealing":
+			return "等人物站定、这一句展完后可回顾已读的言语。翻看时不会替你作答。"
+		"satchel":
+			return "上下选人，左右选物。确认前可核对用药效果与余量。"
+		"meal_confirm":
+			return "再确认一次才会用去。若想先想一想，可原地撤销。"
+		"chapter_confirm", "confirm":
+			return "默认保留眼下的行程。左右选定后，再按一次确认。"
 		"options", "title_options":
 			return "方向键或左摇杆选择。可切换的选项支持右键或 Shift + Enter 倒着选一档。"
 		"riding":
@@ -99,17 +119,18 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE and event.shift_pressed and %Retreat.visible:
 			_close(KEY_ESCAPE | KEY_MASK_SHIFT)
-		elif event.keycode == KEY_Y and %Redo.visible:
-			_close(KEY_Y)
-		elif event.keycode in [KEY_ESCAPE, KEY_F1, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+		elif event.keycode in [KEY_ESCAPE, KEY_F1]:
 			_close()
+		elif event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+			_actions[_action].pressed.emit()
+		elif event.keycode in [KEY_LEFT, KEY_RIGHT, KEY_TAB]:
+			_highlight(_action + (-1 if event.keycode == KEY_LEFT or event.shift_pressed else 1))
 	elif event is InputEventJoypadButton and event.pressed:
-		if event.button_index == JOY_BUTTON_X and %Redo.visible:
-			_close(KEY_Y)
-		elif event.button_index == JOY_BUTTON_Y and %Retreat.visible:
-			_close(KEY_ESCAPE | KEY_MASK_SHIFT)
-		elif event.button_index in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_BACK]:
-			_close()
+		match event.button_index:
+			JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_LEFT_SHOULDER: _highlight(_action - 1)
+			JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_RIGHT_SHOULDER: _highlight(_action + 1)
+			JOY_BUTTON_A: _actions[_action].pressed.emit()
+			JOY_BUTTON_B, JOY_BUTTON_BACK: _close()
 
 
 func _close(action: int = KEY_NONE) -> void:

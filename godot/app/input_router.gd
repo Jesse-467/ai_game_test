@@ -22,11 +22,11 @@ func context() -> String:
 	if _game.battle.visible:
 		return _game.battle.control_context()
 	if _game.dining.visible:
-		return "dining"
+		return _game.dining.control_context()
 	if _game.dialogue.visible:
-		return "dialogue"
+		return _game.dialogue.control_context()
 	if _game.chapter.visible:
-		return "chapter"
+		return _game.chapter.control_context()
 	if _game.options.visible:
 		return "options"
 	if _game.chart.visible:
