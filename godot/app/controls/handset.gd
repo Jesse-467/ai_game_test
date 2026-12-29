@@ -81,6 +81,9 @@ func _enter(context: String) -> void:
 
 func button(event: InputEventJoypadButton, context: String) -> void:
 	if not event.pressed:
+		if event.device == device and event.button_index in DPAD and _direction().is_zero_approx():
+			_axis = KEY_NONE
+			_wait_center = false
 		return
 	_claim(event.device)
 	_enter(context)
@@ -103,7 +106,8 @@ func motion(event: InputEventJoypadMotion, context: String) -> void:
 	if event.axis == JOY_AXIS_RIGHT_X or (event.axis == JOY_AXIS_RIGHT_Y and context != "walk"):
 		return
 	if event.device != device:
-		if (event.axis_value if trigger else absf(event.axis_value)) < (PRESS if trigger else NAV_BEGIN):
+		var threshold := DEAD_ZONE if context == "walk" and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y] else NAV_BEGIN
+		if (event.axis_value if trigger else absf(event.axis_value)) < (PRESS if trigger else threshold):
 			return
 		_claim(event.device)
 		if trigger and event.axis == JOY_AXIS_TRIGGER_LEFT:

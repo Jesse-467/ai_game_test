@@ -43,6 +43,7 @@ func _ready() -> void:
 	for i in VOICES + CLOSE_VOICES:
 		var voice := AudioStreamPlayer.new()
 		voice.name = "Cue%d" % i
+		voice.volume_db = _db(_cue_gain)
 		add_child(voice)
 		if i < VOICES:
 			_voices.append(voice)

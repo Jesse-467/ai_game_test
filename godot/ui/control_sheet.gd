@@ -87,6 +87,9 @@ func _detail(context: String) -> String:
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
+	if not get_window().has_focus():
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouse:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			get_viewport().set_input_as_handled()

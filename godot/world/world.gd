@@ -52,7 +52,10 @@ var paused := true:
 			hero.stop()
 			actions.hovered = {}
 			mouse_default_cursor_shape = CURSOR_ARROW
+		else:
+			clear_held_movement()
 
+var _waiting_for_release := false
 var _ground: Location
 var _viewport: SubViewport
 var _weather := Weather.new()
@@ -236,11 +239,25 @@ func _process(delta: float) -> void:
 	_present(delta)
 
 
-func _explore(delta: float) -> void:
-	_life.tick(delta, hero.position, camera.area())
+## 翻页时按住的方向键不能在合页后接着带人物走。只有原键归零才交还给行走层。
+func clear_held_movement() -> void:
+	_waiting_for_release = not Traveler.input_axes().is_zero_approx()
+
+
+func _walking_input() -> Vector2:
 	var axes := Traveler.input_axes()
+	if _waiting_for_release:
+		if not axes.is_zero_approx():
+			return Vector2.ZERO
+		_waiting_for_release = false
 	if axes.is_zero_approx() and movement_input.is_valid():
 		axes = movement_input.call()
+	return axes
+
+
+func _explore(delta: float) -> void:
+	_life.tick(delta, hero.position, camera.area())
+	var axes := _walking_input()
 	hero.tick(delta, axes, _story.allows_step)
 	if hero.contained and _time - _denied >= 7.5:
 		var reason: String = _story.deny_reason()

@@ -27,6 +27,7 @@ var _sheet: ControlSheet
 var _saved: Dictionary = {}
 var _campaign: Campaign
 var _suppress_double := false
+var _away := false
 
 
 func _ready() -> void:
@@ -53,7 +54,8 @@ func _ready() -> void:
 	handset.command.connect(_handset_command)
 	handset.zoom.connect(_zoom)
 	Input.joy_connection_changed.connect(_joy_changed)
-	get_window().focus_exited.connect(handset.release)
+	get_window().focus_exited.connect(_leave_window)
+	get_window().focus_entered.connect(_return_window)
 	preferences.write_failed.connect(notices.send.bind("本次调整已生效，未能记住设置。"))
 	notices.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	notices.z_index = 70
@@ -116,6 +118,8 @@ func _launch(resuming: bool) -> void:
 	_campaign = Campaign.new()
 	_campaign.name = "Campaign"
 	add_child(_campaign)
+	# GUI 拾取依场景树顺序，绘制层级本身不能挡住下面的按键。
+	move_child(_sheet, -1)
 	_campaign.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_campaign.return_to_title.connect(_title)
 	$Frontispiece.hide()
@@ -125,6 +129,9 @@ func _launch(resuming: bool) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _away:
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		get_viewport().set_input_as_handled()
 		if not get_window().has_focus():
@@ -192,6 +199,8 @@ func _sheet_closed(context: String, action: int) -> void:
 	_cover_controls(false)
 	_suppress_double = true
 	handset.refresh_axes()
+	if _campaign:
+		_campaign.world.clear_held_movement()
 	if action != KEY_NONE and context == _context():
 		_dispatch(Bindings.key_event(action))
 
@@ -216,6 +225,23 @@ func _joy_changed(id: int, connected: bool) -> void:
 	if not connected and id == handset.device:
 		handset.release()
 		notices.send("手柄已断开，键盘和鼠标可继续使用。")
+
+
+## 切到别的窗口时冻结交锋、巡哨和追兵倒计时。已经翻开的按键页自行持有暂停。
+func _leave_window() -> void:
+	handset.release()
+	if _campaign and not get_tree().paused:
+		_away = true
+		get_tree().paused = true
+
+
+func _return_window() -> void:
+	if not _away:
+		return
+	_away = false
+	if _campaign:
+		_campaign.world.clear_held_movement()
+	get_tree().paused = false
 
 
 func _process(delta: float) -> void:
